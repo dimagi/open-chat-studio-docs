@@ -1,4 +1,4 @@
-# GitHub Workflows Guidelines
+# GitHub Actions Workflows Guidelines
 
 ## Security First
 
@@ -24,7 +24,12 @@
 - Grant the calling job only the permissions the called workflow needs.
 - Pass secrets by name under `secrets:`. Never use `secrets: inherit`.
 
-## Workflows using `claude-code-action`
+## GitHub Action workflows that call reusable workflows
+
+- Grant the calling job only the permissions the called workflow needs.
+- Pass secrets by name under `secrets:`. Never use `secrets: inherit`.
+
+## GitHub Action workflows using `claude-code-action`
 
 Many workflows use [`anthropics/claude-code-action`](https://github.com/anthropics/claude-code-action).
 
@@ -43,9 +48,11 @@ Use these `claude_args` flags:
 - `--max-turns` (optional) limits the number of conversation turns. If you set it, use about 1.5-2x the highest `num_turns` seen across recent successful runs (find it in the raw job log). Re-check it if a run ends early with no result.
 - Keep each `--allowedTools` / `--disallowedTools` value on one line, as in the action's configuration docs.
 - Give each domain its own `WebFetch` entry (`WebFetch(domain:github.com),WebFetch(domain:pypi.org)`); the action splits tool lists on every comma, so `WebFetch(domain:a,domain:b)` breaks into fragments.
+- `--max-turns` limits the number of conversation turns. Set it to about 1.5-2x the highest `num_turns` seen across recent successful runs (find it in the raw job log). Re-check it if a run ends early with no result.
 
 ### References
 
+- [README-claude-workflows.md](README-claude-workflows.md) — workflow, command and subagent design, and how command and agent frontmatter interacts with `claude_args`
 - [`claude-code-action` security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md) — actor checks, bot triggers, prompt injection and forks
 - [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) — flags `claude_args` passes through
 
