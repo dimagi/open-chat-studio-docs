@@ -8,6 +8,7 @@
 - For multi-line `$GITHUB_OUTPUT` values, use a random delimiter `(EOF_$(openssl rand -hex 16))` and add an echo before the closing delimiter, so the value always ends with a newline.
 - Set `timeout-minutes` on every job; add a step-level one on the `claude-code-action` step.
 - Optional: use GitHub’s concurrency controls to limit parallel runs.
+- Never print tokens or environment variables in workflow logs.
 
 ### GitHub App token
 
