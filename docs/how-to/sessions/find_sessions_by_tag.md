@@ -1,7 +1,7 @@
 # Find Sessions by Tag
 
 This guide shows you how to find the sessions that carry a tag, and how to see which message carries it.
-It applies to [session tags and message tags](../concepts/tags.md#types-of-tags).
+It applies to [session tags and message tags](../../concepts/tags.md#types-of-tags).
 
 For example, a `billing` tag is on the replies of your billing LLM node.
 Filtering by `billing` lists every session that included a billing reply, so you can review them together.
@@ -9,7 +9,7 @@ Filtering by `billing` lists every session that included a billing reply, so you
 ## Prerequisites
 
 - A chatbot with tagged sessions or messages.
-  See [Tags](../concepts/tags.md) for the ways tags are added.
+  See [Tags](../../concepts/tags.md) for the ways tags are added.
 
 ## Filter the sessions by tag
 
@@ -19,7 +19,7 @@ Filtering by `billing` lists every session that included a billing reply, so you
 The list shows the sessions that carry the tag on the session itself or on any of its messages.
 The **Tags** column shows session tags only.
 
-Tags come from people, pipeline nodes and [tag rules](../concepts/evaluations/tag_rules.md).
+Tags come from people, pipeline nodes and [tag rules](../../concepts/evaluations/tag_rules.md).
 For example, filter by a `goal-not-met` tag to review only the sessions an evaluation flagged, instead of reading every result.
 
 ## Find the tagged message
@@ -39,6 +39,6 @@ The **All Sessions** screen does not show which message carries the tag.
 
 ## See also
 
-- [Find and Review Sessions](all_sessions.md)
-- [Tags](../concepts/tags.md)
-- [Tag Rules](../concepts/evaluations/tag_rules.md)
+- [Find and Review Sessions](find_and_review_sessions.md)
+- [Tags](../../concepts/tags.md)
+- [Tag Rules](../../concepts/evaluations/tag_rules.md)

@@ -137,9 +137,9 @@ nav:
       - Filter Tables with Natural Language: how-to/nl_filter.md
       - Find Objects: how-to/global_search.md
     - Participants & Conversations:
-      - Find and Review Sessions: how-to/all_sessions.md
-      - Find Sessions by Tag: how-to/find_sessions_by_tag.md
-      - Reset Sessions: how-to/reset_sessions.md
+      - Find and Review Sessions: how-to/sessions/find_and_review_sessions.md
+      - Find Sessions by Tag: how-to/sessions/find_sessions_by_tag.md
+      - Reset Sessions: how-to/sessions/reset_sessions.md
       - Create and Manage Tags: how-to/manage_tags.md
     - Monitoring & Debugging:
       - Configure Langfuse Trace Sampling: how-to/configure_langfuse_trace_sampling.md
@@ -165,6 +165,7 @@ nav:
       - Send Notifications to Slack: how-to/send_notifications_to_slack.md
       - Download Team Files: how-to/download_team_files.md
     - Migration & Deprecated:
+      - Download Team Files: how-to/download_team_files.md
       - how-to/assistants_migration.md
       - Surveys (Removed): how-to/setting_up_a_survey.md
   - Concepts:

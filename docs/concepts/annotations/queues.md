@@ -84,7 +84,7 @@ For the steps, see [Create an Annotation Queue and Add Sessions](../../how-to/an
 
 Sessions already in a queue are marked on the **All Sessions** screen.
 The **Annotation Queue** filter there can also pick out sessions that are in no queue.
-See [Filter by annotation queue](../../how-to/all_sessions.md#filter-by-annotation-queue).
+See [Filter by annotation queue](../../how-to/sessions/find_and_review_sessions.md#filter-by-annotation-queue).
 
 ## Monitoring Progress
 
