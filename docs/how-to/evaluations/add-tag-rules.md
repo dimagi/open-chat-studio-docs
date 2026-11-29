@@ -66,7 +66,7 @@ See [How tag rules work](../../concepts/evaluations/tag_rules.md#how-tag-rules-w
 
 To find the tagged conversations, go to the **All Sessions** screen and use the **Tags** filter.
 In message mode the **Tags** column of a matching session can be empty, because the tag is on a message.
-See [Find Sessions by Tag](../find_sessions_by_tag.md).
+See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 
 ## Common issues
 

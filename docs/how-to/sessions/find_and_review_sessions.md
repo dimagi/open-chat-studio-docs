@@ -1,6 +1,6 @@
 # Find and Review Sessions
 
-This guide shows you how to use the **All Sessions** screen to find [sessions](../concepts/sessions.md) and open them for review.
+This guide shows you how to use the **All Sessions** screen to find [sessions](../../concepts/sessions.md) and open them for review.
 
 For example, after you change a chatbot's prompt, filter the list by that chatbot and the last seven days.
 You can then open each session and read how the chatbot answered after the change.
@@ -26,7 +26,7 @@ The list has one row per session, with these columns:
 - **Versions**: the published chatbot versions used in the session.
   It is empty if the session only used the working version.
 - **State**: how far the session has progressed, for example **Active** or **Complete**.
-  See [Session Status](../concepts/session_status.md).
+  See [Session Status](../../concepts/session_status.md).
 - **Remote Id**: the remote ID stored for the participant.
   Filter by it to find all sessions of one person when you know their remote ID.
 - **Actions**: the **Session Details** button, which opens the session transcript.
@@ -54,12 +54,12 @@ If a session has no chat icon, open its transcript instead.
 
 You can filter on any column.
 Add filter rows by hand, or describe the sessions you want in plain English.
-See [Filter Tables with Natural Language](nl_filter.md).
+See [Filter Tables with Natural Language](../nl_filter.md).
 To filter by tag, see [Find Sessions by Tag](find_sessions_by_tag.md).
 
 ### Filter by annotation queue
 
-The **Annotation Queues** column shows which [annotation queues](../concepts/annotations/queues.md) a session is in, so you don't need to open the session.
+The **Annotation Queues** column shows which [annotation queues](../../concepts/annotations/queues.md) a session is in, so you don't need to open the session.
 Each badge has the format `Queue · Status`.
 
 To filter by membership, use the **Annotation Queue** filter:
@@ -87,9 +87,9 @@ The header is always present, but the cells are empty without the flag.
 
 ## See also
 
-- [Chat Sessions](../concepts/sessions.md)
-- [Session Status](../concepts/session_status.md)
-- [Tags](../concepts/tags.md)
+- [Chat Sessions](../../concepts/sessions.md)
+- [Session Status](../../concepts/session_status.md)
+- [Tags](../../concepts/tags.md)
 - [Find Sessions by Tag](find_sessions_by_tag.md)
-- [Annotation Queues](../concepts/annotations/queues.md)
-- [Filter Tables with Natural Language](nl_filter.md)
+- [Annotation Queues](../../concepts/annotations/queues.md)
+- [Filter Tables with Natural Language](../nl_filter.md)

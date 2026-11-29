@@ -53,19 +53,19 @@ On the **Web** channel, participants can have **anonymous sessions**, where:
 
 For **Single-Session Channels** like **WhatsApp** and **Telegram**, the current session continues until it is explicitly ended.
 
-Sessions can be reset either [manually](../how-to/reset_sessions.md#manual-reset-of-a-session) by the participant or [automatically](../how-to/reset_sessions.md#reset-sessions-automatically).
+Sessions can be reset either [manually](../how-to/sessions/reset_sessions.md#manual-reset-of-a-session) by the participant or [automatically](../how-to/sessions/reset_sessions.md#reset-sessions-automatically).
 
-For task-focused details, see [How to reset sessions](../how-to/reset_sessions.md).
+For task-focused details, see [How to reset sessions](../how-to/sessions/reset_sessions.md).
 
 ## Reviewing Sessions
 
 Each session records its participant, chatbot and messages.
 A session and its messages can carry [tags](tags.md), and a session can be added to [annotation queues](annotations/queues.md) for human review.
-To find sessions and open them, see [Find and Review Sessions](../how-to/all_sessions.md).
+To find sessions and open them, see [Find and Review Sessions](../how-to/sessions/find_and_review_sessions.md).
 
 ## See also
 
-- [Find and Review Sessions](../how-to/all_sessions.md)
+- [Find and Review Sessions](../how-to/sessions/find_and_review_sessions.md)
 - [Session Status](session_status.md)
 - [Tags](tags.md)
 - [Participant Data](participant_data.md)
