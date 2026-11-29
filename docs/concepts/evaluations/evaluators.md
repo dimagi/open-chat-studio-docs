@@ -113,9 +113,8 @@ The whole pipeline still runs.
 The evaluator judges the output of one part of that run.
 Existing evaluators keep working unchanged, because the default, `reply`, means the whole reply.
 
-For the matching rules, prompt variables, stored results and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
-Python evaluators receive the span as `kwargs["span"]`.
-See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
+For the settings, matching rules, prompt variables and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
+For Python evaluators, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
 
 ## Copying an evaluator
 

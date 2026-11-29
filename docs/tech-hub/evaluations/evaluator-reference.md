@@ -1,7 +1,7 @@
 # Evaluator Reference
 
-This page is a reference for LLM evaluator prompts, output validation and tag rule reconciliation.
-Use it when writing an evaluator prompt or working out why a row failed or lost a tag.
+This page is a reference for LLM evaluator prompts, spans, output validation and tag rule reconciliation.
+Use it when writing an evaluator prompt, targeting one part of a generation, or working out why a row failed or lost a tag.
 
 For what evaluators are and when to use each type, see [Evaluators](../../concepts/evaluations/evaluators.md).
 For tag rules, see [Tag Rules](../../concepts/evaluations/tag_rules.md).
@@ -98,6 +98,7 @@ Participants renamed by evaluation runs before this change keep the name.
 
 A span is one part of the chatbot's generation: a node, a tool call or an LLM call.
 An evaluator can target a span instead of the whole reply.
+Use a span to check one node's output or a tool's result without judging the whole reply.
 For an overview, see [Evaluating part of a generation](../../concepts/evaluations/evaluators.md#evaluating-part-of-a-generation).
 
 ### Settings
