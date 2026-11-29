@@ -77,7 +77,7 @@ It is a dict with these keys:
 | `error` | The span's error text, if any. |
 
 If several spans match, `kwargs["span"]` is a list of these dicts.
-If the evaluator selects no span, it is `None`.
+If **Span** is `reply`, it is `None`.
 
 ```python
 def main(input: dict, output: dict, context: dict, full_history: str, generated_response: str, **kwargs) -> dict:

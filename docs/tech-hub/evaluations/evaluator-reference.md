@@ -23,7 +23,7 @@ For where each value comes from, see [Dataset Structure](dataset-structure.md#da
     | `{session_state.[key]}` | Any field from the session's state, e.g. `{session_state.step}` |
     | `{full_history}` | Complete conversation history as formatted text |
     | `{generation.node_outputs}`, `{generation.path}`, and five more | What the chatbot did during the generation step. See [Generation variables](#generation-variables). |
-    | `{span.input}`, `{span.output}`, `{span.error}` | The input, output and error of the selected [span](#spans). Only available when the evaluator selects a span. |
+    | `{span.input}`, `{span.output}`, `{span.error}` | The input, output and error of the selected [span](#spans). Only available when **Span** is `node`, `tool` or `llm`. |
 
 === "Session level"
 
@@ -104,9 +104,9 @@ For an overview, see [Evaluating part of a generation](../../concepts/evaluation
 
 | Setting | Description |
 |---|---|
-| **Span** | What to target: the whole reply (default), a node, a tool call or an LLM call. |
-| **Span name** | The node, tool or LLM node to pick. Required when **Span** is not the whole reply. |
-| **Use span output as generated response** | When on, the evaluator judges the span's output as `generated_response`. Requires a **Span** selection. |
+| **Span** | What to target: `reply` (the whole reply, default), `node`, `tool` (a tool call) or `llm` (an LLM call). |
+| **Span name** | The node, tool or LLM node to pick. Required when **Span** is `node`, `tool` or `llm`. |
+| **Use the span's output as the generated response** | When on, the evaluator judges the span's output as `generated_response`. Requires **Span** to be `node`, `tool` or `llm`. |
 
 ### Matching rules
 
@@ -118,13 +118,15 @@ For an overview, see [Evaluating part of a generation](../../concepts/evaluation
 
 The span's input and output depend on the type:
 
-- **Tool**: the output is the tool's return value.
+- **Tool**: the input is the arguments of the call.
+  The output is the tool's return value.
 - **Node**: the output is the node's output.
   The input is the output of the node run that fed it.
   For a merge node, this is the output of the last branch to arrive.
   The first node has no input.
   Use `{input.content}` for the dataset input.
 - **LLM**: the input is the message list the model saw.
+  The output is the model's reply.
 
 ### Prompt variables
 
@@ -141,24 +143,22 @@ Sub-keys, indexes and format specs, such as `{span.output[0]}`, are rejected.
 If the name matches more than once, such as a node that ran twice or a tool called twice, the variables render as lists.
 The 10,000-character cap applies to these prompt variables.
 
-### Use span output as generated response
+### Use the span's output as the generated response
 
-With this setting on, `{generated_response}` contains the span's output instead of the bot's reply.
+With this setting on, `{generated_response}` contains the span's output instead of the chatbot's reply.
 When several spans match, the last match is used.
 The output is passed in full, with no character cap.
 
-The stored result keeps the bot's reply in `generated_response`.
-The results table and exports therefore still show what the bot said.
+The stored result keeps the chatbot's reply in `generated_response`.
+The results table and exports therefore still show what the chatbot said.
 The judged text is stored under `judged_response`.
 The per-result detail panel shows it as a **Judged response** block under the generated response, labelled with the evaluator's name.
 
 ### Validation
 
-- A node, tool or LLM selector requires a **Span name**.
-- **Use span output as generated response** requires a selector.
-- An LLM evaluator prompt that references `{span.*}` without a selector is rejected.
-- Session-level evaluators cannot use a selector, because no generation runs.
-- An evaluation config with generation turned off refuses evaluators that use a selector.
+- An LLM evaluator prompt that references `{span.*}` while **Span** is `reply` is rejected.
+- Session-level evaluators cannot set **Span** to `node`, `tool` or `llm`, because no generation runs.
+- An evaluation config with generation turned off refuses evaluators whose **Span** is `node`, `tool` or `llm`.
 
 ### Errors
 
@@ -169,8 +169,8 @@ The per-result detail panel shows it as a **Judged response** block under the ge
 ### Known limits
 
 - The available span names in the error come from the one generation that ran.
-  A tool the bot did not call that time is reported as unavailable.
-- An LLM selector on an agent node also lists the tool-request turns, which have an empty output, beside the final turn.
+  A tool the chatbot did not call that time is reported as unavailable.
+- Selecting an LLM call on an agent node also lists the tool-request turns, which have an empty output, beside the final turn.
 
 ## Output validation
 

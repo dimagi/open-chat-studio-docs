@@ -104,18 +104,18 @@ This is useful when you want to check a single node's output, a tool's return va
 Each evaluator has three settings for this:
 
 - **Span**: the part to target.
-  The options are the whole reply (the default), a node, a tool call, or an LLM call.
+  The options are `reply` (the whole reply, the default), `node`, `tool` and `llm`.
 - **Span name**: which node, tool or LLM node to pick.
   It is required when you choose a node, tool call or LLM call.
-- **Use span output as generated response**: when on, the evaluator judges the span's output instead of the bot's reply.
+- **Use the span's output as the generated response**: when on, the evaluator judges the span's output instead of the chatbot's reply.
 
 The whole pipeline still runs.
 The evaluator judges the output of one part of that run.
-Existing evaluators keep working unchanged, because the defaults mean "the whole reply".
+Existing evaluators keep working unchanged, because the default, `reply`, means the whole reply.
 
 For the matching rules, prompt variables, stored results and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
 Python evaluators receive the span as `kwargs["span"]`.
-See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md#span).
+See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
 
 ## Copying an evaluator
 
