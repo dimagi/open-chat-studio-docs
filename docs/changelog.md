@@ -42,12 +42,10 @@ hide:
 ## Nov 3, 2026
 * **NEW** Message-level evaluators can now judge what the chatbot did during generation, not only its reply. LLM evaluators get seven `{generation.*}` prompt variables (node outputs, pipeline path, message and session tags, participant data changes, LLM calls and tool calls), and Python evaluators get the same record as `kwargs["generation"]`. See the [evaluator reference](tech-hub/evaluations/evaluator-reference.md).
 * **CHANGE** Evaluation runs no longer save participant data changes to the team's shared "evaluations" participant, so a chatbot that sets a `name` key during an evaluation no longer renames that participant. Evaluators still see the change.
+* **NEW** Evaluators can now judge one node, tool call or LLM call from the chatbot's generation instead of the whole reply, using the new **Span** and **Span name** settings. LLM evaluators get `{span.input}`, `{span.output}` and `{span.error}`, Python evaluators get `kwargs["span"]`, and a toggle can make the span's output the generated response being judged. See the [evaluator reference](tech-hub/evaluations/evaluator-reference.md).
 
 ## Oct 30, 2026
 * **CHANGE** Evaluation results and dataset CSV downloads now prefix cells that start with `=`, `+`, `-`, `@`, a tab or a carriage return with an apostrophe, so Excel and Google Sheets show them as text instead of running them as formulas. Results and dataset uploads remove the apostrophe again. See [Formula characters in exports and uploads](tech-hub/evaluations/dataset-structure.md#formula-characters-in-exports-and-uploads).
-
-## Nov 3, 2026
-* **NEW** Evaluators can now judge one node, tool call or LLM call from the chatbot's generation instead of the whole reply, using the new **Span** and **Span name** settings. LLM evaluators get `{span.input}`, `{span.output}` and `{span.error}`, Python evaluators get `kwargs["span"]`, and a toggle can make the span's output the generated response being judged. See the [evaluator reference](tech-hub/evaluations/evaluator-reference.md).
 
 ## Oct 28, 2026
 * **CHANGE** API validation errors for invalid items in a nested list field are now keyed by item index instead of returned as a list. For example, `{"messages": [{"timestamp": ["This field may not be null."]}]}` is now `{"messages": {"0": {"timestamp": ["This field may not be null."]}}}`. This affects 400 responses from endpoints that accept lists, such as the CommCare Connect messages endpoint, the OpenAI-compatible chat completions endpoint and the v1 and v2 write APIs. Successful responses are unchanged. See the [API documentation](api/index.md).

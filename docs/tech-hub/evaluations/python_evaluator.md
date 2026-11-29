@@ -16,7 +16,7 @@ It should return a `dict` whose keys will become columns in the output table.
 | `context` | dict | Additional metadata and variables | `{'topic': 'math', 'difficulty': 'easy', 'user_id': '123'}` |
 | `full_history` | str | Complete conversation history | `"user: Hello\nassistant: Hi there!\nuser: What is 2+2?"` |
 | `generated_response` | str | AI-generated response being evaluated | `"The answer is 4. Is there anything else I can help with?"` |
-| `**kwargs` | dict | Catch-all for additional values passed by keyword — currently `participant_data`, `session_state`, `generation` (see below) `span` (see below) | `{'participant_data': {...}, 'session_state': {...}, 'generation': {...}', 'span': None}` |
+| `**kwargs` | dict | Catch-all for additional values passed by keyword — currently `participant_data`, `session_state`, `generation` and `span` (see below) | `{'participant_data': {...}, 'session_state': {...}, 'generation': {...}, 'span': None}` |
 
 ### Participant data and session state
 
@@ -33,10 +33,62 @@ def main(input: dict, output: dict, context: dict, full_history: str, generated_
 ```
 
 !!! note
-    Don't add `participant_data`, `session_state`, or `generation` to your function's parameter list.
+    Don't add `participant_data`, `session_state`, `generation` or `span` to your function's parameter list.
     Open Chat Studio checks that the positional arguments match the five listed above exactly.
     A function that declares any of them positionally is rejected.
     They are passed by keyword so that evaluators written before this feature keep working unchanged.
+
+### Generation record
+
+In message-level evaluators, `kwargs["generation"]` holds the generation record: what the chatbot did while producing the response.
+It is the same record that LLM evaluators receive as [`{generation.*}` variables](evaluator-reference.md#generation-variables).
+It is populated only when the generation step is enabled.
+
+The value is a plain `dict` with seven keys:
+`node_outputs`, `path`, `message_tags`, `session_tags`, `participant_data_diff`, `llm_calls`, and `tool_calls`.
+Values are JSON-serializable, and non-string keys are converted to strings.
+
+`main(...)` keeps its signature, so existing evaluators stay valid.
+Read the record with `kwargs.get`:
+
+```python
+def main(input: dict, output: dict, context: dict, full_history: str, generated_response: str, **kwargs) -> dict:
+    generation = kwargs.get("generation", {})
+    tool_calls = generation.get("tool_calls", [])
+    return {
+        "tool_call_count": len(tool_calls),
+    }
+```
+
+For the limits that apply to the record, see [Behavior and limits](evaluator-reference.md#behavior-and-limits).
+
+### Span
+
+When the evaluator [targets a span](evaluator-reference.md#spans), `kwargs["span"]` describes it.
+It is a dict with these keys:
+
+| Key | Description |
+|-----|-------------|
+| `type` | The span type: `node`, `tool` or `llm`. |
+| `node` | The name of the node the span belongs to. |
+| `name` | The span name. |
+| `input` | The span's input. |
+| `output` | The span's output. |
+| `error` | The span's error text, if any. |
+
+If several spans match, `kwargs["span"]` is a list of these dicts.
+If the evaluator selects no span, it is `None`.
+
+```python
+def main(input: dict, output: dict, context: dict, full_history: str, generated_response: str, **kwargs) -> dict:
+    span = kwargs.get("span")
+    if span is None:
+        return {"has_span": False}
+    spans = span if isinstance(span, list) else [span]
+    return {"has_span": True, "last_output_length": len(str(spans[-1]["output"]))}
+```
+
+To judge the span's output as `generated_response`, see [Use the span's output as the generated response](evaluator-reference.md#use-the-spans-output-as-the-generated-response).
 
 ## Example
 
