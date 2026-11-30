@@ -25,8 +25,11 @@ The list has one row per session, with these columns:
   See [Filter by annotation queue](#filter-by-annotation-queue).
 - **Versions**: the published chatbot versions used in the session.
   It is empty if the session only used the working version.
-- **State**: how far the session has progressed, for example **Active** or **Complete**.
-  See [Session Status](../../concepts/session_status.md).
+- **State**: how far the session has progressed.
+  **Active** means the conversation is in progress.
+  **Awaiting Final Review** means the conversation has ended and is waiting for the participant to submit the post-conversation review or for an admin to review the session.
+  **Complete** means the session is fully finished.
+  See [Session Status](../../concepts/session_status.md) for all states.
 - **Remote Id**: the remote ID stored for the participant.
   Filter by it to find all sessions of one person when you know their remote ID.
 - **Actions**: the **Session Details** button, which opens the session transcript.
