@@ -11,6 +11,9 @@ hide:
 
     Looking for older entries? See the [GitHub release notes](https://github.com/dimagi/open-chat-studio-docs/releases).
 
+## Dec 1, 2026
+* **BUG** Fixed a server error when deleting an authentication provider that a document source still referenced. Deleting a provider is no longer blocked by document sources that have been deleted. If a document source in use references the provider, the **Cannot delete** dialog now lists the collections that hold those sources, including collection versions as `<collection name> [vN]`. See [Authentication Providers](concepts/team/authentication_providers.md).
+
 ## Nov 27, 2026
 * **CHANGE** API Key authentication providers now reject a header name that is not a valid HTTP header name, such as one with spaces or colons, and the `Host` and `Transfer-Encoding` headers. Typing a space in the **Header Name** field enters a hyphen. Existing providers with an invalid name show an error when a request is made. Requests made with an authentication provider now send the User-Agent `OpenChatStudio (+<site URL>)` by default. See [Authentication Providers](concepts/team/authentication_providers.md#api-key).
 
