@@ -20,14 +20,14 @@ flowchart LR
     manual([Hand-written or CSV test cases]) --> dataset
     dataset --> evaluators["Evaluators (LLM-as-a-judge or Python)"]
     evaluators --> results[Results table]
-    results --> tags[Tag rules tag matching rows]
+    results --> tags[Tag rules tag matching dataset items]
     results --> compare[Compare runs over time]
 ```
 
-- **[Dataset](./dataset.md)**: the sample conversations or test cases to score.
-- **[Evaluators](./evaluators.md)**: score each row, using an LLM prompt or Python code.
+- **[Dataset](./dataset.md)**: the sample conversations or test cases to score, each stored as a dataset item.
+- **[Evaluators](./evaluators.md)**: score each dataset item, using an LLM prompt or Python code.
   Several evaluators can run on the same dataset.
-- **[Tag rules](./tag_rules.md)**: tag rows whose scores meet a condition, such as a low rating, so you can find them quickly.
+- **[Tag rules](./tag_rules.md)**: tag dataset items whose scores meet a condition, such as a low rating, so you can find them quickly.
 
 ## Example
 

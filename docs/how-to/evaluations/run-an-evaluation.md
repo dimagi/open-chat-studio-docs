@@ -5,18 +5,18 @@ This guide shows you how to create an evaluation, run it, and read the results. 
 ```mermaid
 flowchart LR
     create[Create] --> preview{Check a sample?}
-    preview -- Yes --> p[Preview: 10 rows]
+    preview -- Yes --> p[Preview: 10 dataset items]
     p --> run
     preview -- No --> run[Run]
     run --> results[Read results]
-    results -- Failed messages --> fix[Fix the cause]
+    results -- Failed dataset items --> fix[Fix the cause]
     fix --> run
     results -- Looks right --> done[Download]
 ```
 
 ## Prerequisites
 
-- A dataset with at least one row. See [Create a Dataset](create-a-dataset.md).
+- A dataset with at least one dataset item. See [Create a Dataset](create-a-dataset.md).
 - At least one evaluator whose **[Evaluation mode](../../concepts/evaluations/evaluators.md)** matches the dataset's **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**.
 
 ## Create an evaluation
@@ -24,18 +24,18 @@ flowchart LR
 Under **Evaluations**, click **Add new** and choose:
 
 - The **Dataset** and the **Evaluators** to run. Evaluators whose mode does not match the dataset's level are hidden from the list. Until you select a dataset, only Message-mode evaluators are shown.
-- Optional: **Run generation step before evaluation**, with a **Chatbot** and **Chatbot version**, to score a response your chatbot generates instead of the one stored in the dataset. Generation is available for message-level datasets only.
+- Optional: **Run generation step before evaluation**, with a **Chatbot** and **Chatbot version**, to score a response your chatbot generates instead of the one stored in the dataset item. Generation is available for message-level datasets only.
 - Optional: **Auto-run when new rows are auto-populated**. See [Set Up a Real-Time LLM-as-a-Judge](realtime_llm_judge.md) for how this works and what it costs.
 
 Use **Edit** on the evaluation to change these later.
 
 ## Preview the evaluation
 
-A preview scores a sample of 10 rows from the dataset. Use it to check your evaluator prompts and output fields before you pay for a full run.
+A preview scores a sample of 10 dataset items. Use it to check your evaluator prompts and output fields before you pay for a full run.
 
 1. Open the evaluation from the **Evaluations** list.
 2. Click **Preview**.
-3. Review the results. If they look right, click **Run evaluation (N messages)** on the preview page to do the full run, where N is the number of rows in the dataset.
+3. Review the results. If they look right, click **Run evaluation (N messages)** on the preview page to do the full run, where N is the number of dataset items.
 
 Previews are deleted after one day.
 
@@ -46,18 +46,20 @@ Previews are deleted after one day.
 
 The run page opens and shows the run status: **Pending**, **Processing**, **Completed** or **Failed**.
 
-A manual run scores the whole dataset. The runs list also shows [delta runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs), which start automatically and score only new rows.
+A manual run scores the whole dataset. The runs list also shows [delta runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs), which start automatically and score only new dataset items.
 
 ## Read the results
 
 When a run completes, the run page shows:
 
-- **Results**: the number of scored rows.
-- **Failed messages**: shown only when some rows failed. See [Failed messages](#failed-messages).
+- **Results**: the number of scored dataset items.
+- **Failed messages**: shown only when some dataset items failed. See [Failed messages](#failed-messages).
 - **Cost** and token count, and **Duration**. Cost shows **Not recorded** when no usage was recorded for the run.
 - Aggregate statistics for each evaluator output field.
 
-The results table has one row per message or session, with a column for each evaluator output field. Use the filter pills above the table to show only rows with a particular output value. Click a row to see its details.
+The results table has one row per dataset item, with a column for each evaluator output field.
+Use the filter pills above the table to show only the dataset items with a particular output value.
+Click a dataset item to see its details.
 
 ### Choose which columns to show
 
@@ -85,7 +87,7 @@ The **Evaluation Runs** page also shows **Trends** across runs and your **Spend*
 ## Download results
 
 Click **Download results** on a run page to download that run, or **Download Latest Results** on the runs page for the evaluation's latest results. Large files are prepared in the background and a download link appears when ready.
-The downloaded file has an **Applied Tags** column, which lists the tags that [tag rules](add-tag-rules.md) applied to each row.
+The downloaded file has an **Applied Tags** column, which lists the tags that [tag rules](add-tag-rules.md) applied to each dataset item.
 The run page does not show tags.
 
 In the CSV, cells that start with `=`, `+`, `-`, `@`, a tab, or a carriage return are prefixed with an apostrophe so spreadsheet applications show them as text.
@@ -98,13 +100,13 @@ To update results with values from a CSV file, for example after a human reviews
 
 ## Failed messages
 
-A message fails when the chatbot cannot generate a response or an evaluator cannot return a result. Examples are a provider that has no credit left, a rate limit, or a model that returns no structured output.
+A dataset item fails when the chatbot cannot generate a response or an evaluator cannot return a result for it. Examples are a provider that has no credit left, a rate limit, or a model that returns no structured output.
 
-1. Click the **Errors** filter pill above the results table to show only the failed rows.
-2. Open a row to see the reason it failed.
+1. Click the **Errors** filter pill above the results table to show only the failed dataset items.
+2. Open a failed dataset item to see the reason it failed.
 3. Fix the cause, then run the evaluation again.
 
-Failed rows are left out of the run's scores. For thresholds, notifications and the CSV error column, see [Failed messages](../../tech-hub/evaluations/index.md#failed-messages).
+Failed results are left out of the run's scores. For thresholds, notifications and the CSV error column, see [Failed messages](../../tech-hub/evaluations/index.md#failed-messages).
 
 ## Clear run history or delete the evaluation
 
