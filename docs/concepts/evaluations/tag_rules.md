@@ -1,6 +1,6 @@
 # Tag Rules for LLM Evaluators
 
-Running an evaluation against hundreds of messages produces a results table too large to read row by row.
+Running an evaluation against hundreds of dataset items produces a results table too large to read row by row.
 **Tag Rules** solve this by automatically tagging the sessions or messages that meet a condition you define.
 
 For example, you could flag every session with negative sentiment, or every response that scored below a threshold.
@@ -13,9 +13,9 @@ In message mode they appear on the message in the session view.
 
 !!! warning "Tag rules do not work on every dataset"
     Tag rules can only tag a chat message or session that exists in OCS.
-    Rows you create manually or upload from a CSV file have neither, so rules never tag them, even if the output meets the condition.
+    Dataset items you create manually or upload from a CSV file have neither, so rules never tag them, even if the output meets the condition.
     Use tag rules with datasets built by [cloning sessions](dataset.md#how-datasets-are-created), importing from an annotation queue, or auto-population.
-    Editing a cloned row breaks its link to the session, so keep cloned rows unedited.
+    Editing a cloned dataset item breaks its link to the session, so keep cloned dataset items unedited.
     See [Common issues](../../how-to/evaluations/add-tag-rules.md#common-issues).
 
 ## How tag rules work
@@ -28,9 +28,9 @@ The evaluator's mode decides what gets tagged:
 - **Message mode**: the AI message of the evaluated human/AI message pair.
 - **Session mode**: the session's chat.
 
-A row can be tagged only if it has a chat message or session in OCS.
-This is checked for each row, so a dataset can mix taggable and untaggable rows.
-See [Common issues](../../how-to/evaluations/add-tag-rules.md#common-issues) for why a row might not be tagged.
+A dataset item can be tagged only if it has a chat message or session in OCS.
+This is checked for each dataset item, so a dataset can mix taggable and untaggable items.
+See [Common issues](../../how-to/evaluations/add-tag-rules.md#common-issues) for why a dataset item might not be tagged.
 
 Tags follow the latest results.
 After each run, a rule removes its tag from any message or session in the run that no longer meets its condition.

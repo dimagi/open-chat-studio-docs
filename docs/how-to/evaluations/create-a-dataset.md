@@ -1,6 +1,6 @@
 # Create a Dataset
 
-A dataset is the set of conversations or test cases that an evaluation scores, so its rows decide what your evaluation checks. This guide explains the ways to add rows to a dataset.
+A dataset is the set of conversations or test cases that an evaluation scores, so its dataset items decide what your evaluation checks. This guide explains the ways to add dataset items to a dataset.
 
 Before you start, read [Evaluation Datasets](../../concepts/evaluations/dataset.md) to understand evaluation levels and which creation mode to use.
 
@@ -28,18 +28,18 @@ The modes you can choose depend on the evaluation level you picked in step 3:
 
 ### Clone from sessions
 
-Cloning turns real past conversations into dataset rows. Use it to test your chatbot against real conversations.
+Cloning turns real past conversations into dataset items. Use it to test your chatbot against real conversations.
 
-Cloned rows keep a link to their original session. You can use it to open the conversation while reviewing results, or to import the session into an annotation queue.
+Cloned dataset items keep a link to their original session. You can use it to open the conversation while reviewing results, or to import the session into an annotation queue.
 
 !!! warning
-    Editing a cloned row breaks its link to the original session.
+    Editing a cloned dataset item breaks its link to the original session.
 
 Follow the steps for the evaluation level you chose. For how session data maps to dataset fields, see [Cloning field mappings](../../tech-hub/evaluations/dataset-structure.md#cloning-field-mappings).
 
 === "Message level"
 
-    Each Human/AI message pair in the chosen sessions becomes one row.
+    Each Human/AI message pair in the chosen sessions becomes one dataset item.
 
     1. Use the filters to narrow the list of sessions by details like chatbot, date range and version.
     2. Choose which sessions to clone:
@@ -52,7 +52,7 @@ Follow the steps for the evaluation level you chose. For how session data maps t
 
 === "Session level"
 
-    Each chosen session becomes one row.
+    Each chosen session becomes one dataset item.
 
     1. Use the filters to narrow the list of sessions by details like chatbot, date range and version.
     2. Choose which sessions to clone:
@@ -72,7 +72,7 @@ Select an **Annotation queue** that contains sessions. Archived queues are not l
 
 All sessions in the queue are added to the dataset, using the same field mapping as cloning:
 
-- For a session-level dataset, each session becomes one row. See [session-level cloning](../../tech-hub/evaluations/dataset-structure.md#session-level-datasets).
+- For a session-level dataset, each session becomes one dataset item. See [session-level cloning](../../tech-hub/evaluations/dataset-structure.md#session-level-datasets).
 - For a message-level dataset, each session's messages become Human/AI message pairs. See [message-level cloning](../../tech-hub/evaluations/dataset-structure.md#message-level-datasets), including how unpaired messages are handled.
 
 Sessions already in the dataset are skipped.
@@ -117,14 +117,14 @@ Follow the steps for your dataset's evaluation level.
     - **Sample**: add a sample of the matching sessions.
     - **Clone**: when filters are active, choose **All messages** or **Filtered messages only**. **Filtered messages only** clones just the messages that match the filters.
 
-    Click **Add N to dataset** to add the rows. The button shows how many sessions will be added.
+    Click **Add N to dataset** to add the dataset items. The button shows how many sessions will be added.
 
 === "Session level"
 
     1. Open the dataset.
     2. Click **Add Sessions** and choose **Clone sessions** or **Import from annotation queue**.
 
-    When cloning, click **Add N to dataset** to add the rows. The button shows how many sessions will be added.
+    When cloning, click **Add N to dataset** to add the dataset items. The button shows how many sessions will be added.
 
 **Export CSV** downloads the dataset's current rows. The **Download Template** link in the upload section gives you the same file, which you can edit and upload as a starting point.
 Cells that start with `=`, `+`, `-`, `@`, a tab, or a carriage return are exported with a leading apostrophe, which upload removes.

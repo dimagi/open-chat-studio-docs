@@ -6,7 +6,7 @@ To understand what queues, schema fields and reviews are before you start, read 
 
 ## Prerequisites
 
-- Chatbot sessions to review, or a finished [dataset](../evaluations/create-a-dataset.md) with rows linked to sessions.
+- Chatbot sessions to review, or a finished [dataset](../evaluations/create-a-dataset.md) with dataset items linked to sessions.
 
 ## Create the Queue
 
@@ -54,8 +54,8 @@ Use this method to review the same sessions you used in an [evaluation dataset](
 1. On the queue detail page, click **Add Sessions**, then **Import from Dataset**.
 2. Select a **Dataset** and click **Import**.
 
-Each session linked to a row in the dataset becomes a queue item.
-Dataset rows without a session link, such as rows entered by hand or uploaded from CSV, are ignored.
+Each session linked to a dataset item becomes a queue item.
+Dataset items without a session link, such as items entered by hand or uploaded from CSV, are ignored.
 
 ### Add a Session from Its Detail Page
 
