@@ -1,0 +1,63 @@
+API: Open Chat Studio v2
+Description: Build, deploy and monitor chatbots.
+
+TAG: Sessions
+Description: Pull a team's sessions and messages incrementally, so an external system can keep a copy in sync without re-reading everything.
+
+ENDPOINTS:
+
+GET /api/v2/sessions/
+  Summary: List sessions changed since a cursor
+  Description: Sessions in the order they last changed. Store `cursor` from each response and send it on the next pull to receive only sessions created or changed since. Rows changed in the last minute are returned on a later pull.
+  Parameters:
+    - chatbot (query, string (optional)): A chatbot's public ID.
+    - cursor (query, string (optional)): The `cursor` from the previous response. Omit it on the first pull.
+    - limit (query, integer (optional)): No description
+    - participant (query, string (optional)): A participant's public ID.
+    - platform (query, string (optional)): * `telegram` - Telegram
+* `web` - Web
+* `whatsapp` - WhatsApp
+* `facebook` - Facebook
+* `sureadhere` - SureAdhere
+* `api` - API
+* `slack` - Slack
+* `commcare_connect` - CommCare Connect
+* `evaluations` - Evaluations
+* `embedded_widget` - Chat Widget & API
+* `email` - Email
+* `public` - Public link
+    - tags (query, array (optional)): Sessions with any of these tags. Repeat the parameter.
+  Responses:
+    200:
+      Content: application/json
+      Schema: SessionPage
+  Security:
+    OAuth2
+      - Required scopes: sessions:read
+    apiKeyAuth
+    tokenAuth
+
+SCHEMAS:
+
+Session:
+  - id: string (required)
+  - chatbot_id: string (required)
+  - participant_id: string (required)
+  - platform: string (required)
+  - status: Unknown (required)
+  - state: Unknown (required)
+  - tags: array of string (required)
+  - created_at: string (required)
+  - updated_at: string (required)
+  - ended_at: string (required)
+
+SessionPage:
+  - cursor: string (required)
+  - has_more: boolean (required)
+  - results: array of Session (required)
+
+SECURITY:
+- OAuth2
+  - Authorization Code Flow (authorization url: /o/authorize/, token url: /o/token/)
+- API Key authentication (header: X-api-key)
+- HTTP bearer authentication
