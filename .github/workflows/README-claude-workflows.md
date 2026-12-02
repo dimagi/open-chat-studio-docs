@@ -34,6 +34,7 @@ Each automation has up to three layers. Each has one job and only the access tha
 ## Security
 
 Every workflow uses a `permissions:` block and Claude's `--allowedTools`.
+For the `permissions:` guidance, see [Security First in AGENTS.md](AGENTS.md#security-first).
 
 ### Authentication tokens
 
@@ -62,7 +63,7 @@ Keep it no wider than the workflow's [allowed tools in `claude_args`](#allowed-t
 
 #### Restricting a subagent's tools
 
-A Claude subagent's `tools:` ([reference](https://code.claude.com/docs/en/sub-agents)) is the flag for restricting tool availability.
+A Claude subagent's `tools:` ([reference](https://code.claude.com/docs/en/sub-agents)) is the field that **restricts which tools are available**.
 Omitting `tools:` inherits every tool available to subagents, so a subagent meant to be narrow has to list them explicitly.
 
 List `WebFetch` in a subagent's `tools:` as a bare name, without a domain.
