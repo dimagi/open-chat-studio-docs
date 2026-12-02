@@ -62,7 +62,7 @@ Keep it no wider than the workflow's [allowed tools in `claude_args`](#allowed-t
 
 #### Restricting a subagent's tools
 
-A Claude subagent's `tools:` ([reference](https://code.claude.com/docs/en/sub-agents)) is the flag for restricting tool availability.
+A Claude subagent's `tools:` ([reference](https://code.claude.com/docs/en/sub-agents)) is the field that **restricts which tools are available**.
 Omitting `tools:` inherits every tool available to subagents, so a subagent meant to be narrow has to list them explicitly.
 
 List `WebFetch` in a subagent's `tools:` as a bare name, without a domain.
