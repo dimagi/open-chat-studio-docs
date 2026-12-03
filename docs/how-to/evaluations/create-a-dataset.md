@@ -119,7 +119,7 @@ Follow the steps for your dataset's evaluation level.
     - **Sample**: add a sample of the matching sessions.
     - **Clone**: when filters are active, choose **All messages** or **Filtered messages only**. **Filtered messages only** clones just the messages that match the filters.
 
-    Click **Add N to dataset** to add the dataset items. The button shows how many sessions will be added.
+    Click **Add N to dataset** to add the dataset items from those sessions. The button shows how many sessions will be added.
 
 === "Session level"
 

@@ -83,12 +83,11 @@ See [Tags on the Sessions List](../../concepts/sessions.md#tags-on-the-sessions-
     - The run was a preview.
     - No dataset item met the condition.
     - The dataset item failed.
-      Failed dataset items are never tagged, and a rule's tag from an earlier run is removed from a dataset item that fails.  
-
+      Failed items are never tagged, and a rule's tag from an earlier run is removed from an item that fails.
     - The dataset item has no chat message or session to tag.
       This is the most common cause.
-      It happens to dataset items that were added manually or from a CSV file.
-      It also happens to cloned dataset items you edited, because editing breaks the link to the original session.
+      It happens to items that were added manually or from a CSV file.
+      It also happens to cloned items you edited, because editing breaks the link to the original session.
       In message mode, a cloned human message with no AI response is not tagged either.
 - **A tag someone added by hand disappeared.**
   After each run, OCS removes a rule's tag from any dataset item in the run that no longer meets the condition.

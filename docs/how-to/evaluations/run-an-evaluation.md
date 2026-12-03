@@ -87,6 +87,7 @@ The **Evaluation Runs** page also shows **Trends** across runs and your **Spend*
 ## Download results
 
 Click **Download results** on a run page to download that run, or **Download Latest Results** on the runs page for the evaluation's latest results. Large files are prepared in the background and a download link appears when ready.
+
 The downloaded file has an **Applied Tags** column, which lists the tags that [tag rules](add-tag-rules.md) applied to each dataset item.
 The run page does not show tags.
 
@@ -99,12 +100,13 @@ See [Formula characters in exports and uploads](../../tech-hub/evaluations/datas
 To update results with values from a CSV file, for example after a human reviews them, open a completed run and click **Edit results**.
 Use **Download Template** to get a file in the expected format, edit it, and upload it.
 Map each CSV column to an evaluator output, or choose **Skip this column**, then click **Upload Results**.
-Existing results are updated, new dataset items are added, and the run's aggregates are recalculated.
+Existing results are updated and the run's aggregates are recalculated.
 
 ## Failed messages
 
 A dataset item fails when the chatbot cannot generate a response or an evaluator cannot return a result for it.
 Examples are a provider that has no credit left, a rate limit, or a model that returns no structured output.
+OCS labels failed dataset items as **Failed messages**.
 
 1. Click the **Errors** filter pill above the results table to show only the failed dataset items.
 2. Open a failed dataset item to see the reason it failed.

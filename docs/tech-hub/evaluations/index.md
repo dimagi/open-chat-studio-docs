@@ -23,7 +23,7 @@ flowchart LR
 
 ### Chatbot generation
 
-Messages can also optionally be passed into a [chatbot](../../concepts/chatbots/index.md), whose generation output will be available to the evaluators.
+Dataset items can also optionally be passed into a [chatbot](../../concepts/chatbots/index.md), whose generation output will be available to the evaluators.
 
 ### Session retention
 
