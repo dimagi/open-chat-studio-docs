@@ -2,14 +2,14 @@
 
 This guide shows you how to add [tag rules](../../concepts/evaluations/tag_rules.md) to an LLM evaluator.
 A tag rule tags a message or session automatically when an evaluator output meets a condition.
-You can then find the dataset items that need attention without reading every result.
+You can then find the sessions or messages that need attention without reading every result.
 
 For example, a support chatbot's evaluator might rate each session's goal completion as `yes`, `partial` or `no`.
 A rule that tags every `no` session as `goal-not-met` lets your team find those conversations and follow up on them first.
 
 ## Prerequisites
 
-- An evaluation whose dataset items come from [cloning sessions](../../concepts/evaluations/dataset.md#how-datasets-are-created), importing from an annotation queue, or auto-population.
+- An evaluation whose [dataset items](../../concepts/evaluations/dataset.md) come from [cloning sessions](../../concepts/evaluations/dataset.md#how-datasets-are-created), importing from an annotation queue, or auto-population.
   Dataset items created manually or from a CSV file are not tagged.
   See [Tag Rules](../../concepts/evaluations/tag_rules.md) for why.
 - An [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with at least one field in its [output schema](../../concepts/evaluations/evaluators.md#output-schema).

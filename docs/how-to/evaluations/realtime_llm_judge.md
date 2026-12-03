@@ -13,7 +13,7 @@ For background on evaluations, datasets, and evaluators, see [Evaluations](../..
 
 ## Step 1: Create a session-level dataset
 
-The dataset holds the sessions that the evaluator scores. Each dataset item is one complete session from your chatbot.
+The dataset holds the sessions that the evaluator scores. Each [dataset item](../../concepts/evaluations/dataset.md) is one complete session from your chatbot.
 
 Session-level datasets are the only dataset type that supports continuous auto-population from a live chatbot. The evaluation level is set at creation and **cannot be changed later**, so choose **Session level** before saving.
 
@@ -90,7 +90,9 @@ Filter the [sessions list](../../concepts/sessions.md#tags-on-the-sessions-list)
 
 **What happens after auto-run is turned on:**
 
-Each time the auto-population rule (Step 2) adds new sessions to the dataset, the evaluation runs automatically on just those dataset items. These are **delta runs**, and they appear alongside full runs in the runs list. Sessions you add to the dataset by hand do not start a run. See [Automatic delta evaluation runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs) for details.
+Each time the auto-population rule (Step 2) adds new sessions to the dataset, the evaluation runs automatically on just those dataset items.
+These are **delta runs**, and they appear alongside full runs in the runs list.
+Sessions you add to the dataset by hand do not start a run. See [Automatic delta evaluation runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs) for details.
 
 !!! note "Ongoing cost"
     Because auto-run keeps judging new sessions as they arrive, it keeps making LLM calls in the background. This adds to your team's total cost and usage over time, though it is never attributed to the source chatbot or its participants. See [Evaluation cost and usage](../../concepts/evaluations/evaluators.md#llm-evaluator) for details.

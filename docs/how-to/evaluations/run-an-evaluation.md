@@ -9,14 +9,14 @@ flowchart LR
     p --> run
     preview -- No --> run[Run]
     run --> results[Read results]
-    results -- Failed dataset items --> fix[Fix the cause]
+    results -- Failed messages --> fix[Fix the cause]
     fix --> run
     results -- Looks right --> done[Download]
 ```
 
 ## Prerequisites
 
-- A dataset with at least one dataset item. See [Create a Dataset](create-a-dataset.md).
+- A dataset with at least one [dataset item](../../concepts/evaluations/dataset.md). See [Create a Dataset](create-a-dataset.md).
 - At least one evaluator whose **[Evaluation mode](../../concepts/evaluations/evaluators.md)** matches the dataset's **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**.
 
 ## Create an evaluation
@@ -59,7 +59,7 @@ When a run completes, the run page shows:
 
 The results table has one row per dataset item, with a column for each evaluator output field.
 Use the filter pills above the table to show only the dataset items with a particular output value.
-Click a dataset item to see its details.
+Click a row to see the details for that dataset item.
 
 ### Choose which columns to show
 
@@ -96,17 +96,22 @@ See [Formula characters in exports and uploads](../../tech-hub/evaluations/datas
 
 ## Correct results
 
-To update results with values from a CSV file, for example after a human reviews them, open a completed run and click **Edit results**. Use **Download Template** to get a file in the expected format, edit it, and upload it. Map each CSV column to an evaluator output, or choose **Skip this column**, then click **Upload Results**. Existing results are updated, new rows are added, and the run's aggregates are recalculated.
+To update results with values from a CSV file, for example after a human reviews them, open a completed run and click **Edit results**.
+Use **Download Template** to get a file in the expected format, edit it, and upload it.
+Map each CSV column to an evaluator output, or choose **Skip this column**, then click **Upload Results**.
+Existing results are updated, new dataset items are added, and the run's aggregates are recalculated.
 
 ## Failed messages
 
-A dataset item fails when the chatbot cannot generate a response or an evaluator cannot return a result for it. Examples are a provider that has no credit left, a rate limit, or a model that returns no structured output.
+A dataset item fails when the chatbot cannot generate a response or an evaluator cannot return a result for it.
+Examples are a provider that has no credit left, a rate limit, or a model that returns no structured output.
 
 1. Click the **Errors** filter pill above the results table to show only the failed dataset items.
 2. Open a failed dataset item to see the reason it failed.
 3. Fix the cause, then run the evaluation again.
 
-Failed results are left out of the run's scores. For thresholds, notifications and the CSV error column, see [Failed messages](../../tech-hub/evaluations/index.md#failed-messages).
+Failed results are left out of the run's scores.
+For thresholds, notifications and the CSV error column, see [Failed messages](../../tech-hub/evaluations/index.md#failed-messages).
 
 ## Clear run history or delete the evaluation
 

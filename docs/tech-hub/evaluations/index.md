@@ -8,7 +8,9 @@ For a non-technical overview of datasets, evaluators, and how evaluation runs wo
 
 For the steps to create and start a run, see [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md).
 
-When an evaluation is run, each dataset item is first passed into the defined chatbot (if applicable). The result, with the added generation output, is then passed into each evaluator in parallel. The evaluators output structured data. This data is compiled into a table, whose rows are the dataset items and the columns are the evaluator output.
+When an evaluation is run, each [dataset item](../../concepts/evaluations/dataset.md) is first passed into the defined chatbot (if applicable).
+The result, with the added generation output, is then passed into each evaluator in parallel.
+The evaluators output structured data. This data is compiled into a table, whose rows are the dataset items and the columns are the evaluator output.
 
 ```mermaid
 flowchart LR
@@ -48,7 +50,7 @@ For what a failed dataset item is and how to find and fix them, see [Run an Eval
 
 - **[Dataset Structure](./dataset-structure.md)** — field-level reference for dataset items, cloning field mappings, history syntax, and CSV format details.
 - **[Evaluator Reference](./evaluator-reference.md)** — template variables for LLM evaluator prompts, output validation, and tag reconciliation on rerun.
-- **[Python Evaluator](./python_evaluator.md)** — write custom Python code to score messages, for deterministic rules or logic an LLM prompt can't reliably express.
+- **[Python Evaluator](./python_evaluator.md)** — write custom Python code to score dataset items, for deterministic rules or logic an LLM prompt can't reliably express.
   See [Evaluators](../../concepts/evaluations/evaluators.md#python-evaluator) for when to choose it over the LLM Evaluator.
 - **[Auto-Population Rules](./auto_population.md)** — continuously ingest new sessions from a live chatbot into a session-level dataset, and run delta evaluations on the new dataset items.
   See [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md) for a worked setup.

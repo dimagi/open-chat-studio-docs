@@ -1,6 +1,7 @@
 # Evaluation Datasets
 
 An evaluation needs example conversations to test against.
+
 A **dataset** is a collection of test cases that the [evaluators](./evaluators.md) score.
 Each test case is a **dataset item**: a message pair or a whole session, depending on the dataset's [evaluation level](#evaluation-levels).
 In OCS, a [session](../sessions.md) is a conversation thread between a participant and your chatbot on a specific channel.
@@ -75,7 +76,7 @@ Which methods are available depends on the evaluation level.
 
 ## Sharing a dataset item
 
-Each dataset item in the dataset table has a link button that copies a direct link to that item.
+Each row in the dataset table has a link button that copies a direct link to that dataset item.
 Anyone who opens the link is taken to the item, which is highlighted.
 Use it to refer to a specific test case in a discussion.
 
