@@ -36,6 +36,7 @@ When cloning into a message-level dataset, or importing from an annotation queue
 Messages without a partner still become dataset items.
 A human message with no reply, for example, because generation failed, becomes a dataset item with an empty AI response.
 An AI message with no preceding human message, such as a scheduled message or a seed message, becomes a dataset item with an empty human message.
+
 ### Session-level datasets
 
 When cloning into a session-level dataset, one dataset item is created per session rather than one per message pair.

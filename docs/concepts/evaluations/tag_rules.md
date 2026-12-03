@@ -15,7 +15,7 @@ In message mode they appear on the message in the session view.
     Tag rules can only tag a chat message or session that exists in OCS.
     Dataset items you create manually or upload from a CSV file have neither, so rules never tag them, even if the output meets the condition.
     Use tag rules with datasets built by [cloning sessions](dataset.md#how-datasets-are-created), importing from an annotation queue, or auto-population.
-    Editing a cloned dataset item breaks its link to the session, so keep cloned dataset items unedited.
+    Editing a cloned item breaks its link to the session, so keep cloned items unedited.
     See [Common issues](../../how-to/evaluations/add-tag-rules.md#common-issues).
 
 ## How tag rules work
@@ -29,8 +29,8 @@ The evaluator's mode decides what gets tagged:
 - **Session mode**: the session's chat.
 
 A dataset item can be tagged only if it has a chat message or session in OCS.
-This is checked for each dataset item, so a dataset can mix taggable and untaggable items.
-See [Common issues](../../how-to/evaluations/add-tag-rules.md#common-issues) for why a dataset item might not be tagged.
+This is checked for each item, so a dataset can mix taggable and untaggable items.
+See [Common issues](../../how-to/evaluations/add-tag-rules.md#common-issues) for why an item might not be tagged.
 
 Tags follow the latest results.
 After each run, a rule removes its tag from any message or session in the run that no longer meets its condition.

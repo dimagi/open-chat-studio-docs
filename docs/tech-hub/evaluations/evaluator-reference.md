@@ -173,7 +173,7 @@ The per-result detail panel shows it as a **Judged response** block under the ge
 
 ### Errors
 
-- If the name matches nothing, that message gets an error result that lists the available spans.
+- If the name matches nothing, that dataset item gets an error result that lists the available spans.
   A typo therefore shows up on the first run.
 - If the matched span errored, the span is not judged and the result shows the span's error text.
 
