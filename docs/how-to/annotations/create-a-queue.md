@@ -6,7 +6,7 @@ To understand what queues, schema fields and reviews are before you start, read 
 
 ## Prerequisites
 
-- Chatbot sessions to review, or a finished [dataset](../evaluations/create-a-dataset.md) with dataset items linked to sessions.
+- Chatbot sessions to review, or a finished [dataset](../evaluations/create-a-dataset.md) with [dataset items](../../concepts/evaluations/dataset.md) linked to sessions.
 
 ## Create the Queue
 

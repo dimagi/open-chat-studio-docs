@@ -23,9 +23,11 @@ If a rule fails repeatedly (e.g. due to a misconfigured filter or a transient da
 
 ## Automatic delta evaluation runs
 
-Auto-population works together with the **Auto-run when new rows are auto-populated** setting on an evaluation (stored as `auto_run_on_append`). When new sessions are added to a dataset by an auto-population rule, any evaluation that uses that dataset *and* has this setting turned on runs automatically against the newly added rows.
+Auto-population works together with the **Auto-run when new rows are auto-populated** setting on an evaluation (stored as `auto_run_on_append`).
+When new sessions are added to a dataset by an auto-population rule, any evaluation that uses that dataset *and* has this setting turned on runs automatically against the newly added [dataset items](../../concepts/evaluations/dataset.md).
 
-Each automatic run scores only the dataset items added in that ingestion cycle, producing a **delta** result set rather than re-evaluating every dataset item. The evaluation run table lists both **full** runs (which score the entire dataset) and **delta** runs (which score only newly added dataset items), so you can track results from manual full runs and automatic delta runs side by side.
+Each automatic run scores only the dataset items added in that ingestion cycle, producing a **delta** result set rather than re-evaluating every dataset item.
+The evaluation run table lists both **full** runs (which score the entire dataset) and **delta** runs (which score only newly added dataset items), so you can track results from manual full runs and automatic delta runs side by side.
 
 Manual filter-import and CSV-import paths do not trigger automatic evaluation runs — only the auto-population path does.
 

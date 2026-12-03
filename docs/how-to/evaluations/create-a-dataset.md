@@ -1,6 +1,8 @@
 # Create a Dataset
 
-A dataset is the set of conversations or test cases that an evaluation scores, so its dataset items decide what your evaluation checks. This guide explains the ways to add dataset items to a dataset.
+A dataset is a collection of test cases that an evaluation scores, so the cases you choose decide what it checks.
+Each test case is called a **[dataset item](../../concepts/evaluations/dataset.md)**.
+This guide explains how to create a dataset and add items to it.
 
 Before you start, read [Evaluation Datasets](../../concepts/evaluations/dataset.md) to understand evaluation levels and which creation mode to use.
 

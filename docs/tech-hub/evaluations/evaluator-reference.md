@@ -1,7 +1,7 @@
 # Evaluator Reference
 
 This page is a reference for LLM evaluator prompts, spans, output validation and tag rule reconciliation.
-Use it when writing an evaluator prompt, targeting one part of a generation, or working out why a dataset item failed or lost a tag.
+Use it when writing an evaluator prompt, targeting one part of a generation, or working out why a [dataset item](../../concepts/evaluations/dataset.md) failed or lost a tag.
 
 For what evaluators are and when to use each type, see [Evaluators](../../concepts/evaluations/evaluators.md).
 For tag rules, see [Tag Rules](../../concepts/evaluations/tag_rules.md).
