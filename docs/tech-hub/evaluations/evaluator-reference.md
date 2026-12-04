@@ -108,7 +108,7 @@ For an overview, see [Evaluating part of a generation](../../concepts/evaluation
 |---|---|
 | **What to evaluate** | What to target: **The whole bot reply** (default), **A pipeline node**, **A tool call** or **An LLM call**. |
 | **Node name**, **Tool name** or **LLM node name** | The node, tool or LLM node to pick. The label follows the selected type. Shown and required only once a step is selected. |
-| **Evaluate this step's output instead of the bot's reply** | When on, the step's output replaces the bot's reply as the response being judged, so `{generated_response}` holds the step's output. Shown only once a step is selected. |
+| **Evaluate this step's output instead of the bot's reply** | When on, the step's output replaces the chatbot's reply as the response being judged, so `{generated_response}` holds the step's output. Shown only once a step is selected. |
 
 The help text for the name field is:
 
