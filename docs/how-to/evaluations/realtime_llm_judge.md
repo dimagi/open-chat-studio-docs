@@ -13,7 +13,7 @@ For background on evaluations, datasets, and evaluators, see [Evaluations](../..
 
 ## Step 1: Create a session-level dataset
 
-The dataset holds the sessions that the evaluator scores. Each row is one complete session from your chatbot.
+The dataset holds the sessions that the evaluator scores. Each [dataset item](../../concepts/evaluations/dataset.md) is one complete session from your chatbot.
 
 Session-level datasets are the only dataset type that supports continuous auto-population from a live chatbot. The evaluation level is set at creation and **cannot be changed later**, so choose **Session level** before saving.
 
@@ -66,7 +66,7 @@ Define the output schema fields to match what you reference in the prompt. See [
 ## Step 4 (optional): Add tag rules to flag results automatically
 
 [Tag rules](../../concepts/evaluations/tag_rules.md) apply a tag to a session automatically when an evaluator output field meets a condition.
-Use them to find the sessions you need to review without checking every row.
+Use them to find the sessions you need to review without checking every dataset item.
 Add them in the **Tag Rules** section of the evaluator form.
 See [Add Tag Rules](add-tag-rules.md) for the steps and the [condition types](add-tag-rules.md#conditions-by-field-type).
 
@@ -90,7 +90,9 @@ Filter the [sessions list](../../concepts/sessions.md#tags-on-the-sessions-list)
 
 **What happens after auto-run is turned on:**
 
-Each time the auto-population rule (Step 2) adds new sessions to the dataset, the evaluation runs automatically on just those rows. These are **delta runs**, and they appear alongside full runs in the runs list. Sessions you add to the dataset by hand do not start a run. See [Automatic delta evaluation runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs) for details.
+Each time the auto-population rule (Step 2) adds new sessions to the dataset, the evaluation runs automatically on just those dataset items.
+These are **delta runs**, and they appear alongside full runs in the runs list.
+Sessions you add to the dataset by hand do not start a run. See [Automatic delta evaluation runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs) for details.
 
 !!! note "Ongoing cost"
     Because auto-run keeps judging new sessions as they arrive, it keeps making LLM calls in the background. This adds to your team's total cost and usage over time, though it is never attributed to the source chatbot or its participants. See [Evaluation cost and usage](../../concepts/evaluations/evaluators.md#llm-evaluator) for details.
@@ -99,7 +101,7 @@ Each time the auto-population rule (Step 2) adds new sessions to the dataset, th
 
 After setup, confirm the pipeline is running end to end:
 
-1. **New sessions appear in the dataset** — once a new session matches the rule's filter, the dataset row count should increase within the [polling interval](../../tech-hub/evaluations/auto_population.md#how-ingestion-works).
+1. **New sessions appear in the dataset** — once a new session matches the rule's filter, the dataset item count should increase within the [polling interval](../../tech-hub/evaluations/auto_population.md#how-ingestion-works).
 2. **Delta runs appear in the run table** — each ingestion cycle that adds new sessions should produce a corresponding delta run entry.
 3. **Tags appear on matching sessions** — if you configured tag rules, use the **Tags** filter on the [sessions list](../../concepts/sessions.md#tags-on-the-sessions-list) to check that sessions meeting the conditions are tagged.
 

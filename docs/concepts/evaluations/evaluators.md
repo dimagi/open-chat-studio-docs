@@ -1,7 +1,7 @@
 # Evaluators
 
 A dataset of example conversations is useful only once it has been scored, and an **evaluator** does the scoring.
-An evaluator looks at each message and, optionally, your chatbot's generated response to it.
+An evaluator looks at each dataset item and, optionally, your chatbot's generated response to it.
 It outputs a score for whatever matters for your use case, such as whether the response was accurate, on-topic or polite.
 
 You can run several evaluators over the same [dataset](dataset.md) at once.
@@ -49,7 +49,7 @@ Consider the conversation context: {context.topic}
 
 ### Template variables
 
-A prompt can include variables that are filled in for each row.
+A prompt can include variables that are filled in for each dataset item.
 Examples are the participant's message, the chatbot's response, or the conversation so far.
 Which variables are available depends on the evaluator's evaluation mode.
 A session-level evaluator works from the whole conversation, not a single message.
@@ -71,7 +71,7 @@ You can specify the data type for each field to ensure structured, validated out
 - **binary**: A yes/no result, stored as 1 or 0.
   You can set the label shown for each value, such as **Correct** and **Incorrect**.
   The defaults are **True** and **False**.
-  Run results show the share of rows that scored 1.
+  Run results show the share of dataset items that scored 1.
 
 OCS checks the LLM's output against these types and asks again if it doesn't match.
 See [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output-validation) for the retry rules and what happens when the model gives no structured output.
@@ -91,7 +91,7 @@ See [Tag Rules](./tag_rules.md) to automatically tag sessions or messages based 
 ### Python evaluator
 
 Use the Python Evaluator when you need deterministic rules, custom string matching, or logic that an LLM prompt cannot reliably express.
-It runs custom code against each message instead of an LLM prompt.
+It runs custom code against each dataset item instead of an LLM prompt.
 
 See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md) for the function signature, arguments, and a worked example.
 
@@ -178,5 +178,5 @@ The **Unarchive** action is only shown to users who have delete permission for e
 
 - [Evaluator Reference](../../tech-hub/evaluations/evaluator-reference.md): template variables, output validation and tag reconciliation.
 - [Tag Rules](tag_rules.md): tag results that meet a condition.
-- [Evaluation Datasets](dataset.md): the rows that evaluators score.
+- [Evaluation Datasets](dataset.md): the dataset items that evaluators score.
 - [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md): pair evaluators with a dataset and run them.

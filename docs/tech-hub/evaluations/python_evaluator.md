@@ -1,6 +1,7 @@
 # Python Evaluator
 
-The Python Evaluator runs custom code against each message.
+The Python Evaluator runs custom code against each [dataset item](../../concepts/evaluations/dataset.md).
+
 It suits deterministic rules, custom string matching, or logic an LLM prompt can't reliably express.
 See [Evaluators](../../concepts/evaluations/evaluators.md#python-evaluator) for when to choose it over the [LLM Evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator).
 

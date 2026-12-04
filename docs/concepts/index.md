@@ -58,14 +58,14 @@ The chatbot then answers from current documentation without you re-uploading fil
 
 [Evaluation Dataset](evaluations/dataset.md)
 : A collection of test cases that evaluators score.
-Each row is a message pair or a session, depending on the dataset's evaluation level.
+Each dataset item is a message pair or a session, depending on the dataset's evaluation level.
 
 [Evaluations](evaluations/index.md)
 : A built-in testing system that scores your chatbot's individual responses or whole conversations.
 It checks them against criteria you define, such as accuracy, tone, or staying on topic.
 
 [Evaluator](evaluations/evaluators.md)
-: Scores each row of a dataset against criteria you define, using an LLM prompt or Python code.  
+: Scores each dataset item against criteria you define, using an LLM prompt or Python code.
 
 [Events](events.md)
 : Automated actions that fire when something happens in a chatbot session, after a period of inactivity, or at a scheduled date and time.
