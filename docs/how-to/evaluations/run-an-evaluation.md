@@ -59,6 +59,27 @@ When a run completes, the run page shows:
 
 The results table has one row per message or session, with a column for each evaluator output field. Use the filter pills above the table to show only rows with a particular output value. Click a row to see its details.
 
+### Choose which columns to show
+
+By default, the table shows the message data that the run's evaluators use: **Dataset Input**, **Dataset Output**, **Generated Response**, or individual message context keys.
+For LLM evaluators, OCS reads the variables in the prompt, such as `{input.*}`, `{output.*}`, `{generated_response}` and `{context.key}`.
+For Python evaluators, or when OCS cannot work out what an evaluator reads, the table shows **Dataset Input** and **Generated Response**.
+**Generated Response** appears in the menu only when an evaluator uses it or a row has a value for it.
+
+For session evaluations, the **Preview** column (the session history) is hidden by default because it holds a lot of text.
+The **Links** column is shown by default.
+
+To change the columns:
+
+1. Click **Columns** next to the filter pills.
+2. Choose the columns to show or hide. You can show or hide any column, including evaluator output fields and **Cost**.
+3. To undo your changes, click **Reset to defaults**.
+
+Your choice is saved for that evaluation in your browser.
+It is not shared with other users or browsers.
+Filter pills, sorting and pagination keep your column choice.
+The row details panel is not affected.
+
 The **Evaluation Runs** page also shows **Trends** across runs and your **Spend** on the evaluation for the last 30 days and for all time.
 
 ## Download results
