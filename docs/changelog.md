@@ -11,6 +11,9 @@ hide:
 
     Looking for older entries? See the [GitHub release notes](https://github.com/dimagi/open-chat-studio-docs/releases).
 
+## Dec 4, 2026
+* **CHANGE** On the evaluator form, the **Span**, **Span name** and span output settings moved into a collapsed **Advanced: evaluate a specific step** section, which opens automatically when an evaluator already targets a step. The settings are renamed to **What to evaluate** (with options **The whole bot reply**, **A pipeline node**, **A tool call** and **An LLM call**), **Node name**/**Tool name**/**LLM node name**, and **Evaluate this step's output instead of the bot's reply**. Switching back to **The whole bot reply** clears the name and the toggle. See [Spans](tech-hub/evaluations/evaluator-reference.md#spans).
+
 ## Dec 1, 2026
 * **BUG** Fixed a server error when deleting an authentication provider that a document source still referenced. Deleting a provider is no longer blocked by document sources that have been deleted. If a document source in use references the provider, the **Cannot delete** dialog now lists the collections that hold those sources, including collection versions as `<collection name> [vN]`. See [Authentication Providers](concepts/team/authentication_providers.md).
 

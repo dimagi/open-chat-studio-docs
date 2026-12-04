@@ -23,7 +23,7 @@ For where each value comes from, see [Dataset Structure](dataset-structure.md#da
     | `{session_state.[key]}` | Any field from the session's state, e.g. `{session_state.step}` |
     | `{full_history}` | Complete conversation history as formatted text |
     | `{generation.node_outputs}`, `{generation.path}`, and five more | What the chatbot did during the generation step. See [Generation variables](#generation-variables). |
-    | `{span.input}`, `{span.output}`, `{span.error}` | The input, output and error of the selected [span](#spans). Only available when **Span** is `node`, `tool` or `llm`. |
+    | `{span.input}`, `{span.output}`, `{span.error}` | The input, output and error of the selected [span](#spans). Only available when **What to evaluate** is **A pipeline node**, **A tool call** or **An LLM call**. |
 
 === "Session level"
 
@@ -98,6 +98,7 @@ Participants renamed by evaluation runs before this change keep the name.
 
 A span is one part of the chatbot's generation: a node, a tool call or an LLM call.
 An evaluator can target a span instead of the whole reply.
+The settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
 Use a span to check one node's output or a tool's result without judging the whole reply.
 For an overview, see [Evaluating part of a generation](../../concepts/evaluations/evaluators.md#evaluating-part-of-a-generation).
 
@@ -105,9 +106,18 @@ For an overview, see [Evaluating part of a generation](../../concepts/evaluation
 
 | Setting | Description |
 |---|---|
-| **Span** | What to target: `reply` (the whole reply, default), `node`, `tool` (a tool call) or `llm` (an LLM call). |
-| **Span name** | The node, tool or LLM node to pick. Required when **Span** is `node`, `tool` or `llm`. |
-| **Use the span's output as the generated response** | When on, the evaluator judges the span's output as `generated_response`. Requires **Span** to be `node`, `tool` or `llm`. |
+| **What to evaluate** | What to target: **The whole bot reply** (default), **A pipeline node**, **A tool call** or **An LLM call**. |
+| **Node name**, **Tool name** or **LLM node name** | The node, tool or LLM node to pick. The label follows the selected type. Shown and required only once a step is selected. |
+| **Evaluate this step's output instead of the bot's reply** | When on, the step's output replaces the chatbot's reply as the response being judged, so `{generated_response}` holds the step's output. Shown only once a step is selected. |
+
+The help text for the name field is:
+
+- **Node name**: the name of the pipeline node, as shown in the pipeline editor.
+- **Tool name**: the name of the tool the bot called.
+- **LLM node name**: the name of the LLM node whose model call to judge.
+
+Switching back to **The whole bot reply** clears the name and the toggle.
+The form also shows how the step reaches the evaluator: `{span.input}`, `{span.output}` and `{span.error}` for LLM evaluators, and the `span` argument for Python evaluators.
 
 ### Matching rules
 
@@ -144,7 +154,7 @@ Sub-keys, indexes and format specs, such as `{span.output[0]}`, are rejected.
 If the name matches more than once, such as a node that ran twice or a tool called twice, the variables render as lists.
 The 10,000-character cap applies to these prompt variables.
 
-### Use the span's output as the generated response
+### Evaluate this step's output instead of the bot's reply
 
 With this setting on, `{generated_response}` contains the span's output instead of the chatbot's reply.
 When several spans match, the last match is used.
@@ -157,9 +167,9 @@ The per-result detail panel shows it as a **Judged response** block under the ge
 
 ### Validation
 
-- An LLM evaluator prompt that references `{span.*}` while **Span** is `reply` is rejected.
-- Session-level evaluators cannot set **Span** to `node`, `tool` or `llm`, because no generation runs.
-- An evaluation config with generation turned off refuses evaluators whose **Span** is `node`, `tool` or `llm`.
+- An LLM evaluator prompt that references `{span.*}` while **What to evaluate** is **The whole bot reply** is rejected.
+- Session-level evaluators cannot select a step, because no generation runs.
+- An evaluation config with generation turned off refuses evaluators that select a step.
 
 ### Errors
 

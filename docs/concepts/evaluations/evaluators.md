@@ -101,17 +101,22 @@ By default, an evaluator judges the chatbot's whole reply.
 An evaluator can instead target one part of what the chatbot did during generation.
 This is useful when you want to check a single node's output, a tool's return value, or the messages sent to a model.
 
-Each evaluator has three settings for this:
+These settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
+The section opens automatically when the evaluator already selects a step, and its header shows a badge such as "A tool call: file-search".
+The settings are not available in session mode.
+Each part of a generation that you can target is called a span.
 
-- **Span**: the part to target.
-  The options are `reply` (the whole reply, the default), `node`, `tool` and `llm`.
-- **Span name**: which node, tool or LLM node to pick.
-  It is required when you choose a node, tool call or LLM call.
-- **Use the span's output as the generated response**: when on, the evaluator judges the span's output instead of the chatbot's reply.
+- **What to evaluate**: the part to target.
+  The options are **The whole bot reply** (the default), **A pipeline node**, **A tool call** and **An LLM call**.
+- **Node name**, **Tool name** or **LLM node name**: which node, tool or LLM node to pick.
+  This field appears once you select a step, and it is required.
+- **Evaluate this step's output instead of the bot's reply**: when on, the evaluator judges the step's output instead of the chatbot's reply.
+  This toggle appears once you select a step.
 
+Switching back to **The whole bot reply** clears the name and the toggle.
 The whole pipeline still runs.
 The evaluator judges the output of one part of that run.
-Existing evaluators keep working unchanged, because the default, `reply`, means the whole reply.
+Existing evaluators keep working unchanged, because the default means the whole reply.
 
 For the settings, matching rules, prompt variables and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
 For Python evaluators, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
