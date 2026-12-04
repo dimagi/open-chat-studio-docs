@@ -77,7 +77,7 @@ It is a dict with these keys:
 | `error` | The span's error text, if any. |
 
 If several spans match, `kwargs["span"]` is a list of these dicts.
-If **Span** is `reply`, it is `None`.
+If **What to evaluate** is **The whole bot reply**, it is `None`.
 
 ```python
 def main(input: dict, output: dict, context: dict, full_history: str, generated_response: str, **kwargs) -> dict:
@@ -88,7 +88,7 @@ def main(input: dict, output: dict, context: dict, full_history: str, generated_
     return {"has_span": True, "last_output_length": len(str(spans[-1]["output"]))}
 ```
 
-To judge the span's output as `generated_response`, see [Use the span's output as the generated response](evaluator-reference.md#use-the-spans-output-as-the-generated-response).
+To judge the span's output as `generated_response`, see [Evaluate this step's output instead of the bot's reply](evaluator-reference.md#evaluate-this-steps-output-instead-of-the-bots-reply).
 
 ## Example
 
