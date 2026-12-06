@@ -25,6 +25,7 @@ hide:
 * **NEW** The trace detail page now has a **Custom Action Requests** section listing each HTTP request a Custom Action made during the turn, with its status, method, URL, duration, and the request and response headers and bodies. Credentials are shown as `[REDACTED]`, including when an API echoes them back. Teams with a Langfuse provider also see each request as a `custom_action_request` event on the tool span. See [Custom Action Tracing](tech-hub/custom_action/tracing.md).
 
 ## Nov 20, 2026
+* **CHANGE** Redesigned the **Chat Widget & API** channel dialog. Creating a channel now asks only for a name and the allowed domains, then opens the **Embed & API** tab with the chatbot ID, embed token and embed code. Editing a channel opens a **Settings** tab with every editable field and an **Embed & API** tab. Allowed domains are added and removed one at a time as chips. A pill on the tab row warns when a site runs an out-of-date widget, and **Delete** now asks for confirmation. Other channel types keep their current dialog. See [Chat Widget](chat_widget/index.md#getting-started).
 * **BUG** Fixed follow-up messages sent by events (such as a timeout nudge), manually started sessions and broadcasts being tagged with the unreleased version (`vN-unreleased`) and traced against it. These messages now use the chatbot's published version, or the working version if no version is published.
 
 ## Nov 19, 2026

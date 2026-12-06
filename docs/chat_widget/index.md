@@ -37,10 +37,24 @@ Before embedding, you must [create a chatbot in Open Chat Studio](../tutorials/f
 
       1. **Log in** to Open Chat Studio.
       2. Navigate to the **Chatbot** you wish to embed.
-      3. Click on the :material-plus: (plus) icon and select **Embedded Widget** from the dropdown.
-      4. Complete the form (provide a name and any configuration options) and click **Create**.
+      3. Click on the :material-plus: (plus) icon and select **Chat Widget & API** from the dropdown.
+      4. Enter a name and the domains where the widget may be embedded, then click **Create**.
 
-      A new dialog will open with all the necessary details to embed your bot. You can either copy the chatbot ID and embed token for manual setup or use the **Copy Widget Embed Code** to copy a fully configured HTML snippet.
+         Add each domain as a chip: type it and press **Enter**, click **Add**, or paste a comma-separated list.
+         Select **Allow all domains** to disable the domain input and allow embedding on any site.
+
+      After you create the channel, the dialog opens on the **Embed & API** tab.
+      This tab shows the chatbot ID, the embed token, and the embed script tag as code.
+      Copy the chatbot ID and embed token for manual setup, or use the copy button on the script tag to copy a configured HTML snippet.
+
+      To change the channel later, open it again.
+      The dialog opens on the **Settings** tab, which has every editable field.
+      The **Embed & API** tab shows the minimum widget version and the last version your site reported.
+      If your site runs an out-of-date widget, a pill on the tab row says so and opens **Embed & API**.
+
+      !!! note
+          The embed code is built from the saved credential.
+          If you change the credential on **Settings**, the code and copy button are hidden, and the dialog shows "Save to update the embed code", until you save.
 
 3. Insert the widget where you want the chat button.
 
