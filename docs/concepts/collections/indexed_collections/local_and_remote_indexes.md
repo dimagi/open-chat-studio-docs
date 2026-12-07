@@ -72,6 +72,24 @@ OCS breaks uploaded documents into smaller parts called **chunks**.
 The default settings work well for most use cases.
 For chunk size, chunk overlap and embedding model selection, see [Local Index Optimization](../../../tech-hub/collections/local-index-optimization.md).
 
+### How local indexes retrieve content
+
+Local indexes use the following retrieval features.
+They are available to all teams and need no feature flag.
+
+- **Hybrid search**: runs for every local index.
+  OCS combines vector search (matching by meaning) with keyword search (full-text matching).
+  It merges the two result lists by rank, so a chunk that ranks well in either list can appear in the results.
+  Remote indexes use vector search only.
+- **Reranking**: runs when the collection has a reranker provider and a rerank model configured.
+  A reranker rescores the candidate chunks against the query and returns the best matches.
+  Without both settings, OCS keeps the hybrid search ranking.
+  If the reranker fails, OCS also keeps that ranking.
+- **Contextual retrieval**: runs at indexing time when the collection has it enabled and has a contextualizer provider and model set.
+  A chat model writes a short header that places each chunk in its source document.
+  OCS embeds the header together with the chunk text.
+  If the header can't be generated, the file still indexes without it.
+
 ### Importing CSV/TSV rows
 
 You can import a `.csv` or `.tsv` file so each row becomes its own searchable record.
