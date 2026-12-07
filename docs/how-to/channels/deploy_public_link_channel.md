@@ -76,8 +76,12 @@ The **Share** dialog and the **Invitations** page show the removal date and link
 
 ### Notifications
 
-Team members who can add channels get an in-app notification when a chatbot still has legacy web chat participants and no live public link.
-A chatbot counts as affected if it had a legacy web chat session in the last 30 days.
+Team members who can add channels get an in-app notification about affected chatbots.
+A chatbot is affected if both of these are true:
+
+- A legacy web chat session was created for it in the last 30 days.
+- It lacks a published version, an enabled public link, or both.
+
 Each affected team gets one notification.
 Teams that have the flag on are not notified.
 
