@@ -23,7 +23,7 @@ Natural language filtering is available on the following tables:
     - `sessions from last week excluding WhatsApp`
     - `messages from participants in Ghana`
     - `failed traces from the past 3 days`
-    - `sessions not in any annotation queue` (teams with the human annotations feature flag)
+    - `sessions not in any annotation queue` (requires permission to view annotation queues)
 
 4. Click **✨ Generate**.
 
