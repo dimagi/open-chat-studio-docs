@@ -27,8 +27,8 @@ The path depends on how the participant arrived and what features are configured
 
 ### Web invitation flow
 
-!!! warning "Being retired"
-    The legacy web chat, including email invitations and the `/start/` link, is being retired.
+!!! warning "Past its removal date"
+    The legacy web chat, including email invitations and the `/start/` link, reached its removal date on 7 December 2026.
     New invitations can no longer be created.
     See [Moving off the legacy web chat](../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat).
 
