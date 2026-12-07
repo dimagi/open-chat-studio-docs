@@ -59,7 +59,8 @@ The **Share** dialog and the **Invitations** page show the removal date and link
 - Old `/start/` links, invitation links and email verification links return `410 Gone`, as does the chat page they open.
   The message points participants to the chatbot's public link if it has a live one, and to this guide otherwise.
 - A chat that a participant already has open can continue, but reloading the page returns `410 Gone`.
-- The full-page chat for logged-in users is not switched off by the flag.
+- The full-page chat for logged-in users is deprecated, but the flag doesn't switch it off, so it stays available for now.
+  To continue one of your own sessions, use **Continue Chat**, which opens a chat widget instead.
 
 ### Move a chatbot to the public link
 
@@ -77,8 +78,7 @@ The **Share** dialog and the **Invitations** page show the removal date and link
 
 Team members who can add channels get an in-app notification when a chatbot still has legacy web chat participants and no live public link.
 A chatbot counts as affected if it had a legacy web chat session in the last 30 days.
-The countdown reminders ended with the removal date.
-A team that is first detected after that date gets one notification.
+Each affected team gets one notification.
 Teams that have the flag on are not notified.
 
 Self-hosted operators: the enforcement flag, the response headers, and the notification task are described in [Legacy web chat retirement](../../tech-hub/legacy_web_chat_retirement.md).

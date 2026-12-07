@@ -30,6 +30,9 @@ The removal date is the `LEGACY_WEB_CHAT_SUNSET_AT` constant in the application 
 ## Notification task
 
 The Celery beat task `ocs_notifications.tasks.notify_http_sunsets` runs daily at 02:30, so Celery beat must be running for the notices to go out.
+A chatbot counts as affected if a legacy web chat session was created for it in the last 30 days.
+It doesn't count if it has both a published version and an enabled public link.
+The task skips teams that have the enforcement flag active.
 See [Notifications](../how-to/channels/deploy_public_link_channel.md#notifications) for who is notified and when.
 
 See the [operator changelog](https://github.com/dimagi/open-chat-studio/blob/main/CHANGELOG.md) for the upgrade notes that introduced the flag and the task.
