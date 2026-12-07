@@ -337,8 +337,8 @@ When enabled:
 ## :material-plus-circle-outline: Kiosk Mode: New Chat Button {#kiosk-new-chat-button}
 
 Kiosk mode (`mode="kiosk"`) is the mode used by the chatbot's public link page.
-By default, a kiosk user can start over only after the server ends the session.
-Set `show-new-chat-button="true"` to show a "Start new chat" button beside the message input.
+By default, a participant in kiosk mode can start over only after the server ends the session.
+Set `show-new-chat-button="true"` to show a **Start new chat** button beside the message input.
 Clicking it opens the same confirmation dialog as the header button in standard mode.
 Confirming clears the conversation, and a new session starts with the next message.
 
@@ -355,12 +355,12 @@ Confirming clears the conversation, and a new session starts with the next messa
 The button appears only when all of these are true:
 
 - The conversation has messages.
-- The session is not bound to the host page, that is, you did not set a specific `session-id`.
+- You did not set a `session-id` (the session is not bound to the host page).
 - The widget is not in [read-only mode](#read-only-mode).
-- The conversation is not closed. After the session ends, the existing "Start new chat" restart button replaces it.
+- The conversation is not closed. After the session ends, the existing **Start new chat** restart button replaces it.
 
 The button is disabled while files upload or a session starts.
-It stays enabled while the widget waits for a reply, so users can abandon a stalled reply.
+It stays enabled while the widget waits for a reply, so participants can start over if a reply does not arrive.
 
 !!! note "Embed kiosk widgets in a positioned container"
     In kiosk mode, the confirmation dialog overlay covers the chat area instead of the whole page.
