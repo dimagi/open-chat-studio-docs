@@ -76,13 +76,13 @@ The filter stores queue IDs, so saved filters keep working after you rename a qu
 The same filter is available in the dataset session pickers, the participants page and the queue's **Add Sessions** picker.
 
 !!! note
-    The column and filter appear only for teams with the human annotations feature flag.
+    The column and filter appear only if you have permission to view annotation queues.
     The column is not shown in the sessions table on the participant details page or on the Session Analysis page.
     The per-chatbot sessions page shows it.
 
 The sessions CSV export has a matching **Annotation Queues** column after **Session Tags**, for example `Safety QA (Completed), Tone (Pending)`.
-Columns after it move one position to the right.
-The header is always present so the layout is stable, but cells are empty for teams without the feature flag.
+The export leaves out this column if you do not have permission to view annotation queues, so column positions can differ between users.
+If you process the export with a script, refer to columns by header name rather than by position.
 
 ## Tags on the Sessions List
 
