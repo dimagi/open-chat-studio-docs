@@ -81,8 +81,8 @@ The same filter is available in the dataset session pickers, the participants pa
     The per-chatbot sessions page shows it.
 
 The sessions CSV export has a matching **Annotation Queues** column after **Session Tags**, for example `Safety QA (Completed), Tone (Pending)`.
-Columns after it move one position to the right.
-The export leaves out this column if you do not have permission to view annotation queues.
+The export leaves out this column if you do not have permission to view annotation queues, so column positions can differ between users.
+If you process the export with a script, refer to columns by header name rather than by position.
 
 ## Tags on the Sessions List
 
