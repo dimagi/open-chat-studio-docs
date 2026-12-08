@@ -2,6 +2,9 @@
 
 A public link gives your chatbot a hosted chat page that anyone can open — no embedding or website required. See [Public link](../../concepts/channels.md#public-link) for what it is and what participants see.
 
+!!! info "Moving from the legacy web chat?"
+    If you shared a `/start/` link or sent email invitations, see [Moving off the legacy web chat](#moving-off-the-legacy-web-chat).
+
 ## Prerequisites
 
 - A **published version** of your chatbot. Participants always reach the published version — if you haven't published one yet, they'll see a banner instead of the chat. See [Create & publish versions](../../tutorials/versioning_steps.md).
@@ -14,6 +17,8 @@ A public link gives your chatbot a hosted chat page that anyone can open — no 
 4. Click **Create**.
 
 The channel dialog then shows your link — something like `https://www.openchatstudio.com/c/<token>/` — with a **copy** button. You can also copy it from the **Copy link** chip next to the channel button on the chatbot's home page.
+
+![Chatbot page showing channels including the Public link and Copy Link chip](../../assets/images/chatbot-channels-with-public-link.png)
 
 Only one public link can be added per chatbot. If you already have one, add its welcome message and starter questions by opening the existing channel instead.
 
@@ -42,8 +47,10 @@ See [Disabling a channel](../../concepts/channels.md#disabling-a-channel) for ho
 The public link channel replaces the legacy web chat, which reached its removal date on 7 December 2026.
 The legacy web chat includes the public `/start/` link, email invitations, the chat page those links open, and the full-page chat for logged-in users.
 Its entry points keep working until a feature flag switches them off.
-Open Chat Studio controls the flag on the hosted service.
-Self-hosted operators control it themselves.
+
+!!! note "Who controls the feature flag"
+    Open Chat Studio controls the flag on the hosted service.
+    Self-hosted operators control it themselves.
 
 Invitations are now read-only: pending sessions are still listed, but you can't create or send new invitations.
 The **Share** dialog and the **Invitations** page show the removal date and link to this guide.
