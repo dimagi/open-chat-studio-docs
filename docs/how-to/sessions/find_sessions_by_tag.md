@@ -1,7 +1,7 @@
 # Find Sessions by Tag
 
 This guide shows you how to find the sessions that carry a tag, and how to see which message carries it.
-It applies to [session tags and message tags](../../concepts/tags.md#types-of-tags).
+It applies to [session tags and message tags](../../concepts/tags.md#message-tags-and-session-tags).
 
 For example, a `billing` tag is on the replies of your billing LLM node.
 Filtering by `billing` lists every session that included a billing reply, so you can review them together.

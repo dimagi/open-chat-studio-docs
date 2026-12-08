@@ -80,6 +80,7 @@ plugins:
       how-to/document_sources.md: how-to/collections/document_sources.md
       how-to/filter_collection_search_by_metadata.md: how-to/collections/filter_collection_search_by_metadata.md
       how-to/import_csv_tsv_rows.md: how-to/collections/import_csv_tsv_rows.md
+      how-to/reset_sessions.md: how-to/sessions/reset_sessions.md
 - macros:
     render_by_default: false
     force_render_paths: chat_widget/styling.md

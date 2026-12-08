@@ -39,8 +39,6 @@ Route tags are [system tags](../../concepts/tags.md#system-tags), so you cannot 
 
 Open a session after the router handles a message.
 The router's output message carries the route tag.
-To list sessions with the tag, see [Tags on the Sessions List](../../concepts/sessions.md#tags-on-the-sessions-list).
-
 ## Common issues
 
 - **A router tag is missing.**

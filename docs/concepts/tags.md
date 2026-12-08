@@ -21,8 +21,8 @@ They help you find the conversations and replies that matter without reading eve
 - **Tag with your own rules (advanced).**
   A [Python node](pipelines/nodes.md#python-node) can add tags from code.
 
-After you tag, use the **Tags** filter on the sessions list to see only the conversations you want.
-See [Tags on the Sessions List](sessions.md#tags-on-the-sessions-list).
+After you tag, use the **Tags** filter on the **All Sessions** screen to see only the conversations you want.
+See [Find Sessions by Tag](../how-to/sessions/find_sessions_by_tag.md).
 
 ## Message tags and session tags
 
@@ -37,8 +37,6 @@ Session tags appear in the **Tags** tile of the session summary at the top.
 Message tags appear beside each message's timestamp.
 Hover over a tag to see who added it, for example "Added by Participant".
 To add tags to a message, click the pencil icon (:fontawesome-solid-pencil:) beside its tags.
-
-To find sessions by tag, see [Find Sessions by Tag](../how-to/sessions/find_sessions_by_tag.md).
 
 ![Tags viewed for sessions and messages in Open Chat Studio](../assets/images/tags_screenshot.png)
 
