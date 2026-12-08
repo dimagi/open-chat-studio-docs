@@ -75,11 +75,11 @@ For chunk size, chunk overlap and embedding model selection, see [Local Index Op
 ### How local indexes retrieve content
 
 Local indexes use the following retrieval features.
-They are available to all teams and need no feature flag.
-
 - **Hybrid search**: runs for every local index.
-  OCS combines vector search (matching by meaning) with keyword search (full-text matching).
-  It merges the two result lists by rank, so a chunk that ranks well in either list can appear in the results.
+  OCS searches by meaning (vector search) and by keywords, then combines the two sets of results.
+  By default, content is a keyword match only if it contains every word of the search.
+  If no content is a keyword match, the results come from the search by meaning alone.
+  A search with [Metadata Filters](../../../tech-hub/collections/metadata-filters.md) uses keywords only.
   Remote indexes use vector search only.
 - **Reranking**: runs when the collection has a reranker provider and a rerank model configured.
   A reranker rescores the candidate chunks against the query and returns the best matches.
@@ -89,6 +89,7 @@ They are available to all teams and need no feature flag.
   A chat model writes a short header that places each chunk in its source document.
   OCS embeds the header together with the chunk text.
   If the header can't be generated, the file still indexes without it.
+  Imported CSV/TSV rows get no header.
 
 ### Importing CSV/TSV rows
 
