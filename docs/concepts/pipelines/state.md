@@ -1,13 +1,12 @@
 # Pipeline State
 
 **State** is data that the nodes in a [pipeline](index.md) read and write so they can share information.
-Examples are a symptom the participant reported, how urgent a message is, or the language they speak.
 Read this page to decide where to keep each piece of data.
 
 ## Why Pipelines Need State
 
 A pipeline is a series of separate [nodes](nodes.md).
-Each node receives only the output of the node before it.
+Each node's input is the output of the node before it.
 That is not enough for many chatbots.
 
 - A [router](router_nodes.md) may need to know what an earlier node decided.
@@ -54,20 +53,20 @@ The data changes like this:
    A Python node rates it "urgent" and stores that in temporary state.
    A Static Router reads the urgency and sends the message to the referral branch.
    The Python node also adds the symptom to session state.
-
 2. After the AI message is sent, the temporary state is discarded.
    The reported symptom stays.
-3. In the second human message, temporary state starts empty, so a node must rate this message again.
+3. In the second human message, temporary state holds only the new message's data.
+   The earlier urgency value is gone, so a node must rate this message again.
    The earlier symptom is still in session state, so the final summary can include both.
-4. A month later the patient starts a new check-in, which is a new session, for example after a session reset.
+4. A month later, after a session reset, the patient starts a new check-in.
    The symptom list starts empty, but the preferred language is still there.
 
 ## Session State
 
 A new session starts with empty session state, unless you supply it.
-Session state is not shared between sessions, including parallel sessions on channels such as Web and Slack.
 
-You can supply session state through the `session_data` parameter when you start a chat session or [trigger a bot message](https://www.openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) through the API, and when you [create evaluation test cases](../../how-to/evaluations/create-a-dataset.md).
+You can supply session state when you start a session through the API, and when you [create evaluation test cases](../../how-to/evaluations/create-a-dataset.md).
+For the API parameter, see [Python Node State and Attachments](../../tech-hub/python_node_state_and_attachments.md#session-state).
 
 ## Temporary State
 
@@ -84,6 +83,6 @@ Nothing carries over to the next human message.
 ## See also
 
 - [Python Node](../../tech-hub/python_node.md) — write code that reads and writes state.
-- [Python Node State and Attachments](../../tech-hub/python_node_state_and_attachments.md) — default keys, reserved keys, and the functions that read and write state in code.
+- [Python Node State and Attachments](../../tech-hub/python_node_state_and_attachments.md) — default keys and the functions that read and write state in code.
 - [Configure a Static Router](../../how-to/routers/static_router.md) — route on state data.
 - [Prompt Variables](../prompt_variables.md) — insert state into a prompt.

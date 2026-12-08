@@ -15,8 +15,8 @@ These prompt variables hold structured data.
 You can insert one value from them instead of the whole object:
 
 - `{participant_data}` — see [Participant Data](../concepts/participant_data.md)
-- `{temp_state}` — see [Temporary State](python_node.md#temporary-state)
-- `{session_state}` — see [Session State](python_node.md#session-state)
+- `{temp_state}` — see [Temporary State](../concepts/pipelines/state.md#temporary-state)
+- `{session_state}` — see [Session State](../concepts/pipelines/state.md#session-state)
 
 Use dot notation to access nested values, separating each level of nesting with a period.
 For example, if a participant's data looks like this:
