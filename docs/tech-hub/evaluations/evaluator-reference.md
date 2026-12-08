@@ -1,7 +1,7 @@
 # Evaluator Reference
 
 This page is a reference for LLM evaluator prompts, spans, output validation and tag rule reconciliation.
-Use it when writing an evaluator prompt, targeting one part of a generation, or working out why a row failed or lost a tag.
+Use it when writing an evaluator prompt, targeting one part of a generation, or working out why a [dataset item](../../concepts/evaluations/dataset.md) failed or lost a tag.
 
 For what evaluators are and when to use each type, see [Evaluators](../../concepts/evaluations/evaluators.md).
 For tag rules, see [Tag Rules](../../concepts/evaluations/tag_rules.md).
@@ -16,7 +16,7 @@ For where each value comes from, see [Dataset Structure](dataset-structure.md#da
     | Variable | Description |
     |---|---|
     | `{input.content}` | The human message content |
-    | `{output.content}` | The dataset message's AI response content. This may be an expected/reference answer (for manually created datasets) or the actual AI response (for session-cloned datasets). |
+    | `{output.content}` | The dataset item's AI response content. This may be an expected/reference answer (for manually created datasets) or the actual AI response (for session-cloned datasets). |
     | `{generated_response}` | The generated response from your chatbot (if generation is enabled) |
     | `{context.[parameter]}` | Any context variable, e.g. `{context.topic}` |
     | `{participant_data.[key]}` | Any field from the participant's data, e.g. `{participant_data.name}` |
@@ -173,7 +173,7 @@ The per-result detail panel shows it as a **Judged response** block under the ge
 
 ### Errors
 
-- If the name matches nothing, that message gets an error result that lists the available spans.
+- If the name matches nothing, that dataset item gets an error result that lists the available spans.
   A typo therefore shows up on the first run.
 - If the matched span errored, the span is not judged and the result shows the span's error text.
 
@@ -191,7 +191,7 @@ The evaluator tries again in two cases:
 - The output does not match the schema.
 - The provider returns a rate-limit or temporary error, such as a server error or timeout.
 
-It makes up to 3 attempts in total (the first call plus up to 2 retries) before the row fails.
+It makes up to 3 attempts in total (the first call plus up to 2 retries) before the dataset item fails.
 
 Binary fields are stored as 1 or 0.
 The labels you set are added to the field description that is sent to the model.
@@ -217,8 +217,8 @@ To keep tags consistent with the latest results, rerunning an evaluation reconci
 - Reconciliation removes a tag regardless of who applied it.
   A person may have added a tag that a tag rule also manages.
   If the new evaluator output does not meet that rule, the tag is removed.
-- **Full** runs, which score the entire dataset, reconcile every row.
-  **Delta** runs, which score only rows added by [auto-population](auto_population.md#automatic-delta-evaluation-runs), reconcile only the rows in their scope.
+- **Full** runs, which score the entire dataset, reconcile every dataset item.
+  **Delta** runs, which score only dataset items added by [auto-population](auto_population.md#automatic-delta-evaluation-runs), reconcile only the dataset items in their scope.
 - **Preview** runs neither apply nor remove tags.
 
 Tags whose names are not referenced by any tag rule on the run's evaluators are never touched by reconciliation.
