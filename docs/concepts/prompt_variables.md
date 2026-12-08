@@ -16,9 +16,9 @@ OCS supports these variables:
 - `{source_material}` - The [source material](../how-to/add_a_knowledge_base.md) linked to your chatbot.
 - `{media}` - The files in the linked [media collection](./collections/media_collections.md).
 - `{temp_state}` - Data kept only for the current pipeline run.
-  See [Temporary State](../tech-hub/python_node.md#temporary-state).
+  See [Temporary State](pipelines/state.md#temporary-state).
 - `{session_state}` - Data kept for the whole session.
-  See [Session State](../tech-hub/python_node.md#session-state).
+  See [Session State](pipelines/state.md#session-state).
 
 !!! info "Localizing injected datetime"
 
