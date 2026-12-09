@@ -68,8 +68,8 @@ Create a new GitHub release by comparing the current changelog with the previous
          `https://docs.openchatstudio.com/tech-hub/tools/#set-session-state-key`
          Example: `./chat_widget/index.md` →
          `https://docs.openchatstudio.com/chat_widget/`
-         Example: `concepts/sessions.md` →
-         `https://docs.openchatstudio.com/concepts/sessions/`
+         Example: `concepts/events.md` →
+         `https://docs.openchatstudio.com/concepts/events/`
 
 4. **Create the GitHub release:**
    - Use `gh release create --draft` with tag: $1
