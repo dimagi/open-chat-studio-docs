@@ -16,14 +16,14 @@ Natural language filtering is available on the following tables:
 
 ## How to use it
 
-1. Open any supported table (for example, navigate to a chatbot's **Sessions** tab).
+1. Open any supported table, for example the **All Sessions** screen (see [Find and Review Sessions](sessions/find_and_review_sessions.md)) or a chatbot's **Sessions** tab.
 2. Locate the natural language input field at the top of the filter area.
 3. Type a plain-English description of the records you want to see. For example:
 
     - `sessions from last week excluding WhatsApp`
     - `messages from participants in Ghana`
     - `failed traces from the past 3 days`
-    - `sessions not in any annotation queue` (teams with the human annotations feature flag)
+    - `sessions not in any annotation queue` (requires permission to view annotation queues)
 
 4. Click **✨ Generate**.
 

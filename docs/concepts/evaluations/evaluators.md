@@ -1,8 +1,8 @@
 # Evaluators
 
 A dataset of example conversations is useful only once it has been scored, and an **evaluator** does the scoring.
-An evaluator looks at each message and, optionally, your chatbot's generated response to it.
-It outputs a judgment on whatever matters for your use case, such as whether the response was accurate, on-topic or polite.
+An evaluator looks at each dataset item and, optionally, your chatbot's generated response to it.
+It outputs a score for whatever matters for your use case, such as whether the response was accurate, on-topic or polite.
 
 You can run several evaluators over the same [dataset](dataset.md) at once.
 A single evaluation run can then check multiple things, such as accuracy, tone and safety, without re-running your chatbot for each one.
@@ -14,8 +14,8 @@ Evaluators with the wrong mode for a dataset are hidden when you set up an evalu
 ## Evaluator types
 
 ### LLM evaluator
-The LLM Evaluator uses language models to evaluate responses based on a custom prompt.
-Use it as an [LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md) to evaluate the performance of a chatbot.
+The LLM evaluator uses a language model to evaluate responses against criteria you write in a prompt.
+This technique is known as LLM-as-a-judge.
 It can also assess the properties of both the participant's and the chatbot's messages.
 
 For the how-to guide, see [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md).
@@ -49,7 +49,7 @@ Consider the conversation context: {context.topic}
 
 ### Template variables
 
-A prompt can include variables that are filled in for each row.
+A prompt can include variables that are filled in for each dataset item.
 Examples are the participant's message, the chatbot's response, or the conversation so far.
 Which variables are available depends on the evaluator's evaluation mode.
 A session-level evaluator works from the whole conversation, not a single message.
@@ -71,7 +71,7 @@ You can specify the data type for each field to ensure structured, validated out
 - **binary**: A yes/no result, stored as 1 or 0.
   You can set the label shown for each value, such as **Correct** and **Incorrect**.
   The defaults are **True** and **False**.
-  Run results show the share of rows that scored 1.
+  Run results show the share of dataset items that scored 1.
 
 OCS checks the LLM's output against these types and asks again if it doesn't match.
 See [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output-validation) for the retry rules and what happens when the model gives no structured output.
@@ -82,10 +82,8 @@ See [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output
 |-------------|------|-------------|
 | expected_helpfulness | integer | The helpfulness, on a scale of 1-5, of the expected assistant message |
 | actual_helpfulness | integer | The helpfulness, on a scale of 1-5, of the actual assistant message |
-| user_sentiment | choice | The sentiment of the user message (options: positive, neutral, negative) |
-| confidence_score | float | Confidence in the evaluation, from 0.0 to 1.0 |
 | user_sentiment | choice | The sentiment of the participant's message (options: positive, neutral, negative) |
-| confidence_score | float | Confidence in the evaluation, from 0.0 to 1.0 |
+| confidence_score | float | Confidence in the score, from 0.0 to 1.0 |
 | answered_question | binary | Whether the assistant message answered the participant's question (labels: Answered, Not answered) |
 
 See [Tag Rules](./tag_rules.md) to automatically tag sessions or messages based on these output values.
@@ -93,9 +91,35 @@ See [Tag Rules](./tag_rules.md) to automatically tag sessions or messages based 
 ### Python evaluator
 
 Use the Python Evaluator when you need deterministic rules, custom string matching, or logic that an LLM prompt cannot reliably express.
-It runs custom code against each message instead of an LLM prompt.
+It runs custom code against each dataset item instead of an LLM prompt.
 
 See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md) for the function signature, arguments, and a worked example.
+
+## Evaluating part of a generation
+
+By default, an evaluator judges the chatbot's whole reply.
+An evaluator can instead target one part of what the chatbot did during generation.
+This is useful when you want to check a single node's output, a tool's return value, or the messages sent to a model.
+
+These settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
+The section opens automatically when the evaluator already selects a step, and its header shows a badge such as "A tool call: file-search".
+The settings are not available in session mode.
+Each part of a generation that you can target is called a span.
+
+- **What to evaluate**: the part to target.
+  The options are **The whole bot reply** (the default), **A pipeline node**, **A tool call** and **An LLM call**.
+- **Node name**, **Tool name** or **LLM node name**: which node, tool or LLM node to pick.
+  This field appears once you select a step, and it is required.
+- **Evaluate this step's output instead of the bot's reply**: when on, the evaluator judges the step's output instead of the chatbot's reply.
+  This toggle appears once you select a step.
+
+Switching back to **The whole bot reply** clears the name and the toggle.
+The whole pipeline still runs.
+The evaluator judges the output of one part of that run.
+Existing evaluators keep working unchanged, because the default means the whole reply.
+
+For the settings, matching rules, prompt variables and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
+For Python evaluators, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
 
 ## Copying an evaluator
 
@@ -108,7 +132,7 @@ Copy an evaluator to reuse its configuration as a starting point for a new one.
 The copy is named `<name> (copy)`.
 It has the same type, prompt, output schema, evaluation mode, provider, model, and [tag rules](./tag_rules.md) as the original.
 
-The copy starts active and is not part of any evaluation config.
+The copy starts active and is not used in any evaluation.
 Results and aggregates are not copied.
 
 You can also copy an archived evaluator.
@@ -132,15 +156,15 @@ An **Archived** badge marks them in the evaluator list and in the evaluations ta
 
 Archived evaluators are excluded from new work:
 
-- They don't appear in the evaluator picker when you create a new evaluation config.
+- They don't appear in the evaluator picker when you create a new evaluation.
 - They are skipped by every new run, including automatic delta runs triggered when a dataset is appended.
 
-The one exception is editing an evaluation config that already uses an archived evaluator.
-In that case, the picker still shows the config's own archived evaluators, with an *(archived)* suffix on the name.
-You can untick one to remove it and still edit the rest of the config.
-Archived evaluators that aren't already on the config are not offered.
+The one exception is editing an evaluation that already uses an archived evaluator.
+In that case, the picker still shows the evaluation's own archived evaluators, with an *(archived)* suffix on the name.
+You can untick one to remove it and still edit the rest of the evaluation.
+Archived evaluators that aren't already on the evaluation are not offered.
 
-Running a config whose evaluators are all archived is refused with an error, since it would produce no results.
+Running an evaluation whose evaluators are all archived is refused with an error, since it would produce no results.
 
 An archived evaluator cannot be deleted while its results exist, so the **Delete** action is not shown for it.
 Use **Unarchive** to restore it instead.
@@ -154,5 +178,5 @@ The **Unarchive** action is only shown to users who have delete permission for e
 
 - [Evaluator Reference](../../tech-hub/evaluations/evaluator-reference.md): template variables, output validation and tag reconciliation.
 - [Tag Rules](tag_rules.md): tag results that meet a condition.
-- [Evaluation Datasets](dataset.md): the rows that evaluators score.
+- [Evaluation Datasets](dataset.md): the dataset items that evaluators score.
 - [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md): pair evaluators with a dataset and run them.

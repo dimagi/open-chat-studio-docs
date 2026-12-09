@@ -82,9 +82,8 @@ You can add sessions from a filterable session selector, by importing the sessio
 Sessions already in the queue are skipped.
 For the steps, see [Create an Annotation Queue and Add Sessions](../../how-to/annotations/create-a-queue.md#add-sessions-to-the-queue).
 
-Sessions already in a queue are marked on the sessions list.
-The **Annotation Queue** filter there can also pick out sessions that are in no queue.
-See [Annotation Queues on the Sessions List](../sessions.md#annotation-queues-on-the-sessions-list).
+The **All Sessions** screen shows which sessions are in a queue and can find those in none.
+See [Filter by annotation queue](../../how-to/sessions/find_and_review_sessions.md#filter-by-annotation-queue).
 
 ## Monitoring Progress
 

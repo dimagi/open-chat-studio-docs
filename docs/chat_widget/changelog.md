@@ -31,7 +31,16 @@ Check your current HTML implementation and compare it with the [latest propertie
     sunset date shown on each entry, and may stop working. Upgrade to a supported version
     to stay current — see the [Quick Upgrade Steps](#quick-upgrade-steps) above.
 
-### v0.14.0 (2026-09-16)
+### v0.16.0 (2026-11-19)
+
+* Add the `show-new-chat-button` attribute for kiosk mode. When set to `"true"`, a "Start new chat" button appears beside the message input once the conversation has messages, so participants can start over without waiting for the session to end. Clicking it opens the same confirmation dialog as the header button in standard mode. The attribute defaults to `false`, so existing kiosk embeds are unchanged.
+* Stop a file upload that finishes after the participant starts a new chat from sending the previous message into the new chat.
+
+### v0.15.0 (2026-11-10)
+
+* Tell participants on the team's block list that they are blocked. Previously, the widget showed the generic "Something went wrong." error when a blocked participant sent a message or uploaded a file.
+
+### v0.14.0 (2026-11-05)
 
 * Let participants download files that the chatbot attaches to a message. Each attachment with a download link appears as a button in the message, and clicking it saves the file. If a download fails, the widget shows an error in the chat and the conversation continues. Adds the `attach.download` and `error.download` translation keys. See [Downloading Chatbot Attachments](reference.md#downloading-chatbot-attachments).
 * Add a dark theme. Set `theme="dark"` on the widget element to switch the launch button and chat window to dark colours. Embedded widgets default to `"light"`, so existing embeds are unchanged. Any CSS variables you already set on the element still apply on top of the dark defaults. See [Theme](reference.md#theme) and [CSS Styling](styling.md#dark-theme).

@@ -38,7 +38,7 @@ Each chatbot can have one public link at a time.
 !!! warning "Not the same as the public web chat link"
     A public link is a channel you add to the chatbot, with its own link that you can regenerate.
     It's separate from the older **public web chat link** in the chatbot's **Share** dialog, which sends participants through a consent page first.
-    The older link is part of the legacy web chat, which is being retired.
+    The older link is part of the legacy web chat, which reached its removal date on 7 December 2026.
     See [Moving off the legacy web chat](../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat).
 
 ### What visitors experience
@@ -160,7 +160,7 @@ See [Deploying your chatbot to different channels](../how-to/channels/deploy_to_
 - [Disable a channel](../how-to/channels/disable_a_channel.md)
 - [Deploying your chatbot to different channels](../how-to/channels/deploy_to_different_channels.md)
 - [Deploy your chatbot with a public link][public-link-howto]
-- [Chat Sessions](sessions.md)
+- [Sessions](sessions.md)
 - [Versioning](versioning.md)
 
 [1]: ./team/messaging_providers.md

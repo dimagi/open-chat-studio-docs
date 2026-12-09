@@ -79,6 +79,12 @@ The notification names the HTTP method and operation, includes the error message
 
 Failure notifications report calls made by chatbots. To monitor whether the service is reachable, see [Health checks](#health-checks).
 
+## Tracing
+
+To debug a Custom Action call, open the trace for the chatbot message.
+The trace detail page lists each HTTP request the Custom Action made, with credentials redacted.
+See [Custom Action Tracing](./tracing.md).
+
 ## Health checks
 
 Open Chat Studio checks Custom Actions every hour, and you can run a check on demand. See [Custom Action Health Monitoring](./health_custom_action.md) for health statuses, manual checks and troubleshooting.

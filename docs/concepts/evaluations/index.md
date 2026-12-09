@@ -4,8 +4,11 @@ Building a chatbot is the easy part.
 Knowing whether it works well is harder.
 
 **Evaluations** let you check this systematically.
-You run your chatbot against a set of sample conversations.
-You then score the results against criteria you define, such as accuracy, tone, or whether it stayed on topic.
+You start with a set of sample conversations.
+You then score them against criteria you define, such as accuracy, tone, or whether it stayed on topic.
+You can score individual responses, or whole conversations, such as whether the participant got a booking (see [evaluation levels](./dataset.md#evaluation-levels)).
+For individual responses, you can score the ones already stored with the conversations or fresh ones your chatbot generates.
+Whole conversations are scored as stored.
 
 Running evaluations regularly warns you early when a change to a prompt, model or pipeline makes responses worse.
 It also gives you proof when a change makes them better.
@@ -17,14 +20,14 @@ flowchart LR
     manual([Hand-written or CSV test cases]) --> dataset
     dataset --> evaluators["Evaluators (LLM-as-a-judge or Python)"]
     evaluators --> results[Results table]
-    results --> tags[Tag rules tag matching rows]
+    results --> tags[Tag rules tag matching sessions or messages]
     results --> compare[Compare runs over time]
 ```
 
-- **[Dataset](./dataset.md)**: the sample conversations or test cases to score.
-- **[Evaluators](./evaluators.md)**: score each row, using an LLM prompt or Python code.
+- **[Dataset](./dataset.md)**: the sample conversations or test cases to score, each stored as a dataset item.
+- **[Evaluators](./evaluators.md)**: score each dataset item, using an LLM prompt or Python code.
   Several evaluators can run on the same dataset.
-- **[Tag rules](./tag_rules.md)**: tag rows whose scores meet a condition, such as a low rating, so you can find them quickly.
+- **[Tag rules](./tag_rules.md)**: tag the sessions or messages whose scores meet a condition, such as a low rating, so you can find them quickly.
 
 ## Example
 

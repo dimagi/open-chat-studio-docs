@@ -6,7 +6,7 @@ To understand what queues, schema fields and reviews are before you start, read 
 
 ## Prerequisites
 
-- Chatbot sessions to review, or a finished [dataset](../evaluations/create-a-dataset.md) with rows linked to sessions.
+- Chatbot sessions to review, or a finished [dataset](../evaluations/create-a-dataset.md) with [dataset items](../../concepts/evaluations/dataset.md) linked to sessions.
 
 ## Create the Queue
 
@@ -39,7 +39,7 @@ Use this method to pick sessions by filter.
 1. On the queue detail page, click **Add Sessions**, then **Import from Chatbots**.
 2. Use the filters to narrow the table to the sessions you want.
    To skip sessions already in a queue, set **Annotation Queue** to **Not in any queue**.
-   See [Annotation Queues on the Sessions List](../../concepts/sessions.md#annotation-queues-on-the-sessions-list).
+   See [Filter by annotation queue](../sessions/find_and_review_sessions.md#filter-by-annotation-queue).
 3. Choose how many sessions to add:
     - **Selected only** (default): add only the sessions whose checkboxes you ticked.
     - **All matching filters**: add every session that matches the current filters.
@@ -54,8 +54,8 @@ Use this method to review the same sessions you used in an [evaluation dataset](
 1. On the queue detail page, click **Add Sessions**, then **Import from Dataset**.
 2. Select a **Dataset** and click **Import**.
 
-Each session linked to a row in the dataset becomes a queue item.
-Dataset rows without a session link, such as rows entered by hand or uploaded from CSV, are ignored.
+Each session linked to a dataset item becomes a queue item.
+Dataset items without a session link, such as items entered by hand or uploaded from CSV, are ignored.
 
 ### Add a Session from Its Detail Page
 

@@ -1,7 +1,7 @@
 # Evaluator Reference
 
-This page is a reference for LLM evaluator prompts, output validation and tag rule reconciliation.
-Use it when writing an evaluator prompt or working out why a row failed or lost a tag.
+This page is a reference for LLM evaluator prompts, spans, output validation and tag rule reconciliation.
+Use it when writing an evaluator prompt, targeting one part of a generation, or working out why a [dataset item](../../concepts/evaluations/dataset.md) failed or lost a tag.
 
 For what evaluators are and when to use each type, see [Evaluators](../../concepts/evaluations/evaluators.md).
 For tag rules, see [Tag Rules](../../concepts/evaluations/tag_rules.md).
@@ -16,13 +16,14 @@ For where each value comes from, see [Dataset Structure](dataset-structure.md#da
     | Variable | Description |
     |---|---|
     | `{input.content}` | The human message content |
-    | `{output.content}` | The dataset message's AI response content. This may be an expected/reference answer (for manually created datasets) or the actual AI response (for session-cloned datasets). |
+    | `{output.content}` | The dataset item's AI response content. This may be an expected/reference answer (for manually created datasets) or the actual AI response (for session-cloned datasets). |
     | `{generated_response}` | The generated response from your chatbot (if generation is enabled) |
     | `{context.[parameter]}` | Any context variable, e.g. `{context.topic}` |
     | `{participant_data.[key]}` | Any field from the participant's data, e.g. `{participant_data.name}` |
     | `{session_state.[key]}` | Any field from the session's state, e.g. `{session_state.step}` |
     | `{full_history}` | Complete conversation history as formatted text |
     | `{generation.node_outputs}`, `{generation.path}`, and five more | What the chatbot did during the generation step. See [Generation variables](#generation-variables). |
+    | `{span.input}`, `{span.output}`, `{span.error}` | The input, output and error of the selected [span](#spans). Only available when **What to evaluate** is **A pipeline node**, **A tool call** or **An LLM call**. |
 
 === "Session level"
 
@@ -80,7 +81,7 @@ The seven variables appear in the evaluator form's hints and autocomplete.
 
 - If a generation fails part-way, the record still includes the calls captured before the error.
 - Tools that return a LangGraph `Command`, such as the participant-data and session-state tools, record their tool message as the output.
-- An LLM turn that only requests tools has an empty `output`.
+- An LLM call that only requests tools has an empty `output`.
   The tool call appears in `{generation.tool_calls}`.
 - Calls made outside any node, such as replies for interrupts and errors, are not in the record.
 - A node that LangGraph retries is recorded once per attempt.
@@ -93,6 +94,95 @@ Evaluation runs no longer write participant data to the team's shared "evaluatio
 Session tags and session state still persist to the temporary evaluation session.
 Participants renamed by evaluation runs before this change keep the name.
 
+## Spans
+
+A span is one part of the chatbot's generation: a node, a tool call or an LLM call.
+An evaluator can target a span instead of the whole reply.
+The settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
+Use a span to check one node's output or a tool's result without judging the whole reply.
+For an overview, see [Evaluating part of a generation](../../concepts/evaluations/evaluators.md#evaluating-part-of-a-generation).
+
+### Settings
+
+| Setting | Description |
+|---|---|
+| **What to evaluate** | What to target: **The whole bot reply** (default), **A pipeline node**, **A tool call** or **An LLM call**. |
+| **Node name**, **Tool name** or **LLM node name** | The node, tool or LLM node to pick. The label follows the selected type. Shown and required only once a step is selected. |
+| **Evaluate this step's output instead of the bot's reply** | When on, the step's output replaces the chatbot's reply as the response being judged, so `{generated_response}` holds the step's output. Shown only once a step is selected. |
+
+The help text for the name field is:
+
+- **Node name**: the name of the pipeline node, as shown in the pipeline editor.
+- **Tool name**: the name of the tool the bot called.
+- **LLM node name**: the name of the LLM node whose model call to judge.
+
+Switching back to **The whole bot reply** clears the name and the toggle.
+The form also shows how the step reaches the evaluator: `{span.input}`, `{span.output}` and `{span.error}` for LLM evaluators, and the `span` argument for Python evaluators.
+
+### Matching rules
+
+| Span | Matches |
+|---|---|
+| Tool call | Tool calls by tool name, across every node of the pipeline. |
+| LLM call | LLM calls by the name of the node the call ran in. |
+| Node | Pipeline nodes by name. If a node ran more than once, each run is a span. |
+
+The span's input and output depend on the type:
+
+- **Tool**: the input is the arguments of the call.
+  The output is the tool's return value.
+- **Node**: the output is the node's output.
+  The input is the output of the node run that fed it.
+  For a merge node, this is the output of the last branch to arrive.
+  The first node has no input.
+  Use `{input.content}` for the dataset input.
+- **LLM**: the input is the message list the model saw.
+  The output is the model's reply.
+
+### Prompt variables
+
+LLM evaluator prompts can use these variables:
+
+| Variable | Description |
+|---|---|
+| `{span.input}` | The span's input. |
+| `{span.output}` | The span's output. |
+| `{span.error}` | The span's error text, if any. |
+
+Only these three exact names are accepted.
+Sub-keys, indexes and format specs, such as `{span.output[0]}`, are rejected.
+If the name matches more than once, such as a node that ran twice or a tool called twice, the variables render as lists.
+The 10,000-character cap applies to these prompt variables.
+
+### Evaluate this step's output instead of the bot's reply
+
+With this setting on, `{generated_response}` contains the span's output instead of the chatbot's reply.
+When several spans match, the last match is used.
+The output is passed in full, with no character cap.
+
+The stored result keeps the chatbot's reply in `generated_response`.
+The results table and exports therefore still show what the chatbot said.
+The judged text is stored under `judged_response`.
+The per-result detail panel shows it as a **Judged response** block under the generated response, labelled with the evaluator's name.
+
+### Validation
+
+- An LLM evaluator prompt that references `{span.*}` while **What to evaluate** is **The whole bot reply** is rejected.
+- Session-level evaluators cannot select a step, because no generation runs.
+- An evaluation config with generation turned off refuses evaluators that select a step.
+
+### Errors
+
+- If the name matches nothing, that dataset item gets an error result that lists the available spans.
+  A typo therefore shows up on the first run.
+- If the matched span errored, the span is not judged and the result shows the span's error text.
+
+### Known limits
+
+- The available span names in the error come from the one generation that ran.
+  A tool the chatbot did not call that time is reported as unavailable.
+- Selecting an LLM call on an agent node also lists the tool-request turns, which have an empty output, beside the final turn.
+
 ## Output validation
 
 OCS validates the LLM's output against the evaluator's output schema, using a schema generated from the field types.
@@ -101,7 +191,7 @@ The evaluator tries again in two cases:
 - The output does not match the schema.
 - The provider returns a rate-limit or temporary error, such as a server error or timeout.
 
-It makes up to 3 attempts in total (the first call plus up to 2 retries) before the row fails.
+It makes up to 3 attempts in total (the first call plus up to 2 retries) before the dataset item fails.
 
 Binary fields are stored as 1 or 0.
 The labels you set are added to the field description that is sent to the model.
@@ -127,8 +217,8 @@ To keep tags consistent with the latest results, rerunning an evaluation reconci
 - Reconciliation removes a tag regardless of who applied it.
   A person may have added a tag that a tag rule also manages.
   If the new evaluator output does not meet that rule, the tag is removed.
-- **Full** runs, which score the entire dataset, reconcile every row.
-  **Delta** runs, which score only rows added by [auto-population](auto_population.md#automatic-delta-evaluation-runs), reconcile only the rows in their scope.
+- **Full** runs, which score the entire dataset, reconcile every dataset item.
+  **Delta** runs, which score only dataset items added by [auto-population](auto_population.md#automatic-delta-evaluation-runs), reconcile only the dataset items in their scope.
 - **Preview** runs neither apply nor remove tags.
 
 Tags whose names are not referenced by any tag rule on the run's evaluators are never touched by reconciliation.

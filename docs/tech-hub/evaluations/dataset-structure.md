@@ -1,25 +1,26 @@
 # Dataset Structure Reference
 
-This page is a field-level reference for evaluation dataset rows: what each field contains, how session data maps to dataset fields when [cloning](#cloning-field-mappings), and how to [format CSV uploads](#csv-format).
+This page is a field-level reference for evaluation [dataset items](../../concepts/evaluations/dataset.md): what each field contains, how session data maps to dataset fields when [cloning](#cloning-field-mappings), and how to [format CSV uploads](#csv-format).
 
 For a conceptual overview of datasets and evaluation levels, see [Evaluation Datasets](../../concepts/evaluations/dataset.md). For step-by-step instructions on creating a dataset, see [Create a Dataset](../../how-to/evaluations/create-a-dataset.md).
 
 ## Dataset Fields
 
-Each dataset row contains the following fields. Not all fields are populated for every evaluation level — see the [cloning field mappings](#cloning-field-mappings) below for details.
+Each dataset item contains the following fields.
+Not all fields are populated for every evaluation level — see the [cloning field mappings](#cloning-field-mappings) below for details.
 
-- **Input** (`input.content`): The human message or prompt (required for message-level rows)
-- **Output** (`output.content`): The expected AI response (required for message-level rows)
+- **Input** (`input.content`): The human message or prompt (required for message-level items)
+- **Output** (`output.content`): The expected AI response (required for message-level items)
 - **Context** (`context`): Additional metadata and context variables that can be accessed individually in evaluators (e.g. `context.topic`, `context.current_datetime`) (optional)
 - **History** (`history`): Previous conversation messages for context (optional)
 - **Participant Data** (`participant_data`): Information about the participant that can be accessed during evaluation (optional)
-- **Session State** (`session_state`): Session-specific state data that can be accessed during evaluation (optional)
+- **[Session State](../../concepts/pipelines/state.md#session-state)** (`session_state`): Session-specific state data that can be accessed during evaluation (optional)
 
 ## Cloning Field Mappings
 
 ### Message-level datasets
 
-When cloning into a message-level dataset, or importing from an annotation queue into one, session chat messages are paired into (human, AI) pairs and mapped to dataset fields as follows:
+When cloning into a message-level dataset, or importing from an annotation queue into one, session messages are paired into message pairs (a human message and an AI message) and mapped to dataset fields as follows:
 
 | Session Data | Dataset Field | Description |
 |---|---|---|
@@ -32,10 +33,14 @@ When cloning into a message-level dataset, or importing from an annotation queue
 | `trace.participant_data` | `participant_data` | Participant data from the human message's trace, or empty if it has none |
 | `trace.session_state` | `session_state` | Session state from the human message's trace, or empty if it has none |
 
-Messages without a partner still become rows. A human message with no reply, for example, because generation failed, becomes a row with an empty AI response. An AI message with no preceding human message, such as a scheduled message or a seed message, becomes a row with an empty human message.
+Messages without a partner still become dataset items.
+A human message with no reply, for example, because generation failed, becomes a dataset item with an empty AI response.
+An AI message with no preceding human message, such as a scheduled message or a seed message, becomes a dataset item with an empty human message.
+
 ### Session-level datasets
 
-When cloning into a session-level dataset, one row is created per session rather than one row per message pair. The full session transcript, captured at the time of the last AI message, carries the context the evaluator works from.
+When cloning into a session-level dataset, one dataset item is created per session rather than one per message pair.
+The full session transcript, captured at the time of the last AI message, carries the context the evaluator works from.
 
 | Session Data | Dataset Field | Description |
 |---|---|---|
@@ -44,7 +49,8 @@ When cloning into a session-level dataset, one row is created per session rather
 | `trace.participant_data` | `participant_data` | Participant data at the time of the last message |
 | `trace.session_state` | `session_state` | Session state at the time of the last message |
 
-The `input` and `output` fields are empty for session-level rows. Evaluators working on session-level datasets use the `{full_history}` variable and session context variables rather than `{input.content}` or `{output.content}`.
+The `input` and `output` fields are empty for session-level items.
+Evaluators working on session-level datasets use the `{full_history}` variable and session context variables rather than `{input.content}` or `{output.content}`.
 
 !!! note
     Generation is not available for session-level datasets. Generation applies only to message-level evaluation.
@@ -76,7 +82,7 @@ An example structure:
 
 ### Dot-notation for nested fields
 
-When including [participant_data](../../concepts/participant_data.md) or [session_state](../python_node.md#session-state) in your CSV, use dot notation to specify nested keys. For example:
+When including [participant_data](../../concepts/participant_data.md) or [session_state](../../concepts/pipelines/state.md#session-state) in your CSV, use dot notation to specify nested keys. For example:
 
 - `participant_data.name` — sets the participant's name
 - `participant_data.age` — sets the participant's age
