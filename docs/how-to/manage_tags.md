@@ -50,4 +50,4 @@ See [Tags in a session](../concepts/tags.md#tags-in-a-session).
 
 - [Tags](../concepts/tags.md)
 - [Tag a Node's Output Messages](tag_node_output.md)
-- [Chat Sessions](../concepts/sessions.md#tags-on-the-sessions-list)
+- [Find Sessions by Tag](sessions/find_sessions_by_tag.md)

@@ -21,8 +21,8 @@ They help you find the conversations and replies that matter without reading eve
 - **Tag with your own rules (advanced).**
   A [Python node](pipelines/nodes.md#python-node) can add tags from code.
 
-After you tag, use the **Tags** filter on the sessions list to see only the conversations you want.
-See [Tags on the Sessions List](sessions.md#tags-on-the-sessions-list).
+After you tag, use the **Tags** filter on the **All Sessions** screen to see only the conversations you want.
+See [Find Sessions by Tag](../how-to/sessions/find_sessions_by_tag.md).
 
 ## Message tags and session tags
 

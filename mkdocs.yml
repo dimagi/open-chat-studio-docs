@@ -80,6 +80,7 @@ plugins:
       how-to/document_sources.md: how-to/collections/document_sources.md
       how-to/filter_collection_search_by_metadata.md: how-to/collections/filter_collection_search_by_metadata.md
       how-to/import_csv_tsv_rows.md: how-to/collections/import_csv_tsv_rows.md
+      how-to/reset_sessions.md: how-to/sessions/reset_sessions.md
 - macros:
     render_by_default: false
     force_render_paths: chat_widget/styling.md
@@ -137,7 +138,9 @@ nav:
       - Filter Tables with Natural Language: how-to/nl_filter.md
       - Find Objects: how-to/global_search.md
     - Participants & Conversations:
-      - Reset Sessions: how-to/reset_sessions.md
+      - Find and Review Sessions: how-to/sessions/find_and_review_sessions.md
+      - Find Sessions by Tag: how-to/sessions/find_sessions_by_tag.md
+      - Reset Sessions: how-to/sessions/reset_sessions.md
       - Create and Manage Tags: how-to/manage_tags.md
     - Monitoring & Debugging:
       - Configure Langfuse Trace Sampling: how-to/configure_langfuse_trace_sampling.md
