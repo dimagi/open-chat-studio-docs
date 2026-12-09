@@ -11,7 +11,7 @@ Filtering by `billing` lists every session that included a billing reply, so you
 
 ## Filter the sessions by tag
 
-1. Select **All sessions** in the left menu.
+1. Select **All Sessions** in the left menu.
 2. Use the **Tags** filter to select the tag, for example `billing`.
 
 The list shows sessions that carry the tag on the session itself or on any of its messages.
