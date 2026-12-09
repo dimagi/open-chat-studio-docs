@@ -32,6 +32,7 @@ hide:
 * **CHANGE** Deleting a team now disables it straight away and permanently deletes it after a 30-day grace period (configurable on self-hosted instances). While deletion is pending, members see a "scheduled for deletion" page, chatbots stop replying on every channel, API requests are refused, and scheduled messages, evaluations and document syncs are paused. A Team Admin can cancel the deletion from the pending page to restore the team. See [Deleting a team](concepts/team/data_migration.md#deleting-a-team).
 
 ## Nov 20, 2026
+* **CHANGE** Redesigned the **Chat Widget & API** channel dialog. Creating a channel now asks only for a name and the allowed domains, then opens the **Embed & API** tab with the chatbot ID, embed token and embed code. Editing a channel opens a **Settings** tab with every editable field and an **Embed & API** tab. Allowed domains are now added and removed one at a time. A **Widget update available** button on the tab row shows when a site runs an out-of-date widget, and **Delete** now asks for confirmation. Other channel types keep their current dialog. See [Chat Widget](chat_widget/index.md#getting-started).
 * **BUG** Fixed follow-up messages sent by events (such as a timeout nudge), manually started sessions and broadcasts being tagged with the unreleased version (`vN-unreleased`) and traced against it. These messages now use the chatbot's published version, or the working version if no version is published.
 
 ## Nov 19, 2026

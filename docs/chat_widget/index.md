@@ -25,40 +25,62 @@ The Open Chat Studio Widget is a customizable chat component that you embed dire
 
 Before embedding, you must [create a chatbot in Open Chat Studio](../tutorials/first_chatbot.md).
 
-1. Add the widget script to your site's `<head>` section:
+### 1. Add the widget script
 
-      ```html
-      <script type='module' src='https://unpkg.com/open-chat-studio-widget@{LATEST_VERSION_NUMBER}/dist/open-chat-studio-widget/open-chat-studio-widget.esm.js' async></script>
-      ```
+Add the script to your site's `<head>` section:
 
-      Go to https://www.npmjs.com/package/open-chat-studio-widget to get the latest version number.
+```html
+<script type='module' src='https://unpkg.com/open-chat-studio-widget@{LATEST_VERSION_NUMBER}/dist/open-chat-studio-widget/open-chat-studio-widget.esm.js' async></script>
+```
 
-2. Getting the Embed Code
+Go to https://www.npmjs.com/package/open-chat-studio-widget to get the latest version number.
 
-      1. **Log in** to Open Chat Studio.
-      2. Navigate to the **Chatbot** you wish to embed.
-      3. Click on the :material-plus: (plus) icon and select **Embedded Widget** from the dropdown.
-      4. Complete the form (provide a name and any configuration options) and click **Create**.
+### 2. Get the embed code
 
-      A new dialog will open with all the necessary details to embed your bot. You can either copy the chatbot ID and embed token for manual setup or use the **Copy Widget Embed Code** to copy a fully configured HTML snippet.
+1. **Log in** to Open Chat Studio.
+2. Navigate to the **Chatbot** you wish to embed.
+3. Click on the :material-plus: (plus) icon and select **Chat Widget & API** from the dropdown.
+4. Enter a name and choose where the widget may be embedded, then click **Create channel**.
 
-3. Insert the widget where you want the chat button.
+   Select **Any domain** to allow embedding on any site, or **Only these domains** to list the allowed sites.
+   For **Only these domains**, type each domain and press **Enter**, or click **Add domain**.
+   You can also paste several domains separated by commas or spaces.
 
-      The embed code snippet should look something like this:
+After you create the channel, the dialog opens on the **Embed & API** tab.
+This tab shows the chatbot ID, the embed token, and the embed script tag as code.
+Copy the chatbot ID and embed token for manual setup, or click **Copy embed code** to copy a configured HTML snippet.
 
-      ```html
-      <open-chat-studio-widget
-        visible="false"
-        chatbot-id="{CHATBOT_ID}"
-        embed-key="{EMBED_KEY}"
-        button-text="Let's Chat"
-        position="right"
-        expanded="false">
-      </open-chat-studio-widget>
-      ```
+To change the channel later, open it again.
+The dialog opens on the **Settings** tab, which has every editable field.
+To allow embedding on any site, turn on **Allow all domains** on that tab.
+The **Embed & API** tab shows the minimum widget version and the last version your site reported.
+If your site runs an out-of-date widget, a **Widget update available** button appears on the tab row.
+Click it to open **Embed & API**.
+
+!!! note
+    The embed code is built from the saved credential.
+    If you change the credential on **Settings**, the code and copy button are hidden until you save.
+    The dialog shows "Save to update the embed code" in their place.
+
+### 3. Insert the widget
+
+Place it where you want the chat button.
+
+The embed code snippet should look something like this:
+
+```html
+<open-chat-studio-widget
+  visible="false"
+  chatbot-id="{CHATBOT_ID}"
+  embed-key="{EMBED_KEY}"
+  button-text="Let's Chat"
+  position="right"
+  expanded="false">
+</open-chat-studio-widget>
+```
 
 !!! note "Embed Key Required"
-    The `embed-key` parameter is required for all embedded widget channels. If you are upgrading from a previous version, you must create a new Embedded Widget channel (following the steps above) to obtain your embed key.
+    The `embed-key` parameter is required for all embedded widget channels. If you are upgrading from a previous version, you must create a new **Chat Widget & API** channel (following the steps above) to obtain your embed key.
 
 ## Test the Chatbot
 
