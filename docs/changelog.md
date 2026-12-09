@@ -11,6 +11,9 @@ hide:
 
     Looking for older entries? See the [GitHub release notes](https://github.com/dimagi/open-chat-studio-docs/releases).
 
+## Dec 9, 2026
+* **NEW** Chat exports have a new optional **Participant Remote ID** column next to **Participant Public ID**. See [Find and Review Sessions](how-to/sessions/find_and_review_sessions.md#export-columns).
+
 ## Dec 7, 2026
 * **CHANGE** Evaluations, human annotation queues and the Concordance view are now available to every team without a feature flag. Access to them, and to **Create dataset**, **Add to Queue** and the Annotation Queues column and filter on the sessions tables, now depends on [user permissions](concepts/team/groups.md). Session CSV exports leave out the Annotation Queues column for users without permission to view annotation queues. See [Evaluations](concepts/evaluations/index.md) and [Annotations](concepts/annotations/index.md).
 
