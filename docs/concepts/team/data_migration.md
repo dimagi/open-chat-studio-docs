@@ -17,37 +17,35 @@ See [Migrate a Team to Another OCS Instance](../../tech-hub/migrate_team.md) for
 
 ## Deleting a team
 
-Team Admins can delete a team from the **Danger Zone** card, which contains the **Delete Team** action.
+Team Admins can delete a team.
 The team is disabled immediately and permanently deleted after a 30-day grace period.
-Permanent deletion removes everything that belongs to the team, including its traces, evaluation messages, event actions, and its remote OpenAI vector stores and uploaded files (best effort).
+Permanent deletion removes everything that belongs to the team, including traces, evaluation messages, and event actions.  
+OCS also tries to delete the team's remote OpenAI vector stores and uploaded files, but some may remain if that request fails.
 
-To prevent accidental deletion, OCS asks the Team Admin to confirm by typing the team's name (not its slug).
-The Team Admin also chooses an email address to notify.
-That address receives an email when the deletion is scheduled and another when it completes.
+To prevent accidental deletion, OCS asks the Team Admin to confirm the deletion and to choose who is notified: themselves, the team admins, or all team members.
+Those people receive an email when the deletion is scheduled and another when it completes.
 
 ### While deletion is pending
 
 - **Pages:** Team members see a "scheduled for deletion" page.
   People outside the team see the team as nonexistent.
 - **Chatbots:** Chatbots stop responding on every channel and send no reply, even if the channel has a "disabled" message configured.
-- **API:** Every API request for the team, including the export API, is refused with a 403 error.
-- **Background work:** Scheduled messages, evaluations, dataset auto-population, document sync, and custom action health checks are paused.
-- **Team switcher:** The team appears as "(pending deletion)".
-- **Invitations and OAuth:** Invitations to the team return a 404 error, and the OAuth authorize page does not offer the team.
+- **API:** API requests for the team, including exports, are refused.
+- **Background work:** Scheduled and automated work for the team is paused.
+- **Invitations and connected apps:** Invitation links to the team stop working, and external apps cannot be authorized to access the team.
 
 ### Cancel a deletion
 
-A Team Admin or superuser can cancel the deletion during the grace period.
-On the pending deletion page, select **Cancel deletion and restore team**.
+A Team Admin, or a superuser with access to the team, can cancel the deletion during the grace period from the "scheduled for deletion" page.
 OCS restores the team as it was before deletion was scheduled.
 
 !!! warning
     After the grace period ends, deletion cannot be undone.
-    To keep a copy of the team's files, [download them](#downloading-team-files) before deleting the team. Exports are not available while deletion is pending.
+    To keep a copy of the team's files, [download them](#downloading-team-files) before deleting the team.
+    Exports are not available while deletion is pending.
 
-!!! note "Self-hosted operators"
-    Set the grace period with the `TEAM_DELETION_GRACE_PERIOD_DAYS` setting (default 30).
-    A daily Celery beat task performs the final deletion, so Celery beat must be running for deletions to complete.
+!!! note "Self-hosted operators"  
+    Self-hosted instances can change the grace period. See the Tech Hub for configuration details.
 
 ## See also
 
