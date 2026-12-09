@@ -8,10 +8,10 @@ Open Chat Studio lets you filter data tables by typing a plain-English query ins
 
 Natural language filtering is available on the following tables:
 
-- [Sessions](../concepts/sessions.md)
-- [Messages](../concepts/team/messaging_providers.md)
+- [Sessions](../concepts/conversations/sessions.md)
+- [Messages](../concepts/team/integrations/messaging_providers.md)
 - [Traces](../concepts/tracing.md)
-- [Participants](../concepts/participant_data.md)
+- [Participants](../concepts/conversations/participant_data.md)
 - [Notifications](../concepts/notifications.md)
 
 ## How to use it

@@ -9,7 +9,7 @@ The [Send an Email node](../concepts/pipelines/nodes.md#send-an-email-node) lets
 ## Prerequisites
 
 - A pipeline with at least one node before the Send an Email node to provide input.
-- If you plan to address emails dynamically (e.g. to the participant's own address), the email address must already be stored in [participant data](../concepts/participant_data.md) or [session data](../concepts/sessions.md#session-scope).
+- If you plan to address emails dynamically (e.g. to the participant's own address), the email address must already be stored in [participant data](../concepts/conversations/participant_data.md) or [session data](../concepts/conversations/sessions.md#session-scope).
 
 ## Add and configure the node
 

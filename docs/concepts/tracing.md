@@ -23,7 +23,7 @@ A pipeline with neither shows "—" for all of them.
 Token counts come from the model provider, so a turn that fails partway may show partial or empty values.
 
 Builtin tracing does not record the detail of individual LLM calls, tool calls, or retrieval steps.  
-To see those, use [Langfuse Tracing](langfuse_tracing.md).
+To see those, use [Langfuse Tracing](team/integrations/langfuse_tracing.md).
 
 ### Traces List
 
@@ -44,7 +44,7 @@ The **:fontawesome-solid-bars-staggered: View Traces** button and the message tr
 
 ## See also
 
-- [Langfuse Tracing](langfuse_tracing.md)
+- [Langfuse Tracing](team/integrations/langfuse_tracing.md)
 - [Configure Langfuse Trace Sampling](../how-to/configure_langfuse_trace_sampling.md)
-- [Sessions](sessions.md)
-- [Participant Data](participant_data.md)
+- [Sessions](conversations/sessions.md)
+- [Participant Data](conversations/participant_data.md)

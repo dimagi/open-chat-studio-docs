@@ -4,7 +4,7 @@ title: How to reset sessions
 
 # How to reset sessions
 
-This guide explains how to end a current chatbot [session](../../concepts/sessions.md) and start a new one.
+This guide explains how to end a current chatbot [session](../../concepts/conversations/sessions.md) and start a new one.
 
 When a session is reset:
 
@@ -13,7 +13,7 @@ When a session is reset:
 
 !!! note
 
-    Resetting a session clears the conversation history — the chatbot will have no memory of previous exchanges. [Participant data](../../concepts/participant_data.md) is not removed.
+    Resetting a session clears the conversation history — the chatbot will have no memory of previous exchanges. [Participant data](../../concepts/conversations/participant_data.md) is not removed.
 
 ## Before you begin
 
@@ -56,5 +56,5 @@ Use this when your integration controls when conversations should restart.
 
 ## Related concepts
 
-- [Sessions](../../concepts/sessions.md)
-- [Session Status](../../concepts/session_status.md#pending_review)
+- [Sessions](../../concepts/conversations/sessions.md)
+- [Session Status](../../concepts/conversations/session_status.md#pending_review)

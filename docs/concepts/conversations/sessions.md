@@ -11,7 +11,7 @@ A session is uniquely defined by:
 
 - **Participant**: The individual engaging with the chatbot.
 - **Channel**: The platform through which the chat occurs (e.g., WhatsApp, Telegram, Web, Slack).
-  See [channels](channels.md).
+  See [channels](../channels.md).
 - **Chatbot**: The specific chatbot handling the conversation.
 
 Each session is independent, meaning:
@@ -30,9 +30,9 @@ A **message** is one piece of content within a [session](#overview): a human mes
 
 ## History Management
 
-- As conversations progress, all previous messages within a session are stored as `history`, regardless of how the [pipeline](pipelines/index.md) is configured.
-- What subset of that stored history reaches an [LLM node](pipelines/nodes.md#llm-node), and whether it is summarized or trimmed as it grows, is controlled per node.
-  See [Conversation History](pipelines/history.md) for how this works.
+- As conversations progress, all previous messages within a session are stored as `history`, regardless of how the [pipeline](../pipelines/index.md) is configured.
+- What subset of that stored history reaches an [LLM node](../pipelines/nodes.md#llm-node), and whether it is summarized or trimmed as it grows, is controlled per node.
+  See [Conversation History](../pipelines/history.md) for how this works.
 
 ## Participant Data
 
@@ -53,15 +53,15 @@ On the **Web** channel, participants can have **anonymous sessions**, where:
 
 For **Single-Session Channels** like **WhatsApp** and **Telegram**, the current session continues until it is explicitly ended.
 
-Sessions can be reset either [manually](../how-to/sessions/reset_sessions.md#manual-reset-of-a-session) by the participant or [automatically](../how-to/sessions/reset_sessions.md#reset-sessions-automatically).
+Sessions can be reset either [manually](../../how-to/sessions/reset_sessions.md#manual-reset-of-a-session) by the participant or [automatically](../../how-to/sessions/reset_sessions.md#reset-sessions-automatically).
 
 ## See also
 
-- [Find and Review Sessions](../how-to/sessions/find_and_review_sessions.md)
-- [Reset Sessions](../how-to/sessions/reset_sessions.md)
+- [Find and Review Sessions](../../how-to/sessions/find_and_review_sessions.md)
+- [Reset Sessions](../../how-to/sessions/reset_sessions.md)
 - [Session Status](session_status.md)
 - [Tags](tags.md)
 - [Participant Data](participant_data.md)
-- [Channels](channels.md)
-- [Conversation History](pipelines/history.md)
-- [Annotation Queues](annotations/queues.md)
+- [Channels](../channels.md)
+- [Conversation History](../pipelines/history.md)
+- [Annotation Queues](../annotations/queues.md)

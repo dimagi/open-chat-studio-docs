@@ -1,7 +1,7 @@
 # Create your first chatbot
 
 In this video, I walk you through the basic steps to set up your first [chatbot](../concepts/chatbots/index.md) in Open Chat Studio.
-We start by creating an [LLM provider](../concepts/team/llm_providers.md) for a [Team](../concepts/team/index.md).
+We start by creating an [LLM provider](../concepts/team/integrations/llm_providers.md) for a [Team](../concepts/team/index.md).
 An LLM provider is the AI service, such as OpenAI or Anthropic, that will power the chatbot's responses.
 I chose Anthropic and entered my API key.
 I then created a chatbot and tested it.

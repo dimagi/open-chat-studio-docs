@@ -18,11 +18,11 @@ That is not enough for many chatbots.
 OCS has three places to keep data.
 They differ in how long the data lasts.
 
-- **[Session state](#session-state)** lasts for one [session](../sessions.md).
+- **[Session state](#session-state)** lasts for one [session](../conversations/sessions.md).
   Use it to remember information across all the messages of a single conversation.
 - **[Temporary state](#temporary-state)** lasts for one pipeline run, which processes one human message.
   Use it to pass data from one node to a later node while the current human message is processed.
-- **[Participant data](../participant_data.md)** lasts across sessions with the same participant, channel and chatbot.
+- **[Participant data](../conversations/participant_data.md)** lasts across sessions with the same participant, channel and chatbot.
   Use it for facts that should survive a new session, such as language or name.
 
 Each place lasts longer than the one inside it:
@@ -75,7 +75,7 @@ Nothing carries over to the next human message.
 
 ## Where You Can Use State
 
-- **[LLM node tools](../tools/index.md#session)** read and write session state, if the session state tools are enabled.
+- **[LLM node tools](../tools.md#session)** read and write session state, if the session state tools are enabled.
 - **[Prompts](../prompt_variables.md)** can insert both session state and temporary state.
 - **[Static Router](router_nodes.md#static-router-node)** reads either one to choose a route.
 - **[Render Template and Send Email nodes](../../tech-hub/template_and_email_nodes.md)** can insert both into the text they produce.

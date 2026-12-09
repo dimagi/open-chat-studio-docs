@@ -4,16 +4,16 @@ title: Configure Langfuse Trace Sampling
 
 # Configure Langfuse Trace Sampling
 
-This guide walks you through reducing how much [Langfuse trace](../concepts/langfuse_tracing.md) data a chatbot sends, by setting a sample rate — either as a team-wide default or as a per-chatbot override. This is useful for high-traffic chatbots where sending every turn to Langfuse creates more trace volume than you need.
+This guide walks you through reducing how much [Langfuse trace](../concepts/team/integrations/langfuse_tracing.md) data a chatbot sends, by setting a sample rate — either as a team-wide default or as a per-chatbot override. This is useful for high-traffic chatbots where sending every turn to Langfuse creates more trace volume than you need.
 
 !!! note "Before you start"
-    You need a Langfuse tracing provider already configured for your team. See [Langfuse Tracing](../concepts/langfuse_tracing.md) for what it does, and open **Team Settings → [Integrations](../concepts/team/integrations.md)** — filtered to **Tracing** — to add or edit one.
+    You need a Langfuse tracing provider already configured for your team. See [Langfuse Tracing](../concepts/team/integrations/langfuse_tracing.md) for what it does, and open **Team Settings → [Integrations](../concepts/team/integrations/index.md)** — filtered to **Tracing** — to add or edit one.
 
 ## Set a team-wide default sample rate
 
 Use this when you want every chatbot on the team to send a reduced, consistent fraction of traces to Langfuse by default.
 
-1. Go to **Team Settings → [Integrations](../concepts/team/integrations.md)** and filter by **Tracing**.
+1. Go to **Team Settings → [Integrations](../concepts/team/integrations/index.md)** and filter by **Tracing**.
 2. Select the Langfuse provider you want to update.
 3. Set the **Sample Rate** field to a decimal between `0.0` and `1.0`.
 4. Save the provider.
@@ -30,7 +30,7 @@ Use this when a single chatbot needs a different rate than the team default — 
 4. Save.
 5. If the chatbot has a published version, publish a new version. Participants chat with the published version, which keeps the rate it had when it was published.
 
-Leave **Trace sample rate** blank to inherit the team-wide **Sample Rate** from the chatbot's [trace provider](../concepts/team/integrations.md).
+Leave **Trace sample rate** blank to inherit the team-wide **Sample Rate** from the chatbot's [trace provider](../concepts/team/integrations/index.md).
 
 !!! tip "Turning off Langfuse tracing for one chatbot"
     Setting **Trace sample rate** to exactly `0.0` stops Langfuse traces for that chatbot completely, without removing the provider or affecting other chatbots. Builtin tracing keeps recording every turn for that chatbot as usual.
@@ -54,7 +54,7 @@ Sampling only affects new turns. Traces recorded before the change keep whatever
 
 ## See also
 
-- [Langfuse Tracing](../concepts/langfuse_tracing.md) — what Langfuse adds and how sampling works
+- [Langfuse Tracing](../concepts/team/integrations/langfuse_tracing.md) — what Langfuse adds and how sampling works
 - [Tracing](../concepts/tracing.md) — what builtin tracing records
 - [Teams](../concepts/team/index.md) — team-level configuration, including tracing providers
 - [Chatbots API (v2)](../api/v2/index.md) — the `trace_sample_rate` field is also available when creating or updating a chatbot through the API

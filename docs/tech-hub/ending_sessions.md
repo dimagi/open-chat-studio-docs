@@ -1,6 +1,6 @@
 # Ending Sessions from a Chatbot
 
-This page is a technical reference for the ways a chatbot can end a [chat session](../concepts/sessions.md) programmatically. For how this fits into the overall session lifecycle, see [Session Status](../concepts/session_status.md).
+This page is a technical reference for the ways a chatbot can end a [chat session](../concepts/conversations/sessions.md) programmatically. For how this fits into the overall session lifecycle, see [Session Status](../concepts/conversations/session_status.md).
 
 You have three ways to end a session programmatically from within your chatbot. All three behave identically once triggered — the session moves to `PENDING_REVIEW`, the end time is recorded, and any configured conversation-end [events](../concepts/events.md) fire.
 

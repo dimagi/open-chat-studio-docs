@@ -76,7 +76,7 @@ See [Prompt variables](../concepts/prompt_variables.md) for the full list of sup
 
 ## Step 5: Add a message tag (optional)
 
-A [message tag](../concepts/tags.md#message-tags-and-session-tags) labels the reply this node sends, so you can find and review those messages later.
+A [message tag](../concepts/conversations/tags.md#message-tags-and-session-tags) labels the reply this node sends, so you can find and review those messages later.
 For example, tag the replies of a node that handles billing questions with `billing`.
 
 1. In the LLM node settings, find the **Message Tag** field.
@@ -85,7 +85,7 @@ For example, tag the replies of a node that handles billing questions with `bill
 Every reply from this node now carries the tag.
 To see it, open a session's [**Session Transcript**](../how-to/sessions/find_and_review_sessions.md#open-a-session-transcript).
 
-See [Tags](../concepts/tags.md) for the other ways tags are added.
+See [Tags](../concepts/conversations/tags.md) for the other ways tags are added.
 
 ## Step 6: Set the conversation history
 
@@ -120,7 +120,7 @@ When you're happy with the behavior, [create a version](versioning_steps.md) so 
 You've built a working LLM node.
 When you're ready to do more, an LLM node can also:
 
-- Use [Tools](../concepts/tools/index.md) to take actions like scheduling reminders.
+- Use [Tools](../concepts/tools.md) to take actions like scheduling reminders.
 - Ground answers in your own documents with [Collections](../concepts/collections/index.md) (retrieval-augmented generation, or RAG).
 - Connect to external systems with [Custom Actions](../concepts/llm_custom_action.md).
 - Combine with other [node types](../concepts/pipelines/nodes.md) to build richer workflows — see the [Workflow Cookbook](../how-to/workflow_cookbook.md) for examples.

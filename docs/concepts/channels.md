@@ -160,10 +160,10 @@ See [Deploying your chatbot to different channels](../how-to/channels/deploy_to_
 - [Disable a channel](../how-to/channels/disable_a_channel.md)
 - [Deploying your chatbot to different channels](../how-to/channels/deploy_to_different_channels.md)
 - [Deploy your chatbot with a public link][public-link-howto]
-- [Sessions](sessions.md)
+- [Sessions](conversations/sessions.md)
 - [Versioning](versioning.md)
 
-[1]: ./team/messaging_providers.md
+[1]: ./team/integrations/messaging_providers.md
 [widget-files]: ../chat_widget/reference.md#file-attachments
 [email-files]: ../how-to/channels/deploy_email_channel.md#file-attachments
 [chat-widget]: ../chat_widget/index.md

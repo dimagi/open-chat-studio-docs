@@ -13,7 +13,7 @@ In OCS, there are two types of indexes:
 
 | | Remote Index | Local Index |
 |---|---|---|
-| **Managed by** | Your [LLM provider](../../team/llm_providers.md) (e.g. OpenAI) | OCS |
+| **Managed by** | Your [LLM provider](../../team/integrations/llm_providers.md) (e.g. OpenAI) | OCS |
 | **Setup** | Simpler — the provider handles everything | More steps — you choose the embedding model |
 | **Embedding model** | Selected by the provider | You choose |
 | **Chunking** | Done by the provider, using the chunk size and overlap you set in OCS | Done by OCS, using the chunk size and overlap you set |

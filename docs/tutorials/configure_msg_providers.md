@@ -10,7 +10,7 @@ See [details on the Chat Widget](../chat_widget/index.md).
 ## Steps
 
 ### 1) Choose the communication channel
-Choose one of the supported [messaging providers](../concepts/team/messaging_providers.md).
+Choose one of the supported [messaging providers](../concepts/team/integrations/messaging_providers.md).
 
 ### 2) Create an account with the messaging service provider
 
@@ -18,7 +18,7 @@ Before configuring a provider, ensure that you have an active account at the pro
 
 ### 3) Add the messaging provider details to your Team
 
-Go to **Team Settings → [Integrations](../concepts/team/integrations.md)**.
+Go to **Team Settings → [Integrations](../concepts/team/integrations/index.md)**.
 Click **Add integration** and choose your provider from the **Messaging** group.
 
 For provider-specific setup, see:
@@ -36,5 +36,5 @@ For provider-specific setup, see:
 
 ## See also
 
-- [Messaging providers](../concepts/team/messaging_providers.md)
+- [Messaging providers](../concepts/team/integrations/messaging_providers.md)
 - [Channels](../concepts/channels.md)

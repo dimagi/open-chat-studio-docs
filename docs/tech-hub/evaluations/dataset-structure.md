@@ -82,7 +82,7 @@ An example structure:
 
 ### Dot-notation for nested fields
 
-When including [participant_data](../../concepts/participant_data.md) or [session_state](../../concepts/pipelines/state.md#session-state) in your CSV, use dot notation to specify nested keys. For example:
+When including [participant_data](../../concepts/conversations/participant_data.md) or [session_state](../../concepts/pipelines/state.md#session-state) in your CSV, use dot notation to specify nested keys. For example:
 
 - `participant_data.name` — sets the participant's name
 - `participant_data.age` — sets the participant's age

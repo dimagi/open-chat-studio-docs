@@ -1,6 +1,6 @@
 # Find and Review Sessions
 
-This guide shows you how to find [sessions](../../concepts/sessions.md) on the **All Sessions** screen and open them for review.
+This guide shows you how to find [sessions](../../concepts/conversations/sessions.md) on the **All Sessions** screen and open them for review.
 
 For example, after you change a chatbot's prompt, filter the list by that chatbot and the last seven days.
 You can then open each session and read how the chatbot answered after the change.
@@ -59,9 +59,9 @@ If you process the export with a script, refer to columns by header name rather 
 
 ## See also
 
-- [Sessions](../../concepts/sessions.md)
-- [Session Status](../../concepts/session_status.md)
-- [Tags](../../concepts/tags.md)
+- [Sessions](../../concepts/conversations/sessions.md)
+- [Session Status](../../concepts/conversations/session_status.md)
+- [Tags](../../concepts/conversations/tags.md)
 - [Find Sessions by Tag](find_sessions_by_tag.md)
 - [Annotation Queues](../../concepts/annotations/queues.md)
 - [Filter Tables with Natural Language](../nl_filter.md)

@@ -1,6 +1,6 @@
 # Find Sessions by Tag
 
-This guide shows you how to find the sessions that carry a [tag](../../concepts/tags.md), and which message carries it.
+This guide shows you how to find the sessions that carry a [tag](../../concepts/conversations/tags.md), and which message carries it.
 
 For example, your billing LLM node tags its replies `billing`.
 Filtering by `billing` lists every session that included a billing reply, so you can review them together.
@@ -26,7 +26,7 @@ The **Tags** column shows session tags only, so a session found through a messag
 ## See also
 
 - [Find and Review Sessions](find_and_review_sessions.md)
-- [Tags](../../concepts/tags.md)
+- [Tags](../../concepts/conversations/tags.md)
 - [Tag Rules](../../concepts/evaluations/tag_rules.md)
 - [Create and Manage Tags](../manage_tags.md)
 - [Filter Tables with Natural Language](../nl_filter.md)

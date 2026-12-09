@@ -19,7 +19,7 @@ If a model isn't pre-configured for your provider, add it yourself directly in O
    Leave the prices blank, or add a cached input price later, to [set pricing afterwards](review_models_and_manage_pricing.md#set-or-override-pricing).
 7. Click **Save**
 
-The new model is now available when configuring chatbots and pipelines that use this provider. It appears alongside the provider's built-in models on the [Models tab](../concepts/team/llm_providers.md#llm-models), with a **custom** badge.
+The new model is now available when configuring chatbots and pipelines that use this provider. It appears alongside the provider's built-in models on the [Models tab](../concepts/team/integrations/llm_providers.md#llm-models), with a **custom** badge.
 ## Model naming conventions
 
 **Important**: Model names must match the exact format used by the provider's API. Use lowercase with hyphens as specified by the provider.
@@ -44,14 +44,14 @@ Find current model names in [Google's Gemini model documentation](https://ai.goo
 
 ### OpenRouter models
 
-An [OpenRouter](../concepts/team/llm_providers.md) provider ships with no pre-configured models, so you must add every model you want to use. Use the namespaced `vendor/model` name OpenRouter assigns — for example, `openai/gpt-4.1-mini` or `anthropic/claude-sonnet-4.6`. This differs from the plain model names used by most other providers, so copy the name exactly as OpenRouter lists it.
+An [OpenRouter](../concepts/team/integrations/llm_providers.md) provider ships with no pre-configured models, so you must add every model you want to use. Use the namespaced `vendor/model` name OpenRouter assigns — for example, `openai/gpt-4.1-mini` or `anthropic/claude-sonnet-4.6`. This differs from the plain model names used by most other providers, so copy the name exactly as OpenRouter lists it.
 
 Find current model names in [OpenRouter's model list](https://openrouter.ai/models).
 
 ### LiteLLM models
 
-A [LiteLLM](../concepts/team/llm_providers.md) provider ships with no pre-configured models, so you must add every model it should offer. Use the exact name your proxy is configured to serve it under — for example, `gpt-4o` or `claude-sonnet-4-6` — depending on the backend models your proxy exposes. Check your proxy's configuration to confirm the exact names.
+A [LiteLLM](../concepts/team/integrations/llm_providers.md) provider ships with no pre-configured models, so you must add every model it should offer. Use the exact name your proxy is configured to serve it under — for example, `gpt-4o` or `claude-sonnet-4-6` — depending on the backend models your proxy exposes. Check your proxy's configuration to confirm the exact names.
 
 ## See also
 
-- [LLM Service Providers](../concepts/team/llm_providers.md) — what LLM providers are and how models work in OCS
+- [LLM Service Providers](../concepts/team/integrations/llm_providers.md) — what LLM providers are and how models work in OCS

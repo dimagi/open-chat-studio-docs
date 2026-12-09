@@ -28,7 +28,7 @@ Find in pipeline also works when you view a published version.
 
 ## Refer to tools by name in an LLM prompt
 
-While you write the prompt of an LLM node, the editor suggests the names of the [tools](../concepts/tools/index.md) enabled on that node.
+While you write the prompt of an LLM node, the editor suggests the names of the [tools](../concepts/tools.md) enabled on that node.
 These include agent tools, custom actions, MCP tools, file search, and attach-media.
 
 1. Enable the tool on the LLM node.
