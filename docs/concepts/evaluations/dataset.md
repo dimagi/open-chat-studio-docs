@@ -1,7 +1,9 @@
 # Evaluation Datasets
 
 An evaluation needs example conversations to test against.
-A **dataset** is that set of messages or sessions, and it is what the [evaluators](./evaluators.md) score.
+
+A **dataset** is a collection of test cases that the [evaluators](./evaluators.md) score.
+Each test case is a **dataset item**: a message pair or a whole session, depending on the dataset's [evaluation level](#evaluation-levels).
 In OCS, a [session](../sessions.md) is a conversation thread between a participant and your chatbot on a specific channel.
 
 A small set of realistic examples tells you more about your chatbot than scoring everything that exists.
@@ -22,18 +24,18 @@ A participant has this conversation with a clinic's appointment chatbot:
 
 A dataset can store this conversation in two ways, depending on its [evaluation level](#evaluation-levels).
 
-In a **message-level** dataset, the conversation becomes two rows.
-Each row holds one Human/AI message pair, the participant's message and the chatbot's response, with the earlier messages as history:
+In a **message-level** dataset, the conversation becomes two dataset items.
+Each dataset item holds one Human/AI message pair, the participant's message and the chatbot's response, with the earlier messages as history:
 
-| Row | Human Message | AI Message | History |
+| Dataset item | Human Message | AI Message | History |
 |---|---|---|---|
 | 1 | Can I book a check-up for Tuesday? | Yes, there is a slot at 10:00 or 14:30. Which would you like? | (none) |
-| 2 | 14:30 please. | Booked. You'll get a reminder the day before. | The two messages from row 1 |
+| 2 | 14:30 please. | Booked. You'll get a reminder the day before. | The two messages from item 1 |
 
 An evaluator scores each reply separately, using the history for context.
 For example: "Did the chatbot offer times that were actually available?"
 
-In a **session-level** dataset, the conversation becomes one row that holds all four messages.
+In a **session-level** dataset, the conversation becomes one dataset item that holds all four messages.
 An evaluator scores the conversation as a whole.
 For example: "Did the participant end up with a booking?"
 
@@ -41,7 +43,7 @@ For example: "Did the participant end up with a booking?"
 
 When you create a dataset, you choose its **Evaluation level**.
 
-| Level | Each row is | Use it to judge |
+| Level | Each dataset item is | Use it to judge |
 |---|---|---|
 | **Message level** | A single Human/AI message pair | Individual responses, for accuracy, tone or correctness |
 | **Session level** | An entire conversation | Overall quality, goal completion, or coherence across messages |
@@ -66,16 +68,16 @@ Which methods are available depends on the evaluation level.
 
 | Method | Message level | Session level | Use it when |
 |---|---|---|---|
-| [Clone from sessions](../../how-to/evaluations/create-a-dataset.md#clone-from-sessions) | Yes | Yes | You want to test against real past conversations. Cloned rows keep a link to their original session. |
+| [Clone from sessions](../../how-to/evaluations/create-a-dataset.md#clone-from-sessions) | Yes | Yes | You want to test against real past conversations. Cloned dataset items keep a link to their original session. |
 | [Import from an annotation queue](../../how-to/evaluations/create-a-dataset.md#import-from-annotation-queue) | When creating the dataset only | Yes | Your team has already curated sessions for [human review](../annotations/queues.md) and you want to score the same set automatically. |
-| [Create rows manually](../../how-to/evaluations/create-a-dataset.md#create-manually) | Yes | No | You want to write targeted test cases or edge cases that have not happened yet. |
+| [Create dataset items manually](../../how-to/evaluations/create-a-dataset.md#create-manually) | Yes | No | You want to write targeted test cases or edge cases that have not happened yet. |
 | [Upload a CSV](../../how-to/evaluations/create-a-dataset.md#upload-csv-file) | Yes | No | You have an existing test suite or data from another tool. |
 | [Auto-population rules](../../tech-hub/evaluations/auto_population.md) | No | Yes | You want new sessions from a live chatbot added continuously. See [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md). |
 
-## Sharing dataset messages
+## Sharing a dataset item
 
-Each row in the dataset table has a link button that copies a direct link to that message.
-Anyone who opens the link is taken to the message, which is highlighted.
+Each row in the dataset table has a link button that copies a direct link to that dataset item.
+Anyone who opens the link is taken to the item, which is highlighted.
 Use it to refer to a specific test case in a discussion.
 
 ## Next steps

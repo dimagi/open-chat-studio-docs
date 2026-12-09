@@ -27,8 +27,8 @@ The path depends on how the participant arrived and what features are configured
 
 ### Web invitation flow
 
-!!! warning "Being retired"
-    The legacy web chat, including email invitations and the `/start/` link, is being retired.
+!!! warning "Past its removal date"
+    The legacy web chat, including email invitations and the `/start/` link, reached its removal date on 7 December 2026.
     New invitations can no longer be created.
     See [Moving off the legacy web chat](../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat).
 
@@ -156,6 +156,7 @@ Only `COMPLETE` is considered fully done, meaning the participant has submitted 
 ## See also
 
 - [Sessions](sessions.md)
+- [Find and Review Sessions](../how-to/sessions/find_and_review_sessions.md)
 - [Events](events.md)
 - [Consent Forms](consent.md)
 - [Ending sessions from a chatbot](../tech-hub/ending_sessions.md)

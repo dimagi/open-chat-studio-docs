@@ -77,6 +77,10 @@ plugins:
       how-to/disable_a_channel.md: how-to/channels/disable_a_channel.md
       how-to/turnio_whatsapp.md: how-to/channels/turnio_whatsapp.md
       how-to/whatsapp_meta_cloud_api.md: how-to/channels/whatsapp_meta_cloud_api.md
+      how-to/document_sources.md: how-to/collections/document_sources.md
+      how-to/filter_collection_search_by_metadata.md: how-to/collections/filter_collection_search_by_metadata.md
+      how-to/import_csv_tsv_rows.md: how-to/collections/import_csv_tsv_rows.md
+      how-to/reset_sessions.md: how-to/sessions/reset_sessions.md
 - macros:
     render_by_default: false
     force_render_paths: chat_widget/styling.md
@@ -110,20 +114,17 @@ nav:
     - Building Chatbots:
       - Choose an LLM Model: how-to/choose_llm_model.md
       - Adjust LLM Node Model Parameters: how-to/adjust_llm_node_model_parameters.md
-      - Add a Custom LLM Model: how-to/add_custom_llm_model.md
-      - Review Models and Manage Pricing: how-to/review_models_and_manage_pricing.md
       - Search and Get Prompt Help in the Pipeline Editor: how-to/pipeline_editor_search_and_prompt_help.md
       - how-to/workflow_cookbook.md
       - how-to/add_a_knowledge_base.md
-      - Import CSV/TSV Rows into a Collection: how-to/import_csv_tsv_rows.md
       - Router Nodes:
         - how-to/routers/index.md
         - Configure LLM Router: how-to/routers/llm_router.md
         - Configure Static Router: how-to/routers/static_router.md
+        - Tag a Router's Route: how-to/routers/tag_router_routes.md
       - Send an Email: how-to/send_email_node.md
+      - Tag a Node's Output Messages: how-to/tag_node_output.md
       - Schedule Reminders: how-to/reminders.md
-      - Set Up and Manage Document Sources: how-to/document_sources.md
-      - Filter Collection Search by Metadata: how-to/filter_collection_search_by_metadata.md
     - Channels & Deployment:
       - how-to/channels/deploy_to_different_channels.md
       - how-to/channels/disable_a_channel.md
@@ -136,14 +137,18 @@ nav:
     - UI Helpers:
       - Filter Tables with Natural Language: how-to/nl_filter.md
       - Find Objects: how-to/global_search.md
-    - Sessions & Data:
-      - Reset Sessions: how-to/reset_sessions.md
-      - Download Team Files: how-to/download_team_files.md
+    - Participants & Conversations:
+      - Find and Review Sessions: how-to/sessions/find_and_review_sessions.md
+      - Find Sessions by Tag: how-to/sessions/find_sessions_by_tag.md
+      - Reset Sessions: how-to/sessions/reset_sessions.md
+      - Create and Manage Tags: how-to/manage_tags.md
     - Monitoring & Debugging:
       - Configure Langfuse Trace Sampling: how-to/configure_langfuse_trace_sampling.md
       - Manage Notifications: how-to/manage_notifications.md
-      - Send Notifications to Slack: how-to/send_notifications_to_slack.md
-      - Find Where a Provider Is Used: how-to/find_provider_usages.md
+    - Collections:
+      - Set Up and Manage Document Sources: how-to/collections/document_sources.md
+      - Import CSV/TSV Rows into a Collection: how-to/collections/import_csv_tsv_rows.md
+      - Filter Collection Search by Metadata: how-to/collections/filter_collection_search_by_metadata.md
     - Annotations:
       - Create a Queue and Add Sessions: how-to/annotations/create-a-queue.md
       - Annotate Queue Items: how-to/annotations/annotate-items.md
@@ -154,6 +159,12 @@ nav:
       - Add Tag Rules: how-to/evaluations/add-tag-rules.md
       - Run an Evaluation: how-to/evaluations/run-an-evaluation.md
       - Real-Time LLM-as-a-Judge: how-to/evaluations/realtime_llm_judge.md
+    - Team Settings:
+      - Add a Custom LLM Model: how-to/add_custom_llm_model.md
+      - Review Models and Manage Pricing: how-to/review_models_and_manage_pricing.md
+      - Find Where a Provider Is Used: how-to/find_provider_usages.md
+      - Send Notifications to Slack: how-to/send_notifications_to_slack.md
+      - Download Team Files: how-to/download_team_files.md
     - Migration & Deprecated:
       - how-to/assistants_migration.md
       - Surveys (Removed): how-to/setting_up_a_survey.md
@@ -162,20 +173,15 @@ nav:
     - Chatbots:
       - concepts/chatbots/index.md
       - concepts/llm.md
-      - concepts/sessions.md
       - concepts/channels.md
-      - concepts/participant_data.md
-      - concepts/session_status.md
-      - Behavior and Content:
+      - Behavior & Content:
         - concepts/prompt_variables.md
-        - concepts/consent.md
         - concepts/source_material.md
         - concepts/tools/index.md
         - concepts/events.md
         - concepts/llm_custom_action.md
-      - Management and Monitoring:
+      - Management & Monitoring:
         - concepts/versioning.md
-        - concepts/tags.md
         - concepts/tracing.md
         - Langfuse Tracing: concepts/langfuse_tracing.md
         - concepts/notifications.md
@@ -184,21 +190,14 @@ nav:
       - Node Types: concepts/pipelines/nodes.md
       - Router Nodes: concepts/pipelines/router_nodes.md
       - Conversation History: concepts/pipelines/history.md
+      - Pipeline State: concepts/pipelines/state.md
       - concepts/pipelines/parallel.md
-    - Team Settings:
-      - concepts/team/index.md
-      - Integrations: concepts/team/integrations.md
-      - Providers:
-        - concepts/team/llm_providers.md
-        - concepts/team/speech_providers.md
-        - concepts/team/authentication_providers.md
-        - concepts/team/messaging_providers.md
-      - Notifications: concepts/team/notifications.md
-      - Members: concepts/team/members.md
-      - Developers: concepts/team/developer.md
-      - Data: concepts/team/data_migration.md
-      - Feature Flags: concepts/team/feature_flags.md
-      - User Groups: concepts/team/groups.md
+    - Participants & Conversations:
+      - concepts/sessions.md
+      - concepts/session_status.md
+      - concepts/participant_data.md
+      - concepts/consent.md
+      - concepts/tags.md
     - Collections:
       - concepts/collections/index.md
       - concepts/collections/media_collections.md
@@ -216,6 +215,20 @@ nav:
       - concepts/annotations/index.md
       - concepts/annotations/queues.md
       - Annotating: concepts/annotations/annotating.md
+    - Team Settings:
+      - concepts/team/index.md
+      - Integrations: concepts/team/integrations.md
+      - Providers:
+        - concepts/team/llm_providers.md
+        - concepts/team/speech_providers.md
+        - concepts/team/authentication_providers.md
+        - concepts/team/messaging_providers.md
+      - Slack Notifications: concepts/team/notifications.md
+      - Members: concepts/team/members.md
+      - Developers: concepts/team/developer.md
+      - Data: concepts/team/data_migration.md
+      - Feature Flags: concepts/team/feature_flags.md
+      - User Groups: concepts/team/groups.md
     - Deprecated:
       - Experiments: concepts/experiment/index.md
       - OpenAI Assistants (Removed): concepts/assistants.md
@@ -223,14 +236,18 @@ nav:
     - tech-hub/index.md
     - Pipeline Building:
       - Tools Reference: tech-hub/tools.md
+      - Prompt Variables Reference: tech-hub/prompt_variables.md
       - Render a Template and Send an Email Nodes: tech-hub/template_and_email_nodes.md
       - Ending Sessions from a Chatbot: tech-hub/ending_sessions.md
       - Python Node: tech-hub/python_node.md
+      - Python Node State and Attachments: tech-hub/python_node_state_and_attachments.md
       - Merging Parallel Branches: tech-hub/merging_parallel_branches.md
     - Collections:
       - tech-hub/collections/index.md
       - Local Index Optimization: tech-hub/collections/local-index-optimization.md
-      - Document Sources Reference: tech-hub/collections/document_sources.md
+      - Document Sources: tech-hub/collections/document_sources.md
+      - GitHub Document Source: tech-hub/collections/github_document_source.md
+      - Confluence Document Source: tech-hub/collections/confluence_document_source.md
       - Metadata Filters Reference: tech-hub/collections/metadata-filters.md
     - Annotations:
       - Export Format: tech-hub/annotations/export-format.md

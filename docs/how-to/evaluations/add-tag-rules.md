@@ -2,15 +2,15 @@
 
 This guide shows you how to add [tag rules](../../concepts/evaluations/tag_rules.md) to an LLM evaluator.
 A tag rule tags a message or session automatically when an evaluator output meets a condition.
-You can then find the rows that need attention without reading every result.
+You can then find the sessions or messages that need attention without reading every result.
 
 For example, a support chatbot's evaluator might rate each session's goal completion as `yes`, `partial` or `no`.
 A rule that tags every `no` session as `goal-not-met` lets your team find those conversations and follow up on them first.
 
 ## Prerequisites
 
-- An evaluation whose dataset rows come from [cloning sessions](../../concepts/evaluations/dataset.md#how-datasets-are-created), importing from an annotation queue, or auto-population.
-  Rows created manually or from a CSV file are not tagged.
+- An evaluation whose [dataset items](../../concepts/evaluations/dataset.md) come from [cloning sessions](../../concepts/evaluations/dataset.md#how-datasets-are-created), importing from an annotation queue, or auto-population.
+  Dataset items created manually or from a CSV file are not tagged.
   See [Tag Rules](../../concepts/evaluations/tag_rules.md) for why.
 - An [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with at least one field in its [output schema](../../concepts/evaluations/evaluators.md#output-schema).
   Python evaluators do not support tag rules.
@@ -60,13 +60,13 @@ Existing results are not tagged until you run the evaluation again.
 1. [Run the evaluation](run-an-evaluation.md#run-the-evaluation).
    A preview does not apply tags.
 2. When the run completes, click **Download results**.
-   The **Applied Tags** column lists the tags each row received.
+   The **Applied Tags** column lists the tags each dataset item received.
 
 See [How tag rules work](../../concepts/evaluations/tag_rules.md#how-tag-rules-work) for whether each tag is added to a message or a session.
 
-To find the tagged conversations, go to the sessions list and use the **Tags** filter.
+To find the tagged conversations, go to the **All Sessions** screen and use the **Tags** filter.
 In message mode the **Tags** column of a matching session can be empty, because the tag is on a message.
-See [Tags on the Sessions List](../../concepts/sessions.md#tags-on-the-sessions-list).
+See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 
 ## Common issues
 
@@ -81,17 +81,16 @@ See [Tags on the Sessions List](../../concepts/sessions.md#tags-on-the-sessions-
   Add its choices to the output schema.
 - **No tags appeared.** Check each of these:
     - The run was a preview.
-    - No row met the condition.
-    - The row failed.
-      Failed rows are never tagged, and a rule's tag from an earlier run is removed from a row that fails.  
-
-    - The row has no chat message or session to tag.
+    - No dataset item met the condition.
+    - The dataset item failed.
+      Failed items are never tagged, and a rule's tag from an earlier run is removed from an item that fails.
+    - The dataset item has no chat message or session to tag.
       This is the most common cause.
-      It happens to rows that were added manually or from a CSV file.
-      It also happens to cloned rows you edited, because editing breaks the link to the original session.
+      It happens to items that were added manually or from a CSV file.
+      It also happens to cloned items you edited, because editing breaks the link to the original session.
       In message mode, a cloned human message with no AI response is not tagged either.
 - **A tag someone added by hand disappeared.**
-  After each run, OCS removes a rule's tag from any row in the run that no longer meets the condition.
+  After each run, OCS removes a rule's tag from any dataset item in the run that no longer meets the condition.
   This includes tags a person added by hand.
   Previews do not apply or remove tags.
   See [Tag reconciliation on rerun](../../tech-hub/evaluations/evaluator-reference.md#tag-reconciliation-on-rerun).

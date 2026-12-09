@@ -62,7 +62,7 @@ See [Participant Data](../participant_data.md) for more information.
 
 ### Session
 
-Read and write data within the current session, or manage the session lifecycle.
+Read and write [session state](../pipelines/state.md#session-state), or manage the session lifecycle.
 Data stored here is available only for the duration of the session.
 See [Sessions](../sessions.md) for more information.
 
