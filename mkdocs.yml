@@ -166,7 +166,6 @@ nav:
       - Send Notifications to Slack: how-to/send_notifications_to_slack.md
       - Download Team Files: how-to/download_team_files.md
     - Migration & Deprecated:
-      - Download Team Files: how-to/download_team_files.md
       - how-to/assistants_migration.md
       - Surveys (Removed): how-to/setting_up_a_survey.md
   - Concepts:

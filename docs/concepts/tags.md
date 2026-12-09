@@ -36,7 +36,6 @@ Open a session to see its tags and the tags on each message.
 Session tags appear in the **Tags** tile of the session summary at the top.
 Message tags appear beside each message's timestamp.
 Hover over a tag to see who added it, for example "Added by Participant".
-To add tags to a message, click the pencil icon (:fontawesome-solid-pencil:) beside its tags.
 
 ![Tags viewed for sessions and messages in Open Chat Studio](../assets/images/tags_screenshot.png)
 
