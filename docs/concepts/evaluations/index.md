@@ -28,6 +28,7 @@ flowchart LR
 - **[Evaluators](./evaluators.md)**: score each dataset item, using an LLM prompt or Python code.
   Several evaluators can run on the same dataset.
 - **[Tag rules](./tag_rules.md)**: tag the sessions or messages whose scores meet a condition, such as a low rating, so you can find them quickly.
+- **[Concordance](./concordance.md)**: compare an LLM evaluator's scores with human annotations from an [annotation queue](../annotations/queues.md), to check how often they agree.
 
 ## Example
 

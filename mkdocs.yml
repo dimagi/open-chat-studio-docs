@@ -224,6 +224,7 @@ nav:
       - concepts/evaluations/dataset.md
       - concepts/evaluations/evaluators.md
       - Tag Rules: concepts/evaluations/tag_rules.md
+      - Concordance: concepts/evaluations/concordance.md
     - Annotations:
       - concepts/annotations/index.md
       - concepts/annotations/queues.md
