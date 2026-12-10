@@ -29,18 +29,15 @@ The setting is versioned, so it reaches participants on the published chatbot on
 ## Explore by topic
 
 [Behavior & Content](behavior_and_content/index.md)
-:   Shape what the chatbot says and does: prompt variables, source material, tools, events, and custom actions.
+:   Go here to give your chatbot information to draw on, let it take actions, or make things happen automatically.
 
 [Management & Monitoring](management_and_monitoring/index.md)
-:   Keep track of changes and behavior: versions, tracing, and notifications.
+:   Go here before you publish your chatbot, or when you need to investigate a problem.
 
 [Participants & Conversations](../conversations/index.md)
-:   Sessions, participant data, consent forms, and tags.
+:   Go here to understand what OCS records about the people who chat with your chatbot and how you organize it.
 
 ## See also
 
 - [LLMs](../llm.md)
 - [Channels](../channels.md)
-- [Sessions](../conversations/sessions.md)
-- [Versioning](../versioning.md)
-- [Consent Forms](../conversations/consent.md)
