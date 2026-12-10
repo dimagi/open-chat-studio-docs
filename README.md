@@ -23,8 +23,8 @@ Manual edits are for changes the automation does not cover: corrections, restruc
 
 #### Guidelines to read first
 
-- [Contributing to user docs](https://developers.openchatstudio.com/contributing/user_docs/) covers page types, writing guidance, and how to rename pages safely. If OCS links to a page you rename or move, also update `DOCUMENTATION_LINKS` in the OCS repo.
-- [AGENTS.md](AGENTS.md) covers the page type conventions, writing style, commands and [branch workflow](AGENTS.md#branch-workflow), including which base branch to use for chat widget docs.
+- [Contributing to user docs](https://developers.openchatstudio.com/contributing/user_docs/) covers page types, writing guidance, and how to rename pages safely. If OCS links to a page or heading you rename or move, also update `DOCUMENTATION_LINKS` in `config/settings.py` in the OCS repo.
+- [AGENTS.md](AGENTS.md) covers the page type conventions, writing style, commands and [branch workflow](AGENTS.md#branch-workflow), including which base branch to use for chat widget docs and why widget and non-widget changes go in separate PRs.
 - The [Zensical documentation](https://zensical.org/docs/authoring/markdown/) covers markdown features.
 
 #### Changelog and automation
