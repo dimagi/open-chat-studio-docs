@@ -1,6 +1,6 @@
 # Review Models and Manage Pricing
 
-Use the **Models** tab on an [LLM provider's edit page](../concepts/team/llm_providers.md#provider-edit-page-tabs) to compare the pricing and context size of the models the provider can run.
+Use the **Models** tab on an [LLM provider's edit page](../concepts/team/integrations/llm_providers.md#provider-edit-page-tabs) to compare the pricing and context size of the models the provider can run.
 Global pricing is the default price OCS sets for each model.
 If your team pays different prices, or a model has no pricing, you can set your own.
 These prices apply only to your team.
@@ -72,7 +72,7 @@ To add one, see [Add a Custom LLM Model](add_custom_llm_model.md).
 Deprecated models are hidden by default, so a model you expect may seem to be missing from the list.
 They stay hidden until you select the **Show deprecated** checkbox.
 
-For why models are deprecated, see [Model Lifecycle and Deprecation](../concepts/team/llm_providers.md#model-lifecycle-and-deprecation).
+For why models are deprecated, see [Model Lifecycle and Deprecation](../concepts/team/integrations/llm_providers.md#model-lifecycle-and-deprecation).
 
 ## Common issues
 
@@ -91,5 +91,5 @@ For why models are deprecated, see [Model Lifecycle and Deprecation](../concepts
 
 - [Choose an LLM Model for Your Chatbot](choose_llm_model.md) — pick a model once you've compared pricing and context sizes
 - [Add a Custom LLM Model](add_custom_llm_model.md) — add a model that isn't pre-configured, including naming conventions per provider
-- [LLM Service Providers](../concepts/team/llm_providers.md) — what providers and models are, and how model deprecation works
+- [LLM Service Providers](../concepts/team/integrations/llm_providers.md) — what providers and models are, and how model deprecation works
 - [Large Language Models (LLMs)](../concepts/llm.md) — tokens and the context window

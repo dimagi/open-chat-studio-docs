@@ -1,11 +1,11 @@
 # Langfuse Tracing
 
 [Langfuse][langfuse] is an optional external tracing provider.
-Connect it when you need more detail than the [builtin trace](tracing.md) gives, such as each LLM call inside a conversation turn.
+Connect it when you need more detail than the [builtin trace](../../tracing.md) gives, such as each LLM call inside a conversation turn.
 
 ## What Langfuse Adds
 
-[Builtin tracing](tracing.md) stops at the turn level.
+[Builtin tracing](../../tracing.md) stops at the turn level.
 Langfuse also records each step inside a turn, called a span.
 A span is one LLM call, tool call, or retrieval step.
 
@@ -31,12 +31,12 @@ Set a team-wide rate on the Langfuse provider (**Sample Rate**), and override it
 A blank chatbot rate inherits the provider's rate, and `0.0` turns off Langfuse for that chatbot.
 Builtin tracing still records every turn, because sampling only affects what is sent to Langfuse.
 
-For the steps, see [Configure Langfuse Trace Sampling](../how-to/configure_langfuse_trace_sampling.md).
+For the steps, see [Configure Langfuse Trace Sampling](../../../how-to/configure_langfuse_trace_sampling.md).
 
 ## See also
 
-- [Tracing](tracing.md)
-- [Configure Langfuse Trace Sampling](../how-to/configure_langfuse_trace_sampling.md)
-- [Integrations](team/integrations.md)
+- [Tracing](../../tracing.md)
+- [Configure Langfuse Trace Sampling](../../../how-to/configure_langfuse_trace_sampling.md)
+- [Integrations](index.md)
 
 [langfuse]: https://langfuse.com/docs

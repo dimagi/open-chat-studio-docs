@@ -8,15 +8,15 @@ Open Chat Studio lets you filter data tables by typing a plain-English query ins
 
 Natural language filtering is available on the following tables:
 
-- [Sessions](../concepts/sessions.md)
-- [Messages](../concepts/team/messaging_providers.md)
+- [Sessions](../concepts/conversations/sessions.md)
+- [Messages](../concepts/team/integrations/messaging_providers.md)
 - [Traces](../concepts/tracing.md)
-- [Participants](../concepts/participant_data.md)
+- [Participants](../concepts/conversations/participant_data.md)
 - [Notifications](../concepts/notifications.md)
 
 ## How to use it
 
-1. Open any supported table (for example, navigate to a chatbot's **Sessions** tab).
+1. Open any supported table, for example the **All Sessions** screen (see [Find and Review Sessions](sessions/find_and_review_sessions.md)) or a chatbot's **Sessions** tab.
 2. Locate the natural language input field at the top of the filter area.
 3. Type a plain-English description of the records you want to see. For example:
 

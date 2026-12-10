@@ -60,7 +60,7 @@ See [Adaptive thinking](#adaptive-thinking) in the parameter reference below for
 ## Troubleshooting
 
 **The model I want does not appear in the list.**
-Your team may not have that provider configured. Ask your team administrator or see [LLM Providers](../concepts/team/llm_providers.md).
+Your team may not have that provider configured. Ask your team administrator or see [LLM Providers](../concepts/team/integrations/llm_providers.md).
 
 **Responses are being cut off.**
 The max output token limit may be too low. Raise it in the node settings. If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference below.
@@ -69,7 +69,7 @@ The max output token limit may be too low. Raise it in the node settings. If you
 
 - [Choose an LLM Model](choose_llm_model.md) — guidance on picking the right model for your use case
 - [Large Language Models](../concepts/llm.md) — conceptual overview of temperature and effort
-- [LLM Providers](../concepts/team/llm_providers.md) — configuring provider credentials
+- [LLM Providers](../concepts/team/integrations/llm_providers.md) — configuring provider credentials
 
 ---
 

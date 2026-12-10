@@ -2,7 +2,7 @@
 
 The HTTP Client feature, used in [Python nodes](../python_node.md), provides a direct approach for programmatic API calls from within pipelines. If you want your LLMs to call the API directly, consider [Custom Actions](../../concepts/llm_custom_action.md).
 
-The HTTP client includes built-in [security features](#security-features) to protect against common vulnerabilities and supports automatic credential injection through [Authentication Providers](../../concepts/team/authentication_providers.md).
+The HTTP client includes built-in [security features](#security-features) to protect against common vulnerabilities and supports automatic credential injection through [Authentication Providers](../../concepts/team/integrations/authentication_providers.md).
 
 The following topics are covered:
 
@@ -45,7 +45,7 @@ All methods accept the following keyword-only parameters:
 - `data` - Form data (dict) or raw body content (str/bytes). Can be combined with `files` for multipart form uploads
 - `timeout` - Request timeout in seconds (automatically clamped between 1s and a maximum of 60s)
 - `files` - File upload data. See [File Uploads](#file-uploads) for details
-- `auth` - Name of an [Authentication Provider](../../concepts/team/authentication_providers.md) to inject credentials. This is a string, not a credentials tuple
+- `auth` - Name of an [Authentication Provider](../../concepts/team/integrations/authentication_providers.md) to inject credentials. This is a string, not a credentials tuple
 
 ## Response Structure
 
@@ -177,7 +177,7 @@ def main(input, **kwargs) -> str:
 
 ## Using Authentication Providers
 
-The `http` can automatically inject credentials from your team's [Authentication Providers](../../concepts/team/authentication_providers.md) into HTTP requests. This provides a secure way to manage API credentials without hardcoding them in your code. To use a configured Authentication Provider, pass the name of the provider to the request method using the `auth` keyword:
+The `http` can automatically inject credentials from your team's [Authentication Providers](../../concepts/team/integrations/authentication_providers.md) into HTTP requests. This provides a secure way to manage API credentials without hardcoding them in your code. To use a configured Authentication Provider, pass the name of the provider to the request method using the `auth` keyword:
 
 ```python
 http.get("https://example.com", auth="my auth provider")
@@ -187,7 +187,7 @@ http.get("https://example.com", auth="my auth provider")
     Authentication provider names are case-insensitive. `auth="My-Provider"`, `auth="my-provider"`, and `auth="MY-PROVIDER"` will all match the same configured provider.
 
 !!! note
-    Headers from the Authentication Provider take precedence over headers you pass. This includes the `User-Agent` header: when you use `auth`, the request is sent with the default User-Agent `OpenChatStudio (+<site URL>)` even if you set your own. The default is replaced if the instance sets `OUTBOUND_USER_AGENT`, or if the provider is an API Key provider with `User-Agent` as its header name. See [User-Agent header](../../concepts/team/authentication_providers.md#user-agent-header).
+    Headers from the Authentication Provider take precedence over headers you pass. This includes the `User-Agent` header: when you use `auth`, the request is sent with the default User-Agent `OpenChatStudio (+<site URL>)` even if you set your own. The default is replaced if the instance sets `OUTBOUND_USER_AGENT`, or if the provider is an API Key provider with `User-Agent` as its header name. See [User-Agent header](../../concepts/team/integrations/authentication_providers.md#user-agent-header).
 
 ## Complete Examples
 
@@ -490,7 +490,7 @@ When checking response status codes:
 
 5. **Limit data size**: Be mindful of the size of data you're requesting or sending.
 
-6. **Cache when appropriate**: If making repeated requests for the same data, consider caching results in session state.
+6. **Cache when appropriate**: If making repeated requests for the same data, consider caching results in [session state](../../concepts/pipelines/state.md#session-state).
 
 ## Troubleshooting
 

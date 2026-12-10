@@ -10,7 +10,7 @@ Team Admins can manage them by default; other members need permission through a 
 
 ## Notification channels
 
-A notification channel connects one Slack channel in one of the team's [Slack workspaces](messaging_providers.md#slack-providers-and-team-notifications) to a minimum [severity level](../notifications.md#severity-levels).
+A notification channel connects one Slack channel in one of the team's [Slack workspaces](integrations/messaging_providers.md#slack-providers-and-team-notifications) to a minimum [severity level](../notifications.md#severity-levels).
 OCS posts each notification at or above that level to the channel.
 Your team needs a Slack messaging provider before you can add a channel.
 
@@ -25,5 +25,5 @@ See [Send Notifications to Slack](../../how-to/send_notifications_to_slack.md) t
 - [Notifications](../notifications.md)
 - [Send Notifications to Slack](../../how-to/send_notifications_to_slack.md)
 - [Manage Notifications](../../how-to/manage_notifications.md)
-- [Messaging Providers](messaging_providers.md)
+- [Messaging Providers](integrations/messaging_providers.md)
 - [User Groups](groups.md)

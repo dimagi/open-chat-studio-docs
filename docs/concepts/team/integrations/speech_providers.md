@@ -24,7 +24,7 @@ Configuring a speech provider allows chatbots to synthesize spoken audio from te
 ### Setup
 
 1. Obtain an API key from your [ElevenLabs account](https://elevenlabs.io).
-2. In Open Chat Studio, open **Team Settings → [Integrations](integrations.md)**.
+2. In Open Chat Studio, open **Team Settings → [Integrations](index.md)**.
 3. Click **Add integration**, choose **ElevenLabs** from the **Speech** group, and enter your API key.
 4. On creation, OCS will automatically sync available voices from your ElevenLabs catalog.
 
@@ -60,7 +60,7 @@ It provides synthetic voices across a wide range of African and international ac
 ### Setup
 
 1. Obtain an API key from your intron.io account.
-2. In Open Chat Studio, open **Team Settings → [Integrations](integrations.md)**.
+2. In Open Chat Studio, open **Team Settings → [Integrations](index.md)**.
 3. Click **Add integration**, choose **intron.io** from the **Speech** group, and enter your API key.
 4. On creation, OCS will automatically seed all available voices for the provider.
 
@@ -87,7 +87,7 @@ MiniMax provides text-to-speech only — it does not offer speech-to-text.
 ### Setup
 
 1. Obtain an API key and Group ID from the [MiniMax platform](https://platform.minimax.io).
-2. In Open Chat Studio, open **Team Settings → [Integrations](integrations.md)**.
+2. In Open Chat Studio, open **Team Settings → [Integrations](index.md)**.
 3. Click **Add integration**, choose **MiniMax** from the **Speech** group, and enter your API key and Group ID.
    You can optionally set the T2A model; a sensible default is filled in for you.
 4. On creation, OCS automatically seeds the available MiniMax voices.

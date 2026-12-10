@@ -2,7 +2,7 @@
 
 This page is a full technical reference for the built-in tools available in Open Chat Studio.
 
-For a plain-English overview of what each tool does and when to use it, see [Tools](../concepts/tools/index.md).
+For a plain-English overview of what each tool does and when to use it, see [Tools](../concepts/tools.md).
 
 ## Quick reference
 
@@ -96,7 +96,7 @@ Allows the chatbot to update the date or time of an existing reminder.
 
 ### Update participant data
 
-Allows the chatbot to write a value to [participant data](../concepts/participant_data.md) at a specific key.
+Allows the chatbot to write a value to [participant data](../concepts/conversations/participant_data.md) at a specific key.
 
 - Name: `update-user-data`
 - Arguments:
@@ -105,7 +105,7 @@ Allows the chatbot to write a value to [participant data](../concepts/participan
 
 ### Append to participant data
 
-Appends a value to [participant data](../concepts/participant_data.md) at a specific key. Converts any existing value to a list and appends the new value to the end.
+Appends a value to [participant data](../concepts/conversations/participant_data.md) at a specific key. Converts any existing value to a list and appends the new value to the end.
 
 - Name: `append-to-participant-data`
 - Arguments:
@@ -114,7 +114,7 @@ Appends a value to [participant data](../concepts/participant_data.md) at a spec
 
 ### Increment counter
 
-Increments a numeric counter stored in [participant data](../concepts/participant_data.md). The counter is stored under the key `_counter_{counter_name}`.
+Increments a numeric counter stored in [participant data](../concepts/conversations/participant_data.md). The counter is stored under the key `_counter_{counter_name}`.
 
 - Name: `increment-counter`
 - Arguments:
@@ -123,7 +123,8 @@ Increments a numeric counter stored in [participant data](../concepts/participan
 
 ### Set session state key
 
-Allows the chatbot to set a key-value pair in the [session state](../concepts/sessions.md). Session state persists for the duration of the session and is useful in pipeline configurations for passing data across conversation turns.
+Allows the chatbot to set a key-value pair in the [session state](../concepts/pipelines/state.md#session-state).
+Session state persists for the duration of the session and is useful in pipeline configurations for passing data across conversation turns.
 
 - Name: `set-session-state-key`
 - Arguments:
@@ -132,7 +133,7 @@ Allows the chatbot to set a key-value pair in the [session state](../concepts/se
 
 ### Get session state key
 
-Allows the chatbot to retrieve a value from the [session state](../concepts/sessions.md).
+Allows the chatbot to retrieve a value from the [session state](../concepts/pipelines/state.md#session-state).
 
 - Name: `get-session-state`
 - Arguments:
@@ -140,7 +141,7 @@ Allows the chatbot to retrieve a value from the [session state](../concepts/sess
 
 ### Append to session state
 
-Appends a value to [session state](../concepts/sessions.md) at a specific key. Converts any existing value to a list and appends the new value to the end.
+Appends a value to [session state](../concepts/pipelines/state.md#session-state) at a specific key. Converts any existing value to a list and appends the new value to the end.
 
 - Name: `append-to-session-state`
 - Arguments:
@@ -149,7 +150,7 @@ Appends a value to [session state](../concepts/sessions.md) at a specific key. C
 
 ### Increment session state counter
 
-Increments a numeric counter stored in [session state](../concepts/sessions.md). The counter is stored under the key `_counter_{counter_name}`.
+Increments a numeric counter stored in [session state](../concepts/pipelines/state.md#session-state). The counter is stored under the key `_counter_{counter_name}`.
 
 - Name: `increment-session-state-counter`
 - Arguments:
@@ -158,7 +159,7 @@ Increments a numeric counter stored in [session state](../concepts/sessions.md).
 
 ### End session
 
-Ends the current chat [session](../concepts/sessions.md). The session is marked as completed. New messages will start a fresh session. See [Session Status](../concepts/session_status.md) for how statuses transition after ending a session.
+Ends the current chat [session](../concepts/conversations/sessions.md). The session is marked as completed. New messages will start a fresh session. See [Session Status](../concepts/conversations/session_status.md) for how statuses transition after ending a session.
 
 - Name: `end-session`
 - Arguments: (none)

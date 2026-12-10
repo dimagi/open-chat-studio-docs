@@ -4,7 +4,7 @@ This guide shows you how to tag a router's output message with the route it chos
 Route tags help you review how participants move through your chatbot.
 This applies to both the **LLM Router** and **Static Router** nodes.
 
-For background on message tags, see [Tags](../../concepts/tags.md#message-tags-and-session-tags).
+For background on message tags, see [Tags](../../concepts/conversations/tags.md#message-tags-and-session-tags).
 
 For example, a router named `health_triage` sends questions about symptoms down a `CLINIC` route.
 With tagging on, each of those messages carries the tag `health_triage:CLINIC`.
@@ -33,13 +33,13 @@ For example, if the Default Output is `GENERAL`, the tag is `health_triage:GENER
 This makes fallback routes easy to filter for when you review tags.
 
 Tags longer than 100 characters are cut to 100 characters when saved.
-Route tags are [system tags](../../concepts/tags.md#system-tags), so you cannot edit or delete them in **Manage Tags**.
+Route tags are [system tags](../../concepts/conversations/tags.md#system-tags), so you cannot edit or delete them in **Manage Tags**.
 
 ## Expected outcome
 
 Open a session after the router handles a message.
 The router's output message carries the route tag.
-To list sessions with the tag, see [Tags on the Sessions List](../../concepts/sessions.md#tags-on-the-sessions-list).
+To list the sessions with the tag, see [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 
 ## Common issues
 
@@ -52,4 +52,4 @@ To list sessions with the tag, see [Tags on the Sessions List](../../concepts/se
 ## See also
 
 - [Router Nodes](index.md)
-- [Tags](../../concepts/tags.md)
+- [Tags](../../concepts/conversations/tags.md)

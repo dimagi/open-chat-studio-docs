@@ -1,6 +1,6 @@
 # Prompt Variables
 
-Prompt variables insert data into your chatbot's [prompt](llm.md#prompt), so its responses can use information about the [participant](./participant_data.md) and your content.
+Prompt variables insert data into your chatbot's [prompt](llm.md#prompt), so its responses can use information about the [participant](./conversations/participant_data.md) and your content.
 You write a variable in curly braces, and OCS replaces it with its current value when the chatbot responds:
 
 ```text
@@ -10,15 +10,15 @@ You write a variable in curly braces, and OCS replaces it with its current value
 OCS supports these variables:
 
 - `{participant_data}` - Information stored about this participant, chatbot and channel.
-  See [participant data](./participant_data.md).
+  See [participant data](./conversations/participant_data.md).
 - `{current_datetime}` - The date and time when the response is generated.
 - `{collection_index_summaries}` - The name and summary of each [indexed collection](./collections/indexed_collections/index.md) linked to your chatbot.
 - `{source_material}` - The [source material](../how-to/add_a_knowledge_base.md) linked to your chatbot.
 - `{media}` - The files in the linked [media collection](./collections/media_collections.md).
 - `{temp_state}` - Data kept only for the current pipeline run.
-  See [Temporary State](../tech-hub/python_node.md#temporary-state).
+  See [Temporary State](pipelines/state.md#temporary-state).
 - `{session_state}` - Data kept for the whole session.
-  See [Session State](../tech-hub/python_node.md#session-state).
+  See [Session State](pipelines/state.md#session-state).
 
 !!! info "Localizing injected datetime"
 
@@ -28,7 +28,7 @@ OCS supports these variables:
 !!! tip "Lower cost with prompt caching"
 
     Place prompt variables near the end of your prompt.
-    Some [LLM providers](team/llm_providers.md), like OpenAI, reuse the unchanged start of a prompt to reduce latency and cost.
+    Some [LLM providers](team/integrations/llm_providers.md), like OpenAI, reuse the unchanged start of a prompt to reduce latency and cost.
     This is called [prompt caching](https://platform.openai.com/docs/guides/prompt-caching) and happens automatically.
     A variable whose value changes stops that reuse for everything after it, so put changing data last.
 
@@ -54,5 +54,5 @@ See [Remote context](../tech-hub/prompt_variables.md#remote-context) for how to 
 ## See also
 
 - [Prompt Variables Reference](../tech-hub/prompt_variables.md)
-- [Participant Data](participant_data.md)
+- [Participant Data](conversations/participant_data.md)
 - [Node Types](pipelines/nodes.md#llm-node)

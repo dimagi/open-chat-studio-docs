@@ -10,7 +10,7 @@ This guide covers adding a source, running [syncs](../../concepts/collections/in
 
 - An [indexed collection](../../concepts/collections/indexed_collections/index.md).
   You can't add document sources to a media collection.
-- An [authentication provider](../../concepts/team/authentication_providers.md) of the type your source needs: Bearer Token for GitHub, Basic Auth for Confluence, OAuth Authorization Code for Google Docs.
+- An [authentication provider](../../concepts/team/integrations/authentication_providers.md) of the type your source needs: Bearer Token for GitHub, Basic Auth for Confluence, OAuth Authorization Code for Google Docs.
 - The details of the source content to load, such as a GitHub repository URL or a Confluence space key.
 
 ## Set up a document source
@@ -80,4 +80,4 @@ If files still show a failed status in the file list, click **Retry Failed Uploa
 
 - [Document Sources reference](../../tech-hub/collections/document_sources.md): sync behavior shared by all sources, and troubleshooting.
 - [GitHub](../../tech-hub/collections/github_document_source.md) and [Confluence](../../tech-hub/collections/confluence_document_source.md) references: fields and authentication for each source.
-- [Authentication Providers](../../concepts/team/authentication_providers.md): create the credentials a source needs.
+- [Authentication Providers](../../concepts/team/integrations/authentication_providers.md): create the credentials a source needs.

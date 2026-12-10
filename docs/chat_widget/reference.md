@@ -102,11 +102,9 @@ When an embed key is provided, it's automatically sent as an `X-Embed-Key` heade
 
 ### OAuth Credential Mode
 
-!!! note "Not yet configurable in Open Chat Studio"
-    OAuth credential mode is a setting on the "Chat Widget & API" channel itself, and the channel
-    configuration screen does not yet offer a control for it. Widget support has landed ahead of that
-    control, so for now you cannot switch a channel into OAuth mode. Setting `authTokenProvider` on a
-    channel using the default embed-key mode has no effect, and existing embeds are unaffected.
+!!! note "Selecting OAuth credential mode"
+    Choose the credential type in the **Credential** field on the **Settings** tab of the "Chat Widget & API" channel dialog.
+    Setting `authTokenProvider` on a channel using the default embed-key mode has no effect.
 
 When a channel is configured for OAuth credential mode, the widget must present an OAuth bearer token to start a chat session. You provide that token by setting the `authTokenProvider` JS property on the widget element:
 
@@ -292,7 +290,7 @@ These questions appear as blue-outlined buttons aligned to the right (similar to
 
 ## :material-clipboard-check: Consent Forms {#consent-forms}
 
-If the chatbot's published version has a [consent form](../concepts/consent.md), the widget collects consent
+If the chatbot's published version has a [consent form](../concepts/conversations/consent.md), the widget collects consent
 in the chat itself. There is nothing to configure on the widget.
 
 Consent is requested when the participant sends their **first** message, not when the chat opens: the welcome
@@ -301,7 +299,7 @@ message composer replaced by the consent text and an **I agree** button. Accepti
 already typed.
 
 The browser remembers the acceptance against the **version** of the consent form, so a returning participant
-isn't asked again, while [publishing a new version](../concepts/consent.md#consent-forms-and-published-versions)
+isn't asked again, while [publishing a new version](../concepts/conversations/consent.md#consent-forms-and-published-versions)
 with revised wording asks everyone again. Whether an acceptance survives the visit follows
 [`persistent-session`](#persistent-sessions) — a widget with `persistent-session="false"` asks again on the
 next page load, and `persistent-session="tab"` forgets the acceptance when the tab is closed.

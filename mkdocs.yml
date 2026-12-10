@@ -80,6 +80,17 @@ plugins:
       how-to/document_sources.md: how-to/collections/document_sources.md
       how-to/filter_collection_search_by_metadata.md: how-to/collections/filter_collection_search_by_metadata.md
       how-to/import_csv_tsv_rows.md: how-to/collections/import_csv_tsv_rows.md
+      how-to/reset_sessions.md: how-to/sessions/reset_sessions.md
+      concepts/sessions.md: concepts/conversations/sessions.md
+      concepts/session_status.md: concepts/conversations/session_status.md
+      concepts/participant_data.md: concepts/conversations/participant_data.md
+      concepts/consent.md: concepts/conversations/consent.md
+      concepts/tags.md: concepts/conversations/tags.md
+      concepts/langfuse_tracing.md: concepts/team/integrations/langfuse_tracing.md
+      concepts/team/llm_providers.md: concepts/team/integrations/llm_providers.md
+      concepts/team/speech_providers.md: concepts/team/integrations/speech_providers.md
+      concepts/team/authentication_providers.md: concepts/team/integrations/authentication_providers.md
+      concepts/team/messaging_providers.md: concepts/team/integrations/messaging_providers.md
 - macros:
     render_by_default: false
     force_render_paths: chat_widget/styling.md
@@ -137,7 +148,9 @@ nav:
       - Filter Tables with Natural Language: how-to/nl_filter.md
       - Find Objects: how-to/global_search.md
     - Participants & Conversations:
-      - Reset Sessions: how-to/reset_sessions.md
+      - Find and Review Sessions: how-to/sessions/find_and_review_sessions.md
+      - Find Sessions by Tag: how-to/sessions/find_sessions_by_tag.md
+      - Reset Sessions: how-to/sessions/reset_sessions.md
       - Create and Manage Tags: how-to/manage_tags.md
     - Monitoring & Debugging:
       - Configure Langfuse Trace Sampling: how-to/configure_langfuse_trace_sampling.md
@@ -172,28 +185,31 @@ nav:
       - concepts/llm.md
       - concepts/channels.md
       - Behavior & Content:
+        - concepts/chatbots/behavior_and_content/index.md
         - concepts/prompt_variables.md
         - concepts/source_material.md
-        - concepts/tools/index.md
+        - concepts/tools.md
         - concepts/events.md
         - concepts/llm_custom_action.md
       - Management & Monitoring:
+        - concepts/chatbots/management_and_monitoring/index.md
         - concepts/versioning.md
         - concepts/tracing.md
-        - Langfuse Tracing: concepts/langfuse_tracing.md
         - concepts/notifications.md
     - Pipelines:
       - concepts/pipelines/index.md
       - Node Types: concepts/pipelines/nodes.md
       - Router Nodes: concepts/pipelines/router_nodes.md
       - Conversation History: concepts/pipelines/history.md
+      - Pipeline State: concepts/pipelines/state.md
       - concepts/pipelines/parallel.md
     - Participants & Conversations:
-      - concepts/sessions.md
-      - concepts/session_status.md
-      - concepts/participant_data.md
-      - concepts/consent.md
-      - concepts/tags.md
+      - concepts/conversations/index.md
+      - concepts/conversations/sessions.md
+      - concepts/conversations/session_status.md
+      - concepts/conversations/participant_data.md
+      - concepts/conversations/consent.md
+      - concepts/conversations/tags.md
     - Collections:
       - concepts/collections/index.md
       - concepts/collections/media_collections.md
@@ -213,12 +229,14 @@ nav:
       - Annotating: concepts/annotations/annotating.md
     - Team Settings:
       - concepts/team/index.md
-      - Integrations: concepts/team/integrations.md
-      - Providers:
-        - concepts/team/llm_providers.md
-        - concepts/team/speech_providers.md
-        - concepts/team/authentication_providers.md
-        - concepts/team/messaging_providers.md
+      - Integrations:
+        - concepts/team/integrations/index.md
+        - Providers:
+          - concepts/team/integrations/llm_providers.md
+          - concepts/team/integrations/speech_providers.md
+          - concepts/team/integrations/authentication_providers.md
+          - concepts/team/integrations/messaging_providers.md
+          - Langfuse Tracing: concepts/team/integrations/langfuse_tracing.md
       - Slack Notifications: concepts/team/notifications.md
       - Members: concepts/team/members.md
       - Developers: concepts/team/developer.md
@@ -236,6 +254,7 @@ nav:
       - Render a Template and Send an Email Nodes: tech-hub/template_and_email_nodes.md
       - Ending Sessions from a Chatbot: tech-hub/ending_sessions.md
       - Python Node: tech-hub/python_node.md
+      - Python Node State and Attachments: tech-hub/python_node_state_and_attachments.md
       - Merging Parallel Branches: tech-hub/merging_parallel_branches.md
     - Collections:
       - tech-hub/collections/index.md

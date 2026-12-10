@@ -23,7 +23,7 @@ Use it for quality assurance, moderation, and evaluation datasets.
 OpenAI retired this API and Open Chat Studio removed the assistant pipeline node.
 See the [migration guide](../how-to/assistants_migration.md) if a pipeline still has an assistant node.
 
-[Authentication Provider](team/authentication_providers.md)
+[Authentication Provider](team/integrations/authentication_providers.md)
 : Credentials, such as API keys, bearer tokens, or username/password pairs.
     Your chatbot uses them to connect to external services via Custom Actions or Python nodes.
 
@@ -44,7 +44,7 @@ A media collection lets the chatbot send files to participants.
 An indexed collection lets the chatbot search your documents and base answers on them, not only on what the AI model already knows.
 This technique is called retrieval-augmented generation (RAG), and it can reduce made-up answers.
 
-[Consent Forms](consent.md)
+[Consent Forms](conversations/consent.md)
 : An agreement screen shown before a conversation begins, where participants read how their data is used and confirm they agree.
 
 [Custom Actions](llm_custom_action.md)
@@ -82,15 +82,15 @@ Options are summarizing, truncating, or capping the message count.
 : The AI model that understands messages and generates your chatbot's responses.
 OCS lets you choose from a range of models and configure how they behave.
 
-[LLM Service Provider](team/llm_providers.md)
+[LLM Service Provider](team/integrations/llm_providers.md)
 : The account you configure with an LLM service — such as OpenAI, Anthropic, or Google — so your chatbots can use its models.
 
-[Message](sessions.md#messages)
+[Message](conversations/sessions.md#messages)
 : One piece of content sent in a conversation, either a human message from the participant or an AI message from the chatbot.
 A Human/AI message pair is a human message together with the AI message that answers it.
 A conversation is built from these messages, one after another.
 
-[Messaging Provider](team/messaging_providers.md)
+[Messaging Provider](team/integrations/messaging_providers.md)
 : A provider account you configure for a messaging service, such as Twilio, Turn.io, or Slack.
 Some channels require it to send and receive messages for your chatbot.
 
@@ -102,11 +102,11 @@ Each node performs one task, such as calling an LLM, running custom code, or rou
 : Alerts about problems with your chatbots, such as failed integrations or delivery errors.
 They appear in the app and optionally by email, across every team you belong to.
 
-[Participant](participant_data.md)
+[Participant](conversations/participant_data.md)
 : The person chatting with a deployed chatbot through any channel.
 This is distinct from an OCS user, who builds and manages chatbots.
 
-[Participant Data](participant_data.md)
+[Participant Data](conversations/participant_data.md)
 : Custom information stored against each participant — the person chatting with a deployed chatbot — that persists across chatbot sessions.
 Use it to remember preferences, track progress, or personalize chatbot responses.
 
@@ -118,22 +118,22 @@ Every chatbot in OCS is powered by a pipeline.
 : The instructions you write to guide your chatbot's responses.
 OCS supports prompt variables — placeholders like `{participant_data}` or `{source_material}` — that inject dynamic values into your prompt at runtime.
 
-[Session](sessions.md)
+[Session](conversations/sessions.md)
 : A conversation thread between a participant and your chatbot on a specific channel.
 Each session has its own history and is independent of other sessions.
 
-[Session Status](session_status.md)
+[Session Status](conversations/session_status.md)
 : A label that shows where a conversation is in its lifecycle, from first contact to completion.
 It determines how OCS handles transitions between states.
 
 [Source Material](source_material.md)
 : A knowledge base you attach to your chatbot — such as product documentation or FAQs — that it can reference when generating responses.
 
-[Speech Service Provider](team/speech_providers.md)
+[Speech Service Provider](team/integrations/speech_providers.md)
 : The account you configure with a voice service, such as ElevenLabs.
     It lets your chatbot convert speech to text and text to speech.
 
-[Tags](tags.md)
+[Tags](conversations/tags.md)
 : Labels applied to sessions or messages to categorize and organize interactions.
     For example, flag conversations that need follow-up or segment sessions by content.
 
@@ -141,7 +141,7 @@ It determines how OCS handles transitions between states.
 : The organizational unit in OCS.
 Each team has its own chatbots, data, and settings.
 
-[Tools](tools/index.md)
+[Tools](tools.md)
 : Built-in capabilities you enable per chatbot so it can do more than generate text.
 Examples include scheduling reminders, performing calculations, and remembering information about a participant across sessions.
 

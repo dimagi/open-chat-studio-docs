@@ -9,7 +9,7 @@ OCS loads files from a repository on `github.com`.
 
 ## Authentication
 
-Use a [Bearer Token](../../concepts/team/authentication_providers.md#bearer-token) authentication provider that holds a GitHub personal access token.
+Use a [Bearer Token](../../concepts/team/integrations/authentication_providers.md#bearer-token) authentication provider that holds a GitHub personal access token.
 The token needs read access to the repository's contents.
 
 ## Configuration

@@ -10,10 +10,10 @@ Use this section to debug a Custom Action that returns errors or unexpected data
 
 ## Find the requests
 
-In the [session](../../concepts/sessions.md), hover over the chatbot message and select the Open Chat Studio (OCS) trace icon (:fontawesome-solid-diagram-project:).
+In the [session](../../concepts/conversations/sessions.md), hover over the chatbot message and select the Open Chat Studio (OCS) trace icon (:fontawesome-solid-diagram-project:).
 
 If Langfuse is configured and the turn was sampled, the message also has a Langfuse trace icon (![Langfuse](../../assets/images/langfuse.svg){ width="16" }), which opens the trace in Langfuse instead.
-Turns that [Langfuse sampling](../../concepts/langfuse_tracing.md#trace-sampling) skips have only the OCS trace icon (:fontawesome-solid-diagram-project:).
+Turns that [Langfuse sampling](../../concepts/team/integrations/langfuse_tracing.md#trace-sampling) skips have only the OCS trace icon (:fontawesome-solid-diagram-project:).
 
 The **Custom Action Requests** section is on the trace detail page.
 
@@ -37,7 +37,7 @@ If you delete a Custom Action later, its requests stay on the trace page with a 
 
 OCS redacts the credentials that the Custom Action's authentication provider adds, and headers with credential-like names, before saving the requests:
 
-- Headers added by the Custom Action's [authentication provider](../../concepts/team/authentication_providers.md) show as `[REDACTED]`.
+- Headers added by the Custom Action's [authentication provider](../../concepts/team/integrations/authentication_providers.md) show as `[REDACTED]`.
 - Any header whose name contains `auth`, `token`, `secret`, `password`, `key`, `cookie`, `session` or `signature` also shows as `[REDACTED]`.
 - The authentication provider's credential, as sent in the request header, is replaced with `[REDACTED]` in the URL, the request and response bodies, and the error text.
   An API that echoes that value back does not expose it.
@@ -51,7 +51,7 @@ OCS redacts the credentials that the Custom Action's authentication provider add
 
 ## Langfuse events
 
-If your team has a [Langfuse tracing provider](../../concepts/langfuse_tracing.md), each request on a sampled turn is also sent to Langfuse as a `custom_action_request` event on the tool span.
+If your team has a [Langfuse tracing provider](../../concepts/team/integrations/langfuse_tracing.md), each request on a sampled turn is also sent to Langfuse as a `custom_action_request` event on the tool span.
 The event contains the same redacted record shown on the trace detail page.
 Requests on turns that sampling skips are not sent to Langfuse, but still appear on the OCS trace detail page.
 

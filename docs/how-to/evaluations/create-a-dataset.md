@@ -64,7 +64,7 @@ Follow the steps for the evaluation level you chose. For how session data maps t
 !!! tip
     To pick sessions that no one has reviewed yet, set the **Annotation Queue** filter to **Not in any queue**.
     This filter is available only if you have permission to view annotation queues.
-    See [Annotation Queues on the Sessions List](../../concepts/sessions.md#annotation-queues-on-the-sessions-list).
+    See [Filter by annotation queue](../sessions/find_and_review_sessions.md#filter-by-annotation-queue).
 
 ### Import from annotation queue
 
@@ -85,7 +85,7 @@ Use this method to write individual test cases by hand for a **message-level** d
 
 1. Enter the human message and the AI response. Both are required.
 2. Optionally, enter the history: previous messages that provide context for this message pair. Each line must start with `user:` or `assistant:`. See [History Syntax](../../tech-hub/evaluations/dataset-structure.md#history-syntax).
-3. Optionally, enter context, [participant data](../../concepts/participant_data.md) or [session state](../../tech-hub/python_node.md#session-state) as JSON.
+3. Optionally, enter context, [participant data](../../concepts/conversations/participant_data.md) or [session state](../../concepts/pipelines/state.md#session-state) as JSON.
 4. Click **Add Message Pair**.
 
 Repeat for each test case. Pairs you have added are listed below the form, where you can edit or delete them before you create the dataset.

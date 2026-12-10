@@ -8,7 +8,7 @@
     They apply only to nodes with an LLM response.
 
 AI models have no memory of their own — each request OCS sends is self-contained.
-Open Chat Studio always stores the full conversation in the chatbot's [session](../sessions.md), however a node is configured.
+Open Chat Studio always stores the full conversation in the chatbot's [session](../conversations/sessions.md), however a node is configured.
 [History](#history) and [History Mode](#history-mode) only control what's *sent to the model*, not what's saved.
 
 ## History
@@ -113,4 +113,4 @@ Only this number of messages will be sent to the LLM.
 - [LLM Node](nodes.md#llm-node)
 - [Router Nodes](router_nodes.md)
 - [Large Language Models (LLMs)](../llm.md)
-- [Sessions](../sessions.md)
+- [Sessions](../conversations/sessions.md)

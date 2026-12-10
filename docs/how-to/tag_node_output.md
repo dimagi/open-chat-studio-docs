@@ -1,7 +1,7 @@
 # Tag a Node's Output Messages
 
 Many nodes have a **Message Tag** field.
-This guide shows you how to use it to make a node automatically tag every message it produces with a [message tag](../concepts/tags.md#message-tags-and-session-tags).
+This guide shows you how to use it to make a node automatically tag every message it produces with a [message tag](../concepts/conversations/tags.md#message-tags-and-session-tags).
 
 Use it when you want to find the messages a node produces, without tagging each by hand.
 The tag applies to every message the node produces, so it works best on a node with a single purpose.
@@ -51,6 +51,6 @@ Your own message does not have the tag, because only the node's reply is tagged.
 
 ## See also
 
-- [Tags](../concepts/tags.md)
+- [Tags](../concepts/conversations/tags.md)
 - [Create and Manage Tags](manage_tags.md)
 - [Tag a Router's Route](routers/tag_router_routes.md)

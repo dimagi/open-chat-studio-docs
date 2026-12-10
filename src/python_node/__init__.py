@@ -6,31 +6,31 @@ from typing import Any
 
 def get_participant_data() -> dict:
     """
-    Returns the current [participant's data](../concepts/participant_data.md){:target="_blank"} as a dictionary.
+    Returns the current [participant's data](../concepts/conversations/participant_data.md){:target="_blank"} as a dictionary.
     """
 
 
 def set_participant_data(data: dict) -> None:
     """
-    Updates the current [participant's data](../concepts/participant_data.md){:target="_blank"} with the provided dictionary.
+    Updates the current [participant's data](../concepts/conversations/participant_data.md){:target="_blank"} with the provided dictionary.
     This will overwrite any existing data.
     """
 
 
 def set_participant_data_key(key_name: str, data: any) -> None:
     """
-    Updates the current [participant's data](../concepts/participant_data.md){:target="_blank"} with the provided value at the specified key.
+    Updates the current [participant's data](../concepts/conversations/participant_data.md){:target="_blank"} with the provided value at the specified key.
     """
 
 def append_to_participant_data_key(key_name: str, data: any) -> None:
     """
-    Appends the provided value to the [participant's data](../concepts/participant_data.md){:target="_blank"} at the specified key.
+    Appends the provided value to the [participant's data](../concepts/conversations/participant_data.md){:target="_blank"} at the specified key.
     If the value at the key is not a list, it will be converted to a list containing the provided value.
     """
 
 def increment_participant_data_key(key_name: str, data: any) -> None:
     """
-    Increments the value at the [participant's data](../concepts/participant_data.md){:target="_blank"} key with the specified value
+    Increments the value at the [participant's data](../concepts/conversations/participant_data.md){:target="_blank"} key with the specified value
     """
 
 def get_participant_schedules() -> list:
@@ -44,7 +44,7 @@ def get_temp_state_key(key_name: str) -> str | None:
     Returns the value of the temporary state key with the given name.
     If the key does not exist, it returns `None`.
 
-    See also: [Temporary State](python_node.md#temporary-state)
+    See also: [Temporary State](python_node_state_and_attachments.md#temporary-state)
     """
 
 
@@ -53,7 +53,7 @@ def set_temp_state_key(key_name: str, data: Any) -> None:
     Sets the value of the temporary state key with the given name to the provided data.
     This will override any existing data for the key.
 
-    See also: [Temporary State](python_node.md#temporary-state)
+    See also: [Temporary State](python_node_state_and_attachments.md#temporary-state)
     """
 
 
@@ -62,7 +62,7 @@ def get_session_state_key(key_name: str) -> str | None:
     Returns the value of the session state key with the given name.
     If the key does not exist, it returns `None`.
 
-    See also: [Session State](python_node.md#session-state)
+    See also: [Session State](python_node_state_and_attachments.md#session-state)
     """
 
 
@@ -71,7 +71,7 @@ def set_session_state_key(key_name: str, data: Any) -> None:
     Sets the value of the session state key with the given name to the provided data.
     This will override any existing data for the key.
 
-    See also: [Session State](python_node.md#session-state)
+    See also: [Session State](python_node_state_and_attachments.md#session-state)
     """
 
 

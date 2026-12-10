@@ -60,5 +60,5 @@ Removing a member revokes their access immediately; they must be invited again t
 
 - [Team Settings](index.md)
 - [User Groups](groups.md)
-- [Integrations](integrations.md)
+- [Integrations](integrations/index.md)
 - [Developers](developer.md)

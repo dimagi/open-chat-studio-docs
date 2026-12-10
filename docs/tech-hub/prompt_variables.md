@@ -14,9 +14,9 @@ For the list of available variables and what each one contains, see [Prompt Vari
 These prompt variables hold structured data.
 You can insert one value from them instead of the whole object:
 
-- `{participant_data}` — see [Participant Data](../concepts/participant_data.md)
-- `{temp_state}` — see [Temporary State](python_node.md#temporary-state)
-- `{session_state}` — see [Session State](python_node.md#session-state)
+- `{participant_data}` — see [Participant Data](../concepts/conversations/participant_data.md)
+- `{temp_state}` — see [Temporary State](../concepts/pipelines/state.md#temporary-state)
+- `{session_state}` — see [Session State](../concepts/pipelines/state.md#session-state)
 
 Use dot notation to access nested values, separating each level of nesting with a period.
 For example, if a participant's data looks like this:
@@ -103,6 +103,6 @@ User segment: {session_state.remote_context.user_segment}
 ## See also
 
 - [Prompt Variables](../concepts/prompt_variables.md)
-- [Participant Data](../concepts/participant_data.md)
+- [Participant Data](../concepts/conversations/participant_data.md)
 - [Python Node](python_node.md)
 - [OCS API Access](api_access.md)
