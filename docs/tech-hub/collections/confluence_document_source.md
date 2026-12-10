@@ -10,7 +10,7 @@ OCS indexes each page as text converted from the page's HTML.
 
 ## Authentication
 
-Use a [Basic Auth](../../concepts/team/authentication_providers.md#basic-auth) authentication provider.
+Use a [Basic Auth](../../concepts/team/integrations/authentication_providers.md#basic-auth) authentication provider.
 Enter your Atlassian username as the **username** and an Atlassian API key as the **password**.
 
 ## Configuration

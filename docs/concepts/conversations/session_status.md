@@ -30,7 +30,7 @@ The path depends on how the participant arrived and what features are configured
 !!! warning "Past its removal date"
     The legacy web chat, including email invitations and the `/start/` link, reached its removal date on 7 December 2026.
     New invitations can no longer be created.
-    See [Moving off the legacy web chat](../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat).
+    See [Moving off the legacy web chat](../../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat).
 
 Used when participants arrive via an invitation link or the public web chat link.
 The path differs depending on whether the participant was invited by email or arrived via the public web chat link.
@@ -60,7 +60,7 @@ stateDiagram-v2
 
 ### Messaging channel flow
 
-Used for [channels](channels.md) such as Telegram, WhatsApp, the web widget, and the API.
+Used for [channels](../channels.md) such as Telegram, WhatsApp, the web widget, and the API.
 
 - **If [conversational consent](consent.md) is disabled** (the common case): the session is created directly in `ACTIVE`.
   The early statuses are skipped entirely.
@@ -82,11 +82,11 @@ This can happen in several ways.
 - Clicks **End chat and give feedback** on the web chat page.
 - Sends `/reset` on a messaging channel (also surfaced as **Restart chat** on Telegram).
 
-**Chatbot-driven actions** — the chatbot itself ends the session, using one of three methods described in [Ending sessions from a chatbot](../tech-hub/ending_sessions.md):
+**Chatbot-driven actions** — the chatbot itself ends the session, using one of three methods described in [Ending sessions from a chatbot](../../tech-hub/ending_sessions.md):
 
-- The LLM calls the [End Session tool](../tech-hub/ending_sessions.md#the-end-session-tool).
-- A Python [pipeline node](pipelines/nodes.md#python-node) calls [`end_session()`](../tech-hub/ending_sessions.md#the-end_session-helper-in-a-python-node).
-- An [event](events.md) fires with an [End the conversation action](../tech-hub/ending_sessions.md#events-with-an-end-the-conversation-action).
+- The LLM calls the [End Session tool](../../tech-hub/ending_sessions.md#the-end-session-tool).
+- A Python [pipeline node](../pipelines/nodes.md#python-node) calls [`end_session()`](../../tech-hub/ending_sessions.md#the-end_session-helper-in-a-python-node).
+- An [event](../events.md) fires with an [End the conversation action](../../tech-hub/ending_sessions.md#events-with-an-end-the-conversation-action).
 
 **OCS User actions:**
 
@@ -115,7 +115,7 @@ If you see sessions with this status, investigate why they are in an unexpected 
 
 ## Observing how a session ended
 
-Whatever ends a session (participant, chatbot, admin, API caller, or event), you can attach further actions to the conversation-end event using [static triggers](events.md#static-events).
+Whatever ends a session (participant, chatbot, admin, API caller, or event), you can attach further actions to the conversation-end event using [static triggers](../events.md#static-events).
 This lets you respond differently depending on who or what ended the conversation.
 
 | Trigger type | Fires when |
@@ -128,7 +128,7 @@ This lets you respond differently depending on who or what ended the conversatio
 
 The generic **Conversation End** trigger fires for all of the above.
 Use it when you want to take the same action regardless of how the session ended.
-See [Events](events.md) for more detail.
+See [Events](../events.md) for more detail.
 
 ## Status and reporting
 
@@ -156,7 +156,7 @@ Only `COMPLETE` is considered fully done, meaning the participant has submitted 
 ## See also
 
 - [Sessions](sessions.md)
-- [Find and Review Sessions](../how-to/sessions/find_and_review_sessions.md)
-- [Events](events.md)
+- [Find and Review Sessions](../../how-to/sessions/find_and_review_sessions.md)
+- [Events](../events.md)
 - [Consent Forms](consent.md)
-- [Ending sessions from a chatbot](../tech-hub/ending_sessions.md)
+- [Ending sessions from a chatbot](../../tech-hub/ending_sessions.md)

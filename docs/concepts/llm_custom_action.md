@@ -22,7 +22,7 @@ For example, a chatbot can:
 
 Use a Custom Action for connections you want to set up once and reuse across chatbots.
 
-Open Chat Studio also includes built-in [tools](./tools/index.md) for common tasks.
+Open Chat Studio also includes built-in [tools](./tools.md) for common tasks.
 To check whether it suits your service, see [When to use a Custom Action](../tech-hub/custom_action/index.md#when-to-use-a-custom-action) in the Tech Hub guide.
 
 ## Keeping track of problems

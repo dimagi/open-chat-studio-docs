@@ -4,7 +4,7 @@ An evaluation needs example conversations to test against.
 
 A **dataset** is a collection of test cases that the [evaluators](./evaluators.md) score.
 Each test case is a **dataset item**: a message pair or a whole session, depending on the dataset's [evaluation level](#evaluation-levels).
-In OCS, a [session](../sessions.md) is a conversation thread between a participant and your chatbot on a specific channel.
+In OCS, a [session](../conversations/sessions.md) is a conversation thread between a participant and your chatbot on a specific channel.
 
 A small set of realistic examples tells you more about your chatbot than scoring everything that exists.
 You can build a dataset from real conversations your chatbot has already had.

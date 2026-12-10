@@ -74,5 +74,5 @@ If you see this warning, review the changes carefully before confirming.
 
 - [Creating and publishing versions](../tutorials/versioning_steps.md)
 - [Collections and published chatbots](collections/index.md#collections-and-published-chatbots)
-- [Consent Forms](consent.md)
+- [Consent Forms](conversations/consent.md)
 - [Channels](channels.md)

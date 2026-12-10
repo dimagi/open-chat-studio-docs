@@ -29,7 +29,7 @@ If a node has both an error and a warning, the red border takes precedence becau
 A node carries a warning when:
 
 - Its **node type** has been deprecated and will be removed in a future release.
-- Its **LLM model** has been [deprecated](../team/llm_providers.md#model-lifecycle-and-deprecation).
+- Its **LLM model** has been [deprecated](../team/integrations/llm_providers.md#model-lifecycle-and-deprecation).
   The triangle names the deprecated model and the model to switch to.
   The **LLM Model** field in the node's settings shows the same notice.
 
@@ -44,7 +44,7 @@ You can configure:
 - [Prompt variables](../prompt_variables.md) to insert dynamic content
 - A [history setting](history.md) for conversation memory
 - [Temperature and effort parameters](../../how-to/adjust_llm_node_model_parameters.md) to control output style and depth
-- [Tools](../tools/index.md) for additional actions
+- [Tools](../tools.md) for additional actions
 - [Collections](../collections/index.md) for indexed collections to base responses on your documents (RAG), or media collections to send files to participants.
   For indexed collections, the **Generate Citations** setting controls whether answers [show source links](../collections/indexed_collections/citations.md).
 - A **Message Tag** to [tag every reply from the node](../../how-to/tag_node_output.md)
@@ -96,7 +96,7 @@ This is rare in practice.
 ## Update Participant Data Node
 
 Uses an LLM to extract structured data the same way as the Extract Structured Data node.
-Instead of passing the result downstream, it saves it as [participant data](../../concepts/participant_data.md).
+Instead of passing the result downstream, it saves it as [participant data](../conversations/participant_data.md).
 This node is a passthrough — its output is identical to its input.
 It can be inserted into a pipeline without changing what the next node receives, and is commonly used with [events](../events.md).
 
@@ -110,7 +110,7 @@ Execute custom Python code for logic, data processing, or external API calls.
 
 **Key capabilities:**
 
-- **[Utility functions](../../tech-hub/python_node.md#utility-functions)** — read and write [participant data](../../concepts/participant_data.md), [session state](state.md#session-state) (per session), and [temporary state](state.md#temporary-state) (per pipeline run).
+- **[Utility functions](../../tech-hub/python_node.md#utility-functions)** — read and write [participant data](../conversations/participant_data.md), [session state](state.md#session-state) (per session), and [temporary state](state.md#temporary-state) (per pipeline run).
 - **[Attachments](../../tech-hub/python_node_state_and_attachments.md#attachments)** — access files uploaded by the participant and read their contents (text, PDF, DOCX, XLSX, and others — see [supported file types](../../tech-hub/python_node_state_and_attachments.md#supported-file-types)).
 - **[HTTP client](../../tech-hub/external-api-calls/http_client.md)** — make secure HTTP requests to external APIs using the built-in `http` global.
 - **[Debugging](../../tech-hub/python_node.md#debugging-with-print)** — use `print()` to capture diagnostic output, visible in the trace detail view.

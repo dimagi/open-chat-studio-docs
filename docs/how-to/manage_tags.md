@@ -1,14 +1,14 @@
 # Create and Manage Tags
 
 This guide shows you how to create tags, rename or delete them, and add them to a message or session by hand.
-For background on what tags are for, see [Tags](../concepts/tags.md).
+For background on what tags are for, see [Tags](../concepts/conversations/tags.md).
 
 ## Prerequisites
 
 - The **Super Admin** role, if you want to create, rename or delete tags.
   The **Manage Tags** link appears in the team sidebar only for this role.
   See [User Groups](../concepts/team/groups.md) for what each role can do.
-- A [session](../concepts/sessions.md) with messages, if you want to tag by hand.
+- A [session](../concepts/conversations/sessions.md) with messages, if you want to tag by hand.
 
 ## How do I create a tag?
 
@@ -44,10 +44,10 @@ Remove the tag from the rule first.
    Each tag is saved as soon as you select it.
 
 The tags appear on the message or in the session summary.
-See [Tags in a session](../concepts/tags.md#tags-in-a-session).
+See [Tags in a session](../concepts/conversations/tags.md#tags-in-a-session).
 
 ## See also
 
-- [Tags](../concepts/tags.md)
+- [Tags](../concepts/conversations/tags.md)
 - [Tag a Node's Output Messages](tag_node_output.md)
 - [Find Sessions by Tag](sessions/find_sessions_by_tag.md)

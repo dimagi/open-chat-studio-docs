@@ -96,4 +96,4 @@ To unsubscribe, reply STOP.
 
 - [Node Types](../concepts/pipelines/nodes.md) — plain-English overview of all pipeline nodes
 - [Parallel Branches](../concepts/pipelines/parallel.md) — how `node_inputs` behaves when multiple branches converge
-- [Participant Data](../concepts/participant_data.md) — what is stored in `participant_data` and how to manage it
+- [Participant Data](../concepts/conversations/participant_data.md) — what is stored in `participant_data` and how to manage it

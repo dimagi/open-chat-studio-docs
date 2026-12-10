@@ -14,7 +14,7 @@ Roles are managed with [User Groups](groups.md).
 
 Team Settings is organized into sections:
 
-- **[Integrations](integrations.md)** — configure and manage the external services your chatbots use: LLM & embedding, Speech, Messaging, Authentication, and Tracing providers.
+- **[Integrations](integrations/index.md)** — configure and manage the external services your chatbots use: LLM & embedding, Speech, Messaging, Authentication, and Tracing providers.
 - **[Notifications](notifications.md)** — set up Slack channels that receive the team's notifications.
 - **[Members](members.md)** — invite people to the team, and manage their roles and access.
 - **[Developers](developer.md)** — manage Custom Actions and OAuth applications for extending and integrating with your chatbots.
@@ -23,7 +23,7 @@ Team Settings is organized into sections:
 
 ## Integrations
 
-Global settings are managed at the Team level, from the [Integrations](integrations.md) page.
+Global settings are managed at the Team level, from the [Integrations](integrations/index.md) page.
 It lists every external service provider your team has connected, as rows in a single table you can filter by category:
 
 - LLM & embedding
@@ -63,7 +63,7 @@ The move includes its chatbots, configuration, and chat history.
 
 ## See also
 
-- [Integrations](integrations.md)
+- [Integrations](integrations/index.md)
 - [Notifications](notifications.md) — set up Slack channels for team notifications
 - [Members & access](members.md)
 - [Developers](developer.md) — Custom Actions and OAuth applications

@@ -290,7 +290,7 @@ These questions appear as blue-outlined buttons aligned to the right (similar to
 
 ## :material-clipboard-check: Consent Forms {#consent-forms}
 
-If the chatbot's published version has a [consent form](../concepts/consent.md), the widget collects consent
+If the chatbot's published version has a [consent form](../concepts/conversations/consent.md), the widget collects consent
 in the chat itself. There is nothing to configure on the widget.
 
 Consent is requested when the participant sends their **first** message, not when the chat opens: the welcome
@@ -299,7 +299,7 @@ message composer replaced by the consent text and an **I agree** button. Accepti
 already typed.
 
 The browser remembers the acceptance against the **version** of the consent form, so a returning participant
-isn't asked again, while [publishing a new version](../concepts/consent.md#consent-forms-and-published-versions)
+isn't asked again, while [publishing a new version](../concepts/conversations/consent.md#consent-forms-and-published-versions)
 with revised wording asks everyone again. Whether an acceptance survives the visit follows
 [`persistent-session`](#persistent-sessions) — a widget with `persistent-session="false"` asks again on the
 next page load, and `persistent-session="tab"` forgets the acceptance when the tab is closed.

@@ -191,4 +191,4 @@ See the [HTTP Client documentation][http_client] for more details on available m
 
 [python]: ../python_node.md
 [http_client]: ./http_client.md
-[auth_providers]: ../../concepts/team/authentication_providers.md
+[auth_providers]: ../../concepts/team/integrations/authentication_providers.md

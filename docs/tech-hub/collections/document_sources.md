@@ -12,9 +12,9 @@ To add a source or read its sync log, follow the guide to [set up and manage doc
 
 | Source | Authentication provider | A file is re-synced when | [Citation](../../concepts/collections/indexed_collections/citations.md) text and link |
 |--------|-------------------------|--------------------------|--------------------------------------------------------------------------|
-| [GitHub](github_document_source.md) | [Bearer Token](../../concepts/team/authentication_providers.md#bearer-token) | Its content hash (`sha`) changes | File path in the repository, linked to a download copy stored in OCS |
-| [Confluence](confluence_document_source.md) | [Basic Auth](../../concepts/team/authentication_providers.md#basic-auth) | The page's last-modified time changes | Page title, linked to the Confluence page |
-| [Google Docs](#google-docs) | [OAuth Authorization Code](../../concepts/team/authentication_providers.md#oauth-authorization-code) | The document's content or title changes | Document name, linked to the URL |
+| [GitHub](github_document_source.md) | [Bearer Token](../../concepts/team/integrations/authentication_providers.md#bearer-token) | Its content hash (`sha`) changes | File path in the repository, linked to a download copy stored in OCS |
+| [Confluence](confluence_document_source.md) | [Basic Auth](../../concepts/team/integrations/authentication_providers.md#basic-auth) | The page's last-modified time changes | Page title, linked to the Confluence page |
+| [Google Docs](#google-docs) | [OAuth Authorization Code](../../concepts/team/integrations/authentication_providers.md#oauth-authorization-code) | The document's content or title changes | Document name, linked to the URL |
 
 ## Shared behavior
 
@@ -38,7 +38,7 @@ OCS reads each document through the Google Docs API and converts it to markdown 
 
 ### Authentication
 
-Use an OAuth Authorization Code [authentication provider](../../concepts/team/authentication_providers.md#oauth-authorization-code).
+Use an OAuth Authorization Code [authentication provider](../../concepts/team/integrations/authentication_providers.md#oauth-authorization-code).
 OCS refreshes the access token when it expires.
 
 ### Configuration
