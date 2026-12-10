@@ -169,6 +169,7 @@ nav:
       - Add Tag Rules: how-to/evaluations/add-tag-rules.md
       - Run an Evaluation: how-to/evaluations/run-an-evaluation.md
       - Real-Time LLM-as-a-Judge: how-to/evaluations/realtime_llm_judge.md
+      - Compare a Judge to Human Annotations: how-to/evaluations/compare-judge-to-human.md
     - Team Settings:
       - Add a Custom LLM Model: how-to/add_custom_llm_model.md
       - Review Models and Manage Pricing: how-to/review_models_and_manage_pricing.md
