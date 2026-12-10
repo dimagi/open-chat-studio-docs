@@ -33,7 +33,7 @@ Before creating a Custom Action, make sure you have:
 
 1. an HTTPS base URL for the external service
 2. an [OpenAPI Schema](https://swagger.io/specification/) in JSON or YAML format
-3. an [Authentication Provider](../../concepts/team/authentication_providers.md), if the API requires authentication — create one from **Integrations** in Team Settings
+3. an [Authentication Provider](../../concepts/team/integrations/authentication_providers.md), if the API requires authentication — create one from **Integrations** in Team Settings
 
 Once you have this information, go to the **Developers** section of [Team Settings](../../concepts/team/developer.md), select **Add action** under **Custom actions**, and enter the details described below.
 
@@ -78,6 +78,12 @@ When a chatbot calls a Custom Action during a conversation and the call fails, O
 The notification names the HTTP method and operation, includes the error message, and links to the Custom Action. It goes to team members who can view Custom Actions, and repeated failures are grouped into one thread.
 
 Failure notifications report calls made by chatbots. To monitor whether the service is reachable, see [Health checks](#health-checks).
+
+## Tracing
+
+To debug a Custom Action call, open the trace for the chatbot message.
+The trace detail page lists each HTTP request the Custom Action made, with credentials redacted.
+See [Custom Action Tracing](./tracing.md).
 
 ## Health checks
 

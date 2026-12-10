@@ -2,7 +2,7 @@
 
 This page is a full technical reference for the built-in tools available in Open Chat Studio.
 
-For a plain-English overview of what each tool does and when to use it, see [Tools](../concepts/tools/index.md).
+For a plain-English overview of what each tool does and when to use it, see [Tools](../concepts/tools.md).
 
 ## Quick reference
 
@@ -27,6 +27,7 @@ To instruct the model to use a specific tool, refer to it by its tool name in yo
 | [Append to session state](#append-to-session-state) | `append-to-session-state` | Appends a value to a list in session state |
 | [Increment session state counter](#increment-session-state-counter) | `increment-session-state-counter` | Increments a counter in session state |
 | [End session](#end-session) | `end-session` | Marks the current session as complete |
+| [Attach card](#attach-card) | `attach-card` | Attaches an interactive HTML card to the reply |
 
 ### LLM provider tools
 
@@ -95,7 +96,7 @@ Allows the chatbot to update the date or time of an existing reminder.
 
 ### Update participant data
 
-Allows the chatbot to write a value to [participant data](../concepts/participant_data.md) at a specific key.
+Allows the chatbot to write a value to [participant data](../concepts/conversations/participant_data.md) at a specific key.
 
 - Name: `update-user-data`
 - Arguments:
@@ -104,7 +105,7 @@ Allows the chatbot to write a value to [participant data](../concepts/participan
 
 ### Append to participant data
 
-Appends a value to [participant data](../concepts/participant_data.md) at a specific key. Converts any existing value to a list and appends the new value to the end.
+Appends a value to [participant data](../concepts/conversations/participant_data.md) at a specific key. Converts any existing value to a list and appends the new value to the end.
 
 - Name: `append-to-participant-data`
 - Arguments:
@@ -113,7 +114,7 @@ Appends a value to [participant data](../concepts/participant_data.md) at a spec
 
 ### Increment counter
 
-Increments a numeric counter stored in [participant data](../concepts/participant_data.md). The counter is stored under the key `_counter_{counter_name}`.
+Increments a numeric counter stored in [participant data](../concepts/conversations/participant_data.md). The counter is stored under the key `_counter_{counter_name}`.
 
 - Name: `increment-counter`
 - Arguments:
@@ -122,7 +123,8 @@ Increments a numeric counter stored in [participant data](../concepts/participan
 
 ### Set session state key
 
-Allows the chatbot to set a key-value pair in the [session state](../concepts/sessions.md). Session state persists for the duration of the session and is useful in pipeline configurations for passing data across conversation turns.
+Allows the chatbot to set a key-value pair in the [session state](../concepts/pipelines/state.md#session-state).
+Session state persists for the duration of the session and is useful in pipeline configurations for passing data across conversation turns.
 
 - Name: `set-session-state-key`
 - Arguments:
@@ -131,7 +133,7 @@ Allows the chatbot to set a key-value pair in the [session state](../concepts/se
 
 ### Get session state key
 
-Allows the chatbot to retrieve a value from the [session state](../concepts/sessions.md).
+Allows the chatbot to retrieve a value from the [session state](../concepts/pipelines/state.md#session-state).
 
 - Name: `get-session-state`
 - Arguments:
@@ -139,7 +141,7 @@ Allows the chatbot to retrieve a value from the [session state](../concepts/sess
 
 ### Append to session state
 
-Appends a value to [session state](../concepts/sessions.md) at a specific key. Converts any existing value to a list and appends the new value to the end.
+Appends a value to [session state](../concepts/pipelines/state.md#session-state) at a specific key. Converts any existing value to a list and appends the new value to the end.
 
 - Name: `append-to-session-state`
 - Arguments:
@@ -148,7 +150,7 @@ Appends a value to [session state](../concepts/sessions.md) at a specific key. C
 
 ### Increment session state counter
 
-Increments a numeric counter stored in [session state](../concepts/sessions.md). The counter is stored under the key `_counter_{counter_name}`.
+Increments a numeric counter stored in [session state](../concepts/pipelines/state.md#session-state). The counter is stored under the key `_counter_{counter_name}`.
 
 - Name: `increment-session-state-counter`
 - Arguments:
@@ -157,10 +159,39 @@ Increments a numeric counter stored in [session state](../concepts/sessions.md).
 
 ### End session
 
-Ends the current chat [session](../concepts/sessions.md). The session is marked as completed. New messages will start a fresh session. See [Session Status](../concepts/session_status.md) for how statuses transition after ending a session.
+Ends the current chat [session](../concepts/conversations/sessions.md). The session is marked as completed. New messages will start a fresh session. See [Session Status](../concepts/conversations/session_status.md) for how statuses transition after ending a session.
 
 - Name: `end-session`
 - Arguments: (none)
+
+### Attach card
+
+Allows the chatbot to attach a card to its reply: one self-contained HTML page that the CommCare Connect app shows inline in the chat, with the reply text as the caption.
+On other channels the card is sent as an ordinary file attachment named `index.html`.
+See [CommCare Connect cards](../concepts/channels.md#commcare-connect-cards).
+In the tool list this tool is labelled **Attach Card (CommCare Connect)**.
+
+- Name: `attach-card`
+- Arguments:
+    - `html`: The complete, self-contained HTML document of the card.
+
+The tool attaches at most one card per reply. It rejects HTML that:
+
+- Is 2.5 MB or larger.
+- Loads anything from the network, through an `http://`, `https://` or protocol-relative (`//`) URL. XML namespace URIs, such as the SVG namespace `http://www.w3.org/2000/svg`, are allowed.
+- Uses `vh` units or `position: fixed`. The card's height is measured from its content.
+
+The tool returns each problem to the LLM so that it can fix the HTML and try again.
+These checks cannot detect a script that never finishes, so ask for small, finite scripts.
+
+#### How a card is detected
+
+The CommCare Connect channel sends a reply as a card when the reply has an attachment named exactly `index.html`.
+Detection uses only the file name, so a card attached another way, such as from a [media collection](../concepts/collections/media_collections.md) or from a [Python node](../concepts/pipelines/nodes.md#python-node) that calls [`add_file_attachment`](python_node.md#python_node.add_file_attachment), is sent the same way.
+
+Other attachments in the reply are sent with the card when their extension is one of:
+`html`, `css`, `js`, `mjs`, `json`, `txt`, `svg`, `png`, `jpg`, `jpeg`, `gif`, `webp`, `mp3`, `m4a`, `ogg`, `wav`, `mp4`, `webm`, `woff`, `woff2`, `ttf`.
+Attachments with any other extension are sent in a second, ordinary message.
 
 ## Internal tools
 

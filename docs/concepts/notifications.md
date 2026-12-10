@@ -16,9 +16,9 @@ Notifications tell you as soon as something needs attention.
 - An error while a chatbot's [pipeline](pipelines/index.md) processes a message
 - A voice message failing to transcribe or synthesize
 - A file or message failing to deliver to a participant
-- A [tool](tools/index.md) failing during execution
-- An LLM provider [refusing a request](../concepts/team/llm_providers.md#provider-errors-during-a-conversation) for a reason only your team can fix, such as an exhausted balance, revoked key, or withdrawn model
-- An LLM model your team uses being [deprecated or removed](../concepts/team/llm_providers.md#model-lifecycle-and-deprecation)
+- A [tool](tools.md) failing during execution
+- An LLM provider [refusing a request](team/integrations/llm_providers.md#provider-errors-during-a-conversation) for a reason only your team can fix, such as an exhausted balance, revoked key, or withdrawn model
+- An LLM model your team uses being [deprecated or removed](team/integrations/llm_providers.md#model-lifecycle-and-deprecation)
 - A [Custom Action](llm_custom_action.md) failing its periodic [health check](../tech-hub/custom_action/health_custom_action.md)
 - A [Custom Action](llm_custom_action.md) call [failing during a conversation](../tech-hub/custom_action/index.md#failure-notifications)
 
@@ -67,5 +67,5 @@ To try notifications yourself, see the [Manage Notifications](../how-to/manage_n
 - [Team Settings: Notifications](team/notifications.md)
 - [Send Notifications to Slack](../how-to/send_notifications_to_slack.md)
 - [Custom Actions](llm_custom_action.md)
-- [Tools](tools/index.md)
-- [LLM Providers](team/llm_providers.md)
+- [Tools](tools.md)
+- [LLM Providers](team/integrations/llm_providers.md)

@@ -60,7 +60,7 @@ See [Adaptive thinking](#adaptive-thinking) in the parameter reference below for
 ## Troubleshooting
 
 **The model I want does not appear in the list.**
-Your team may not have that provider configured. Ask your team administrator or see [LLM Providers](../concepts/team/llm_providers.md).
+Your team may not have that provider configured. Ask your team administrator or see [LLM Providers](../concepts/team/integrations/llm_providers.md).
 
 **Responses are being cut off.**
 The max output token limit may be too low. Raise it in the node settings. If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference below.
@@ -69,7 +69,7 @@ The max output token limit may be too low. Raise it in the node settings. If you
 
 - [Choose an LLM Model](choose_llm_model.md) — guidance on picking the right model for your use case
 - [Large Language Models](../concepts/llm.md) — conceptual overview of temperature and effort
-- [LLM Providers](../concepts/team/llm_providers.md) — configuring provider credentials
+- [LLM Providers](../concepts/team/integrations/llm_providers.md) — configuring provider credentials
 
 ---
 
@@ -117,6 +117,9 @@ OCS provides a default based on the LLM provider default (this varies by model a
 
 ### Adaptive thinking
 
-When enabled, the model dynamically allocates its reasoning budget per message rather than spending a fixed amount every time — guided by the [effort level](#effort-reasoning-effort) you set. Easy turns finish quickly; complex ones get more thinking tokens.
+When enabled, the model decides how much to reason for each request instead of spending a fixed amount every time.
+The [effort level](#effort-reasoning-effort) you set guides that decision.
+Simple requests tend to finish quickly, and complex ones tend to use more thinking tokens.
+A short message such as "yes" can still need substantial reasoning when it continues a complex task from the conversation history.
 
 Refer to [Claude documentation for more on adaptive thinking and what models support it](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking).

@@ -38,7 +38,7 @@ Each chatbot can have one public link at a time.
 !!! warning "Not the same as the public web chat link"
     A public link is a channel you add to the chatbot, with its own link that you can regenerate.
     It's separate from the older **public web chat link** in the chatbot's **Share** dialog, which sends participants through a consent page first.
-    The older link is part of the legacy web chat, which is being retired.
+    The older link is part of the legacy web chat, which reached its removal date on 7 December 2026.
     See [Moving off the legacy web chat](../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat).
 
 ### What visitors experience
@@ -94,6 +94,28 @@ Files can come from a [media collection](collections/media_collections.md) (thro
 - Participants on an app version that cannot show attachments see this text in place of any message that has attachments:
   "Your version of the app is too old to see this message. Please update your Android app."
 
+### CommCare Connect cards
+
+A card is a small, self-contained interactive web page, such as a chart, a visual summary, or a tap-through checklist.
+The CommCare Connect app shows a card inline in the chat, with the reply text as the caption.
+
+!!! note
+    Card support in the Android app is in a prototype build.
+
+To let a chatbot send cards, add the [Attach card](../tech-hub/tools.md#attach-card) tool to an LLM node.
+Then ask the chatbot for something visual, such as a chart.
+
+- Any reply with an attachment named `index.html` is sent as a card, whichever way the file was attached.
+- Other files in the reply that the card can use, such as images and stylesheets, are sent with the card. The rest follow in a second, ordinary message.
+- On other channels, the card arrives as an ordinary file attachment named `index.html`.
+- Participants on an app version that cannot show cards see this text in its place:
+  "This message contains a card that your version of the app cannot show. Please update your Android app."
+
+The transcript view lists attachments and lets users download them, so you can inspect a sent card there.
+Downloads are served as files, so the card's HTML never runs on the Open Chat Studio site.
+
+See [Attach card](../tech-hub/tools.md#attach-card) in the Tools Reference for the file types sent with a card and the limits on card HTML.
+
 ## Disabling a channel
 
 Every linked channel has an **Enabled** toggle.
@@ -138,10 +160,10 @@ See [Deploying your chatbot to different channels](../how-to/channels/deploy_to_
 - [Disable a channel](../how-to/channels/disable_a_channel.md)
 - [Deploying your chatbot to different channels](../how-to/channels/deploy_to_different_channels.md)
 - [Deploy your chatbot with a public link][public-link-howto]
-- [Chat Sessions](sessions.md)
+- [Sessions](conversations/sessions.md)
 - [Versioning](versioning.md)
 
-[1]: ./team/messaging_providers.md
+[1]: ./team/integrations/messaging_providers.md
 [widget-files]: ../chat_widget/reference.md#file-attachments
 [email-files]: ../how-to/channels/deploy_email_channel.md#file-attachments
 [chat-widget]: ../chat_widget/index.md

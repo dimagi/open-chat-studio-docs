@@ -1,6 +1,6 @@
 # Events
 
-Open Chat Studio provides an event system that allows you to define actions triggered by specific events within a [chat session](sessions.md).
+Open Chat Studio provides an event system that allows you to define actions triggered by specific events within a [chat session](conversations/sessions.md).
 Use events to automate responses and manage session states.
 
 ## Overview
@@ -75,7 +75,7 @@ Like static and timeout events, a scheduled event only fires on a [published ver
 You can toggle it active or inactive, or archive it, from the **Events** tab.
 When you publish a new chatbot version, its scheduled events are copied to that version, and each copy starts out as not yet fired.
 
-A scheduled event acts on the chatbot's most recently created [session](sessions.md), not a session belonging to a specific participant.
+A scheduled event acts on the chatbot's most recently created [session](conversations/sessions.md), not a session belonging to a specific participant.
 If the chatbot has no session yet when the event fires, the failure is recorded in the event logs rather than raising an error.
 
 ## Event Actions
@@ -100,8 +100,8 @@ This lets you retry a failed action without waiting for the event to fire again.
 
 ## See also
 
-- [Chat Sessions](sessions.md)
-- [Session Status](session_status.md)
+- [Sessions](conversations/sessions.md)
+- [Session Status](conversations/session_status.md)
 - [Versioning](versioning.md)
-- [Participant Data](participant_data.md)
+- [Participant Data](conversations/participant_data.md)
 - [Ending sessions from a chatbot](../tech-hub/ending_sessions.md)

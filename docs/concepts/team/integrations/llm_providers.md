@@ -1,7 +1,7 @@
 # LLM Service Providers
 
 An **LLM provider** is the company that hosts the AI models powering your chatbot — for example OpenAI, Anthropic, or Google.
-Building chatbots in Open Chat Studio requires access to [Large Language Models (LLMs)](../llm.md).
+Building chatbots in Open Chat Studio requires access to [Large Language Models (LLMs)](../../llm.md).
 You'll need an account with at least one provider.
 Enter its credentials in your Team settings so Open Chat Studio chatbots can access its models.
 
@@ -25,29 +25,29 @@ It has built-in support for the following providers, each offering a range of mo
 Once a provider is saved, its edit page splits into tabs:
 
 - **Configuration** — where credentials live, along with their [verification state](#credential-verification).
-- **Models** — every model available for this provider, with its price and context size (see [Review Models and Manage Pricing](../../how-to/review_models_and_manage_pricing.md)).
-- **Usages** — everywhere in your team that references this provider (see [Find Where a Provider Is Used](../../how-to/find_provider_usages.md)).
+- **Models** — every model available for this provider, with its price and context size (see [Review Models and Manage Pricing](../../../how-to/review_models_and_manage_pricing.md)).
+- **Usages** — everywhere in your team that references this provider (see [Find Where a Provider Is Used](../../../how-to/find_provider_usages.md)).
 
 ## LLM Models
 
 Each provider comes with its most commonly used models already available in OCS.
-These include models that power chatbot conversations and embedding models used for searching [knowledge bases](../collections/indexed_collections/index.md).
+These include models that power chatbot conversations and embedding models used for searching [knowledge bases](../../collections/indexed_collections/index.md).
 
 The **Models** tab shows each model's price and context size, so you can compare cost before choosing a model.
 Prices start from OCS's global rates, and your team can override them for its own negotiated rates without affecting other teams.
-See [Review Models and Manage Pricing](../../how-to/review_models_and_manage_pricing.md) to filter the list, read prices, and set your own.
+See [Review Models and Manage Pricing](../../../how-to/review_models_and_manage_pricing.md) to filter the list, read prices, and set your own.
 
-If a model you need isn't pre-configured, see [Add a Custom LLM Model](../../how-to/add_custom_llm_model.md) for how to add one.
+If a model you need isn't pre-configured, see [Add a Custom LLM Model](../../../how-to/add_custom_llm_model.md) for how to add one.
 
 !!! note "LiteLLM has no pre-configured models"
 
     LiteLLM connects to a model gateway you run yourself, so Open Chat Studio has no way to know in advance which models it serves.
-    After adding a LiteLLM provider, add every model you want to use as a [custom model](../../how-to/add_custom_llm_model.md).
+    After adding a LiteLLM provider, add every model you want to use as a [custom model](../../../how-to/add_custom_llm_model.md).
 
 !!! note "OpenRouter has no pre-configured models"
 
     OpenRouter gives access to hundreds of models from many vendors, and Open Chat Studio doesn't pre-configure any of them.
-    After adding an OpenRouter provider, add every model you want to use as a [custom model](../../how-to/add_custom_llm_model.md#openrouter-models).
+    After adding an OpenRouter provider, add every model you want to use as a [custom model](../../../how-to/add_custom_llm_model.md#openrouter-models).
 
 ## Credential Verification
 
@@ -89,7 +89,7 @@ Open Chat Studio sorts these refusals into two groups:
 - **Configuration errors**: your team's account or setup is at fault, not the request.
   Examples are an exhausted balance, a revoked or invalid key, or a withdrawn model.
   These errors are terminal, so they are never retried.
-  The participant gets the chatbot's usual error reply immediately, and your team gets a [notification](../notifications.md) naming the provider's own reason.
+  The participant gets the chatbot's usual error reply immediately, and your team gets a [notification](../../notifications.md) naming the provider's own reason.
 - **Transient errors**: real rate limits, provider outages, and network faults.
   These are retried automatically, and only reach the participant as an error if every retry fails.
 
@@ -109,12 +109,12 @@ The notification's wording comes from the provider verbatim, so it may include w
 LLM providers regularly update their model offerings.
 This means models available in Open Chat Studio may occasionally be deprecated or removed.
 
-- **Deprecation**: When a model you are using is deprecated, you will receive an [in-app notification](../notifications.md) recommending that you switch to a replacement model.
+- **Deprecation**: When a model you are using is deprecated, you will receive an [in-app notification](../../notifications.md) recommending that you switch to a replacement model.
   Your team receives this notification only once per deprecated model, not on every subsequent release.
   A deprecated model keeps working until it is removed.
   Your chatbots continue to respond, and you can still send test messages and publish new versions.
   Update your chatbot configuration soon.
-  In the pipeline editor, each affected node is flagged with a [warning](../pipelines/nodes.md#node-warnings-and-errors).
+  In the pipeline editor, each affected node is flagged with a [warning](../../pipelines/nodes.md#node-warnings-and-errors).
   The warning names the deprecated model and the model to switch to, so you can see exactly what needs migrating.
 - **Removal**: When a model is fully removed from the platform, Open Chat Studio updates your chatbots and pipelines automatically.
   If a clear replacement model exists, it switches the chatbots to that model; otherwise, it clears the reference to the removed model.
@@ -133,7 +133,7 @@ Deprecation and removal notifications do not list archived chatbots or their pip
 
 ## See also
 
-- [Configure LLM Service Providers](../../tutorials/configure_llm_providers.md) — set up a provider to use in your chatbots
-- [Find Where a Provider Is Used](../../how-to/find_provider_usages.md) — in your chatbots
-- [Add a Custom LLM Model](../../how-to/add_custom_llm_model.md) — add a model that isn't pre-configured, including naming conventions per provider
-- [Large Language Models (LLMs)](../llm.md) — key LLM concepts such as tokens and context window
+- [Configure LLM Service Providers](../../../tutorials/configure_llm_providers.md) — set up a provider to use in your chatbots
+- [Find Where a Provider Is Used](../../../how-to/find_provider_usages.md) — in your chatbots
+- [Add a Custom LLM Model](../../../how-to/add_custom_llm_model.md) — add a model that isn't pre-configured, including naming conventions per provider
+- [Large Language Models (LLMs)](../../llm.md) — key LLM concepts such as tokens and context window

@@ -10,10 +10,10 @@ graph LR
   B --> C@{ shape: stadium, label: "Output (i.e. LLM response)" };
 ```
 
-!!! note Examples
+For examples, see:
 
-    1. See a [simple example](./index.md#a-simple-example) of a pipeline with one node.
-    2. See [chatbot workflow cookbook](../../how-to/workflow_cookbook.md) for examples of pipelines using different combinations of these node types.
+1. A [simple example](./index.md#a-simple-example) of a pipeline with one node.
+2. The [chatbot workflow cookbook](../../how-to/workflow_cookbook.md), which has pipelines using different combinations of these node types.
 
 ## Node Warnings and Errors
 
@@ -29,7 +29,7 @@ If a node has both an error and a warning, the red border takes precedence becau
 A node carries a warning when:
 
 - Its **node type** has been deprecated and will be removed in a future release.
-- Its **LLM model** has been [deprecated](../team/llm_providers.md#model-lifecycle-and-deprecation).
+- Its **LLM model** has been [deprecated](../team/integrations/llm_providers.md#model-lifecycle-and-deprecation).
   The triangle names the deprecated model and the model to switch to.
   The **LLM Model** field in the node's settings shows the same notice.
 
@@ -44,10 +44,11 @@ You can configure:
 - [Prompt variables](../prompt_variables.md) to insert dynamic content
 - A [history setting](history.md) for conversation memory
 - [Temperature and effort parameters](../../how-to/adjust_llm_node_model_parameters.md) to control output style and depth
-- [Tools](../tools/index.md) for additional actions
+- [Tools](../tools.md) for additional actions
 - [Collections](../collections/index.md) for indexed collections to base responses on your documents (RAG), or media collections to send files to participants.
   For indexed collections, the **Generate Citations** setting controls whether answers [show source links](../collections/indexed_collections/citations.md).
-- [Metadata filters](../../how-to/filter_collection_search_by_metadata.md) to limit an indexed collection search to rows with matching metadata
+- A **Message Tag** to [tag every reply from the node](../../how-to/tag_node_output.md)
+- [Metadata filters](../../how-to/collections/filter_collection_search_by_metadata.md) to limit an indexed collection search to rows with matching metadata
 - [Custom Actions](../llm_custom_action.md) to connect to external systems and retrieve information or complete tasks
 
 See [Configure an LLM Node](../../tutorials/configure_llm_node.md) for a step-by-step tutorial on setting one up.
@@ -66,6 +67,7 @@ You write a template that mixes fixed text with placeholders.
 At runtime, the node fills in the placeholders using information about the current message, the participant, and the pipeline state.
 
 Use this node to reformat a previous node's output, build a prompt for a downstream LLM node, or compose a personalized message.
+It has a **Message Tag** field to [tag the messages it produces](../../how-to/tag_node_output.md).
 
 See the [Render a Template and Send an Email Node](../../tech-hub/template_and_email_nodes.md#render-a-template-node) reference for the full variable list and template syntax.
 
@@ -87,14 +89,14 @@ Unlike most other nodes, its output **replaces** the input: downstream nodes rec
 
 Sometimes the model returns no structured data for part of the input.
 This happens if it refuses, the provider blocks the reply, or it never calls the required tool.
-The node skips that part instead of failing the conversation turn.
+The node skips that part instead of failing the whole response.
 If nothing at all could be extracted, the node outputs an empty JSON object (`{}`).
 This is rare in practice.
 
 ## Update Participant Data Node
 
 Uses an LLM to extract structured data the same way as the Extract Structured Data node.
-Instead of passing the result downstream, it saves it as [participant data](../../concepts/participant_data.md).
+Instead of passing the result downstream, it saves it as [participant data](../conversations/participant_data.md).
 This node is a passthrough — its output is identical to its input.
 It can be inserted into a pipeline without changing what the next node receives, and is commonly used with [events](../events.md).
 
@@ -108,10 +110,11 @@ Execute custom Python code for logic, data processing, or external API calls.
 
 **Key capabilities:**
 
-- **[Utility functions](../../tech-hub/python_node.md#utility-functions)** — read and write [participant data](../../concepts/participant_data.md), [temporary state](../../tech-hub/python_node.md#temporary-state) (per pipeline run), and [session state](../../tech-hub/python_node.md#session-state) (per participant session).
-- **[Attachments](../../tech-hub/python_node.md#attachments)** — access files uploaded by the participant and read their contents (text, PDF, DOCX, XLSX, and others — see [supported file types](../../tech-hub/python_node.md#supported-file-types)).
+- **[Utility functions](../../tech-hub/python_node.md#utility-functions)** — read and write [participant data](../conversations/participant_data.md), [session state](state.md#session-state) (per session), and [temporary state](state.md#temporary-state) (per pipeline run).
+- **[Attachments](../../tech-hub/python_node_state_and_attachments.md#attachments)** — access files uploaded by the participant and read their contents (text, PDF, DOCX, XLSX, and others — see [supported file types](../../tech-hub/python_node_state_and_attachments.md#supported-file-types)).
 - **[HTTP client](../../tech-hub/external-api-calls/http_client.md)** — make secure HTTP requests to external APIs using the built-in `http` global.
 - **[Debugging](../../tech-hub/python_node.md#debugging-with-print)** — use `print()` to capture diagnostic output, visible in the trace detail view.
+- **[Message Tag](../../how-to/tag_node_output.md)** — a field that tags every message the node produces.
 
 See the [Python Node](../../tech-hub/python_node.md) page for full documentation.
 

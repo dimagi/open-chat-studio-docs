@@ -13,7 +13,7 @@ In OCS, there are two types of indexes:
 
 | | Remote Index | Local Index |
 |---|---|---|
-| **Managed by** | Your [LLM provider](../../team/llm_providers.md) (e.g. OpenAI) | OCS |
+| **Managed by** | Your [LLM provider](../../team/integrations/llm_providers.md) (e.g. OpenAI) | OCS |
 | **Setup** | Simpler — the provider handles everything | More steps — you choose the embedding model |
 | **Embedding model** | Selected by the provider | You choose |
 | **Chunking** | Done by the provider, using the chunk size and overlap you set in OCS | Done by OCS, using the chunk size and overlap you set |
@@ -72,6 +72,25 @@ OCS breaks uploaded documents into smaller parts called **chunks**.
 The default settings work well for most use cases.
 For chunk size, chunk overlap and embedding model selection, see [Local Index Optimization](../../../tech-hub/collections/local-index-optimization.md).
 
+### How local indexes retrieve content
+
+Local indexes use the following retrieval features.
+- **Hybrid search**: runs for every local index.
+  OCS searches by meaning (vector search) and by keywords, then combines the two sets of results.
+  By default, content is a keyword match only if it contains every word of the search.
+  If no content is a keyword match, the results come from the search by meaning alone.
+  A search with [Metadata Filters](../../../tech-hub/collections/metadata-filters.md) uses keywords only.
+  Remote indexes use vector search only.
+- **Reranking**: runs when the collection has a reranker provider and a rerank model configured.
+  A reranker rescores the candidate chunks against the query and returns the best matches.
+  Without both settings, OCS keeps the hybrid search ranking.
+  If the reranker fails, OCS also keeps that ranking.
+- **Contextual retrieval**: runs at indexing time when the collection has it enabled and has a contextualizer provider and model set.
+  A chat model writes a short header that places each chunk in its source document.
+  OCS embeds the header together with the chunk text.
+  If the header can't be generated, the file still indexes without it.
+  Imported CSV/TSV rows get no header.
+
 ### Importing CSV/TSV rows
 
 You can import a `.csv` or `.tsv` file so each row becomes its own searchable record.
@@ -83,8 +102,13 @@ The chunk text is the file name followed by one `column: value` line for every c
 The columns you tick are also stored as metadata on the row's chunk.
 When a chatbot searches the collection, each matching row comes back with its row number and its metadata.
 
-!!! note "Local indexes only"
-    Row import works for local indexes only.
-    Remote (OpenAI) indexes don't offer the **Import CSV/TSV rows** option.
+Row import works for local indexes only.
+Remote (OpenAI) indexes don't offer the **Import CSV/TSV rows** option.
 
-See [Import CSV/TSV Rows into a Collection](../../../how-to/import_csv_tsv_rows.md) for step-by-step instructions.
+See [Import CSV/TSV Rows into a Collection](../../../how-to/collections/import_csv_tsv_rows.md) for step-by-step instructions.
+
+## See also
+
+- [Indexed Collections](./index.md): how indexed collections work.
+- [Local Index Optimization](../../../tech-hub/collections/local-index-optimization.md): embedding models, chunking, and row import limits.
+- [Document Sources](./document_sources.md): sync files from GitHub or Confluence.

@@ -5,7 +5,7 @@ For how notification channels and levels work, see [Team Settings: Notifications
 
 ## Prerequisites
 
-- A Slack [messaging provider](../concepts/team/messaging_providers.md) connected to your team through Slack OAuth.
+- A Slack [messaging provider](../concepts/team/integrations/messaging_providers.md) connected to your team through Slack OAuth.
   See [Connect a Slack workspace](#connect-a-slack-workspace) if your team doesn't have one.
 - The Open Chat Studio Slack app installed in that Slack workspace.
 
@@ -71,4 +71,4 @@ Use the actions in the channel table:
 - [Team Settings: Notifications](../concepts/team/notifications.md)
 - [Manage Notifications](manage_notifications.md): your personal notification settings
 - [Notifications](../concepts/notifications.md)
-- [Messaging Providers](../concepts/team/messaging_providers.md)
+- [Messaging Providers](../concepts/team/integrations/messaging_providers.md)

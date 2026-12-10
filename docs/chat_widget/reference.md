@@ -102,11 +102,9 @@ When an embed key is provided, it's automatically sent as an `X-Embed-Key` heade
 
 ### OAuth Credential Mode
 
-!!! note "Not yet configurable in Open Chat Studio"
-    OAuth credential mode is a setting on the "Chat Widget & API" channel itself, and the channel
-    configuration screen does not yet offer a control for it. Widget support has landed ahead of that
-    control, so for now you cannot switch a channel into OAuth mode. Setting `authTokenProvider` on a
-    channel using the default embed-key mode has no effect, and existing embeds are unaffected.
+!!! note "Selecting OAuth credential mode"
+    Choose the credential type in the **Credential** field on the **Settings** tab of the "Chat Widget & API" channel dialog.
+    Setting `authTokenProvider` on a channel using the default embed-key mode has no effect.
 
 When a channel is configured for OAuth credential mode, the widget must present an OAuth bearer token to start a chat session. You provide that token by setting the `authTokenProvider` JS property on the widget element:
 
@@ -292,7 +290,7 @@ These questions appear as blue-outlined buttons aligned to the right (similar to
 
 ## :material-clipboard-check: Consent Forms {#consent-forms}
 
-If the chatbot's published version has a [consent form](../concepts/consent.md), the widget collects consent
+If the chatbot's published version has a [consent form](../concepts/conversations/consent.md), the widget collects consent
 in the chat itself. There is nothing to configure on the widget.
 
 Consent is requested when the participant sends their **first** message, not when the chat opens: the welcome
@@ -301,7 +299,7 @@ message composer replaced by the consent text and an **I agree** button. Accepti
 already typed.
 
 The browser remembers the acceptance against the **version** of the consent form, so a returning participant
-isn't asked again, while [publishing a new version](../concepts/consent.md#consent-forms-and-published-versions)
+isn't asked again, while [publishing a new version](../concepts/conversations/consent.md#consent-forms-and-published-versions)
 with revised wording asks everyone again. Whether an acceptance survives the visit follows
 [`persistent-session`](#persistent-sessions) — a widget with `persistent-session="false"` asks again on the
 next page load, and `persistent-session="tab"` forgets the acceptance when the tab is closed.
@@ -333,6 +331,38 @@ When enabled:
 
 !!! tip "Tell users why"
     Pair `disabled` with a [banner](#banner) so users understand why they can't send messages, for example to display your support hours or an outage notice.
+
+## :material-plus-circle-outline: Kiosk Mode: New Chat Button {#kiosk-new-chat-button}
+
+Kiosk mode (`mode="kiosk"`) is the mode used by the chatbot's public link page.
+By default, a participant in kiosk mode can start over only after the server ends the session.
+Set `show-new-chat-button="true"` to show a **Start new chat** button beside the message input.
+Clicking it opens the same confirmation dialog as the header button in standard mode.
+Confirming clears the conversation, and a new session starts with the next message.
+
+```html
+<div style="position: relative; height: 600px;">
+  <open-chat-studio-widget
+   chatbot-id="your-chatbot-id"
+   mode="kiosk"
+   show-new-chat-button="true">
+  </open-chat-studio-widget>
+</div>
+```
+
+The button appears only when all of these are true:
+
+- The conversation has messages.
+- You did not set a `session-id` (the session is not bound to the host page).
+- The widget is not in [read-only mode](#read-only-mode).
+- The conversation is not closed. After the session ends, the existing **Start new chat** restart button replaces it.
+
+The button is disabled while files upload or a session starts.
+It stays enabled while the widget waits for a reply, so participants can start over if a reply does not arrive.
+
+!!! note "Embed kiosk widgets in a positioned container"
+    In kiosk mode, the confirmation dialog overlay covers the chat area instead of the whole page.
+    Place the widget inside a container with `position: relative` so the overlay is positioned correctly.
 
 ## :material-bullhorn: Banner {#banner}
 
@@ -789,6 +819,7 @@ console.log(version); // "0.13.0"
 | `allow-full-screen` | `boolean` | Optional | `true` | `true` \| `false` | Enable fullscreen mode button | `"false"` to hide fullscreen option |
 | `allow-attachments` | `boolean` | Optional | `false` | `true` \| `false` | Enable file upload functionality<br/>**Limits:** 50MB per file, 50MB total per message | `"true"` to enable file uploads |
 | `disabled` | `boolean` | Optional | `false` | `true` \| `false` | Puts the widget into [read-only mode](#read-only-mode): history stays visible, but the composer, send controls, and starter questions are disabled or hidden | `"true"` to make the widget read-only |
+| `show-new-chat-button` | `boolean` | Optional | `false` | `true` \| `false` | In kiosk mode (`mode="kiosk"`), shows a "Start new chat" button beside the message input. See [Kiosk mode: new chat button](#kiosk-new-chat-button). Has no effect outside kiosk mode | `"true"` to show the button |
 
 ### Banner Notice
 

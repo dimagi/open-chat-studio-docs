@@ -4,7 +4,7 @@ A chatbot in Open Chat Studio is the bot configuration that participants interac
 It defines the conversational experience, while the underlying [pipeline](../pipelines/index.md) controls how messages are processed and responses are generated.
 
 Chatbots can connect to one or more [channels](../channels.md) and use [LLMs](../llm.md) to generate responses.
-They can also include supporting logic such as [routing](../pipelines/router_nodes.md), [participant data](../participant_data.md), or [custom actions](../llm_custom_action.md).
+They can also include supporting logic such as [routing](../pipelines/router_nodes.md), [participant data](../conversations/participant_data.md), or [custom actions](../llm_custom_action.md).
 
 ## Creating a Chatbot
 Every chatbot in Open Chat Studio is configured using a visual workflow called a [**Pipeline**](../pipelines/index.md).
@@ -26,8 +26,18 @@ Errors the participant can fix, such as an unsupported file type, keep their own
 
 The setting is versioned, so it reaches participants on the published chatbot once you [publish a new version](../versioning.md).
 
+## Explore by topic
+
+[Behavior & Content](behavior_and_content/index.md)
+:   Go here to give your chatbot information to draw on, let it take actions, or make things happen automatically.
+
+[Management & Monitoring](management_and_monitoring/index.md)
+:   Go here before you publish your chatbot, or when you need to investigate a problem.
+
+[Participants & Conversations](../conversations/index.md)
+:   Go here to understand what OCS records about the people who chat with your chatbot and how you organize it.
+
 ## See also
 
-- [Chat Sessions](../sessions.md)
-- [Versioning](../versioning.md)
-- [Consent Forms](../consent.md)
+- [LLMs](../llm.md)
+- [Channels](../channels.md)

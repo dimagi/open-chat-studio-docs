@@ -3,17 +3,17 @@
 Consent forms let chatbot makers tell participants how their data will be used and who to contact with concerns.
 Consent forms are displayed to participants before they start interacting with the chatbot.
 
-![Example of how a consent form is displayed on the web](../assets/images/consent_web.webp)
+![Example of how a consent form is displayed on the web](../../assets/images/consent_web.webp)
 
 !!! info "Using consent forms on WhatsApp, Telegram and other channels"
-    If you deploy your chatbot on WhatsApp, Telegram, or any [channel](channels.md) other than Web, enable the **Conversational Consent** option to include a consent form.
+    If you deploy your chatbot on WhatsApp, Telegram, or any [channel](../channels.md) other than Web, enable the **Conversational Consent** option to include a consent form.
 
 A default consent form is created for each team.
 You can customize this default form or create new forms by navigating to the **Consent Forms** section of Open Chat Studio.
 
 ## Consent forms and published versions
 
-When you [publish a version](versioning.md) of your chatbot, the wording of its consent form at that moment is kept with that version.
+When you [publish a version](../versioning.md) of your chatbot, the wording of its consent form at that moment is kept with that version.
 Editing your working consent form afterwards does not change what already-published versions show.
 Participants always see the wording that belongs to the version they are chatting with.
 
@@ -34,6 +34,6 @@ Some common elements you may want to include in a consent form are:
 
 ## See also
 
-- [Versioning](versioning.md)
-- [Channels](channels.md)
+- [Versioning](../versioning.md)
+- [Channels](../channels.md)
 - [Session Status](session_status.md)
