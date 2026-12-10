@@ -72,6 +72,25 @@ OCS breaks uploaded documents into smaller parts called **chunks**.
 The default settings work well for most use cases.
 For chunk size, chunk overlap and embedding model selection, see [Local Index Optimization](../../../tech-hub/collections/local-index-optimization.md).
 
+### How local indexes retrieve content
+
+Local indexes use the following retrieval features.
+- **Hybrid search**: runs for every local index.
+  OCS searches by meaning (vector search) and by keywords, then combines the two sets of results.
+  By default, content is a keyword match only if it contains every word of the search.
+  If no content is a keyword match, the results come from the search by meaning alone.
+  A search with [Metadata Filters](../../../tech-hub/collections/metadata-filters.md) uses keywords only.
+  Remote indexes use vector search only.
+- **Reranking**: runs when the collection has a reranker provider and a rerank model configured.
+  A reranker rescores the candidate chunks against the query and returns the best matches.
+  Without both settings, OCS keeps the hybrid search ranking.
+  If the reranker fails, OCS also keeps that ranking.
+- **Contextual retrieval**: runs at indexing time when the collection has it enabled and has a contextualizer provider and model set.
+  A chat model writes a short header that places each chunk in its source document.
+  OCS embeds the header together with the chunk text.
+  If the header can't be generated, the file still indexes without it.
+  Imported CSV/TSV rows get no header.
+
 ### Importing CSV/TSV rows
 
 You can import a `.csv` or `.tsv` file so each row becomes its own searchable record.

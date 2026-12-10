@@ -33,7 +33,8 @@ When at least one filter is set, the search differs from an unfiltered search:
   If the query is empty or has only punctuation or stopwords, the search returns the first matching rows.
   The rows come back in the order they were indexed.
 - **Reranking still runs.**
-  OCS reranks the filtered results.
+  If the collection has a reranker provider and rerank model configured, OCS reranks the filtered results.
+  See [How local indexes retrieve content](../../concepts/collections/indexed_collections/local_and_remote_indexes.md#how-local-indexes-retrieve-content).
 
 ## When no row matches
 
