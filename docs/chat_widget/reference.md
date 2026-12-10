@@ -102,11 +102,9 @@ When an embed key is provided, it's automatically sent as an `X-Embed-Key` heade
 
 ### OAuth Credential Mode
 
-!!! note "Not yet configurable in Open Chat Studio"
-    OAuth credential mode is a setting on the "Chat Widget & API" channel itself, and the channel
-    configuration screen does not yet offer a control for it. Widget support has landed ahead of that
-    control, so for now you cannot switch a channel into OAuth mode. Setting `authTokenProvider` on a
-    channel using the default embed-key mode has no effect, and existing embeds are unaffected.
+!!! note "Selecting OAuth credential mode"
+    Choose the credential type in the **Credential** field on the **Settings** tab of the "Chat Widget & API" channel dialog.
+    Setting `authTokenProvider` on a channel using the default embed-key mode has no effect.
 
 When a channel is configured for OAuth credential mode, the widget must present an OAuth bearer token to start a chat session. You provide that token by setting the `authTokenProvider` JS property on the widget element:
 

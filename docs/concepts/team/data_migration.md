@@ -17,16 +17,35 @@ See [Migrate a Team to Another OCS Instance](../../tech-hub/migrate_team.md) for
 
 ## Deleting a team
 
-Team Admins can permanently delete a team from the **Danger Zone** card, which contains the **Delete Team** action.
-Deletion is a cascade delete: removing the team also removes everything that belongs to it.
+Team Admins can delete a team.
+The team is disabled immediately and permanently deleted after a 30-day grace period.
+Permanent deletion removes everything that belongs to the team, including traces, evaluation messages, and event actions.  
+OCS also tries to delete the team's remote OpenAI vector stores and uploaded files, but some may remain if that request fails.
 
-To prevent accidental deletion, OCS asks the Team Admin to confirm by typing the team's name (not its slug).
-The Team Admin also chooses an email address to notify when deletion finishes.
-Deletion runs in the background, so this email is the only indication that it has completed.
+To prevent accidental deletion, OCS asks the Team Admin to confirm the deletion and to choose who is notified: themselves, the team admins, or all team members.
+Those people receive an email when the deletion is scheduled and another when it completes.
+
+### While deletion is pending
+
+- **Pages:** Team members see a "scheduled for deletion" page.
+  People outside the team see the team as nonexistent.
+- **Chatbots:** Chatbots stop responding on every channel and send no reply, even if the channel has a "disabled" message configured.
+- **API:** API requests for the team, including exports, are refused.
+- **Background work:** Scheduled and automated work for the team is paused.
+- **Invitations and connected apps:** Invitation links to the team stop working, and external apps cannot be authorized to access the team.
+
+### Cancel a deletion
+
+A Team Admin, or a superuser with access to the team, can cancel the deletion during the grace period from the "scheduled for deletion" page.
+OCS restores the team as it was before deletion was scheduled.
 
 !!! warning
-    Deleting a team cannot be undone.
-    To keep a copy of the team's files, [download them](#downloading-team-files) before deleting.
+    After the grace period ends, deletion cannot be undone.
+    To keep a copy of the team's files, [download them](#downloading-team-files) before deleting the team.
+    Exports are not available while deletion is pending.
+
+!!! note "Self-hosted operators"  
+    Self-hosted instances can change the grace period. See the Tech Hub for configuration details.
 
 ## See also
 

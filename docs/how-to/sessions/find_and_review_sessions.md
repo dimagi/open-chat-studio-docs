@@ -57,6 +57,11 @@ The sessions CSV export has a matching **Annotation Queues** column after **Sess
 Columns after it move one position to the right, and the column is left out without the permission.
 If you process the export with a script, refer to columns by header name rather than by position.
 
+## Export columns
+
+The sessions CSV export has an optional **Participant Remote ID** column next to **Participant Public ID**.
+Open Chat Studio neutralizes values in this column that a spreadsheet could read as formulas, because external systems set remote IDs.
+
 ## See also
 
 - [Sessions](../../concepts/conversations/sessions.md)

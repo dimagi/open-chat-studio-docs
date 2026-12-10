@@ -11,6 +11,9 @@ hide:
 
     Looking for older entries? See the [GitHub release notes](https://github.com/dimagi/open-chat-studio-docs/releases).
 
+## Dec 9, 2026
+* **NEW** Chat exports have a new optional **Participant Remote ID** column next to **Participant Public ID**. See [Find and Review Sessions](how-to/sessions/find_and_review_sessions.md#export-columns).
+
 ## Dec 7, 2026
 * **CHANGE** Evaluations, human annotation queues and the Concordance view are now available to every team without a feature flag. Access to them, and to **Create dataset**, **Add to Queue** and the Annotation Queues column and filter on the sessions tables, now depends on [user permissions](concepts/team/groups.md). Session CSV exports leave out the Annotation Queues column for users without permission to view annotation queues. See [Evaluations](concepts/evaluations/index.md) and [Annotations](concepts/annotations/index.md).
 
@@ -26,8 +29,10 @@ hide:
 
 ## Nov 23, 2026
 * **NEW** The trace detail page now has a **Custom Action Requests** section listing each HTTP request a Custom Action made during the turn, with its status, method, URL, duration, and the request and response headers and bodies. Credentials are shown as `[REDACTED]`, including when an API echoes them back. Teams with a Langfuse provider also see each request as a `custom_action_request` event on the tool span. See [Custom Action Tracing](tech-hub/custom_action/tracing.md).
+* **CHANGE** Deleting a team now disables it straight away and permanently deletes it after a 30-day grace period (configurable on self-hosted instances). While deletion is pending, members see a "scheduled for deletion" page, chatbots stop replying on every channel, API requests are refused, and scheduled messages, evaluations and document syncs are paused. A Team Admin can cancel the deletion from the pending page to restore the team. See [Deleting a team](concepts/team/data_migration.md#deleting-a-team).
 
 ## Nov 20, 2026
+* **CHANGE** Redesigned the **Chat Widget & API** channel dialog. Creating a channel now asks only for a name and the allowed domains, then opens the **Embed & API** tab with the chatbot ID, embed token and embed code. Editing a channel opens a **Settings** tab with every editable field and an **Embed & API** tab. Allowed domains are now added and removed one at a time. A **Widget update available** button on the tab row shows when a site runs an out-of-date widget, and **Delete** now asks for confirmation. Other channel types keep their current dialog. See [Chat Widget](chat_widget/index.md#getting-started).
 * **BUG** Fixed follow-up messages sent by events (such as a timeout nudge), manually started sessions and broadcasts being tagged with the unreleased version (`vN-unreleased`) and traced against it. These messages now use the chatbot's published version, or the working version if no version is published.
 
 ## Nov 19, 2026
