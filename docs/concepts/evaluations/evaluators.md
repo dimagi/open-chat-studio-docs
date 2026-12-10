@@ -1,6 +1,6 @@
 # Evaluators
 
-A dataset of example conversations is useful only once it has been scored, and an **evaluator** does the scoring.
+A dataset is useful only once its dataset items have been scored, and an **evaluator** does the scoring.
 An evaluator looks at each dataset item and, optionally, your chatbot's generated response to it.
 It outputs a score for whatever matters for your use case, such as whether the response was accurate, on-topic or polite.
 
@@ -37,14 +37,14 @@ Consider the conversation context: {context.topic}
     One is the evaluator's own judging call.
     The other, if generation is enabled, generates the response being judged.
     Both count towards your team's total cost and usage.
-    Neither is attributed to a specific chatbot, participant, or conversation.
+    Neither is attributed to a specific chatbot, participant, or session.
     Filtering your team's cost and usage reporting by chatbot or participant therefore excludes evaluation spend.
     That spend is still included in the team's total.
     For the same reason, a generated response's cost is not counted as chat usage.
-    The cost does not appear on the session or conversation the response was generated for.
+    The cost does not appear on the session the response was generated for.
 
     If your team runs evaluations with generation enabled, your team's total cost may be higher than you remember, since this spend is now captured.
-    No chatbot, participant, or conversation became more expensive.
+    No chatbot, participant, or session became more expensive.
     The cost was not being recorded before.
 
 ### Template variables
@@ -58,8 +58,8 @@ See [Template variables](../../tech-hub/evaluations/evaluator-reference.md#templ
 
 ### Output schema
 
-The output schema defines the metrics that the LLM should attempt to output.
-Each item in the schema becomes a column in the output table.
+The output schema defines the fields the LLM outputs.
+Each field becomes a column in the results table.
 You can specify the data type for each field to ensure structured, validated output.
 
 **Available Types:**
@@ -80,13 +80,15 @@ See [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output
 
 | Column Name | Type | Description |
 |-------------|------|-------------|
-| expected_helpfulness | integer | The helpfulness, on a scale of 1-5, of the expected assistant message |
-| actual_helpfulness | integer | The helpfulness, on a scale of 1-5, of the actual assistant message |
-| user_sentiment | choice | The sentiment of the participant's message (options: positive, neutral, negative) |
+| stored_helpfulness | integer | The helpfulness, on a scale of 1-5, of the stored AI message |
+| generated_helpfulness | integer | The helpfulness, on a scale of 1-5, of the generated response |
+| participant_sentiment | choice | The sentiment of the participant's message (options: positive, neutral, negative) |
 | confidence_score | float | Confidence in the score, from 0.0 to 1.0 |
-| answered_question | binary | Whether the assistant message answered the participant's question (labels: Answered, Not answered) |
+| answered_question | binary | Whether the AI message answered the participant's question (labels: Answered, Not answered) |
 
 See [Tag Rules](./tag_rules.md) to automatically tag sessions or messages based on these output values.
+
+To compare the evaluator's scores with human annotations, see [Use the same criteria for both](./concordance.md#use-the-same-criteria-for-both).
 
 ### Python evaluator
 
@@ -157,7 +159,7 @@ An **Archived** badge marks them in the evaluator list and in the evaluations ta
 Archived evaluators are excluded from new work:
 
 - They don't appear in the evaluator picker when you create a new evaluation.
-- They are skipped by every new run, including automatic delta runs triggered when a dataset is appended.
+- They are skipped by every new run, including automatic delta runs triggered when new dataset items are added.
 
 The one exception is editing an evaluation that already uses an archived evaluator.
 In that case, the picker still shows the evaluation's own archived evaluators, with an *(archived)* suffix on the name.

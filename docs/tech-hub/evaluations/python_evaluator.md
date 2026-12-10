@@ -6,7 +6,7 @@ It suits deterministic rules, custom string matching, or logic an LLM prompt can
 See [Evaluators](../../concepts/evaluations/evaluators.md#python-evaluator) for when to choose it over the [LLM Evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator).
 
 The code **must** define a `main` function which takes the `input`, `output`, `context`, `full_history`, and `generated_response` as arguments, plus a `**kwargs` catch-all.
-It should return a `dict` whose keys will become columns in the output table.
+It should return a `dict` whose keys will become columns in the results table.
 
 ## Function Arguments
 
