@@ -44,6 +44,10 @@ A media collection lets the chatbot send files to participants.
 An indexed collection lets the chatbot search your documents and base answers on them, not only on what the AI model already knows.
 This technique is called retrieval-augmented generation (RAG), and it can reduce made-up answers.
 
+[Concordance](evaluations/concordance.md)
+: A comparison of an LLM evaluator's scores with human annotations from an annotation queue.
+It shows how often the two agree, so you can check whether to trust the evaluator.
+
 [Consent Forms](conversations/consent.md)
 : An agreement screen shown before a conversation begins, where participants read how their data is used and confirm they agree.
 
