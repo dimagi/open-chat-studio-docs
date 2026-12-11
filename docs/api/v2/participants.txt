@@ -1,0 +1,30 @@
+API: Open Chat Studio v2
+Description: Build, deploy and monitor chatbots.
+
+TAG: Participants
+Description: Manage participants, their data, and their schedules.
+
+ENDPOINTS:
+
+DELETE /api/v2/participants/{id}/
+  Summary: Delete Participant
+  Description: Permanently delete a participant together with their sessions, messages, participant data and scheduled messages on every chatbot. This cannot be undone.
+
+Traces and usage records are kept, with their link to the participant, session and messages removed. The participant's data and session state recorded on those traces, their error messages, and the request and response bodies of any custom actions they called are erased. The deletion is recorded in the team's audit log by the participant's public id and platform. Data already sent to an external tracing provider is not affected. Cost and token totals are unchanged, but the deleted participant's spend no longer appears under any participant. Message, session and participant counts no longer include the deleted participant, for past periods too.
+  Parameters:
+    - id (path, string (required)): The participant's public id.
+  Responses:
+    204: The participant was deleted.
+    403: The caller may not delete participants.
+    404: No such participant in this team.
+  Security:
+    OAuth2
+      - Required scopes: participants:write
+    apiKeyAuth
+    tokenAuth
+
+SECURITY:
+- OAuth2
+  - Authorization Code Flow (authorization url: /o/authorize/, token url: /o/token/)
+- API Key authentication (header: X-api-key)
+- HTTP bearer authentication
