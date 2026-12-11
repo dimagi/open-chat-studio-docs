@@ -13,6 +13,7 @@ Simplified per-tag references for LLM consumption:
 * [Chatbots](./chatbots.txt){:target="_blank"} — List, retrieve and inspect chatbots (v2; formerly 'experiments').
 * [Consent Forms](./consent_forms.txt){:target="_blank"} — List, create, update and archive the consent forms a chatbot shows before a conversation starts.
 * [Me](./me.txt){:target="_blank"} — Information about the authenticated user and the team the token is scoped to.
+* [Participants](./participants.txt){:target="_blank"} — Manage participants, their data, and their schedules.
 * [Pipelines](./pipelines.txt){:target="_blank"} — Discover the node types a pipeline may contain and the resource ids it may reference, and edit a chatbot's pipeline a node at a time.
 * [Sessions](./sessions.txt){:target="_blank"} — Pull a team's sessions and messages incrementally, so an external system can keep a copy in sync without re-reading everything.
 * [Source Material](./source_material.txt){:target="_blank"} — List, create, update and archive the source material that pipeline nodes draw on.
@@ -71,6 +72,12 @@ Simplified per-tag references for LLM consumption:
 | Method | Path | Summary |
 | --- | --- | --- |
 | GET | `/api/v2/me/` | Current User |
+
+### Participants
+
+| Method | Path | Summary |
+| --- | --- | --- |
+| DELETE | `/api/v2/participants/{id}/` | Delete Participant |
 
 ### Pipelines
 
