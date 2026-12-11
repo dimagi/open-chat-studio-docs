@@ -27,6 +27,8 @@
 #   checks out or runs PR code — it reads one script from the default branch —
 #   so the token that can bypass review stays out of reach of PR code. Do not
 #   reuse this app in a job that builds, tests or checks out a pull request.
+# - The job is skipped while `OCS_AUTOMERGE_APP_ID` is unset, so merging this
+#   before the app is set up does not produce a failed run every 15 minutes.
 # - Schedule only. `workflow_dispatch` would let anyone with write access pick
 #   the ref the workflow file is read from, and a branch could rewrite this file
 #   to print the app token.
@@ -53,6 +55,8 @@ permissions:
 jobs:
   auto-merge:
     name: Merge the API docs pull request
+    # Skip, rather than fail every 15 minutes, until the app is configured.
+    if: vars.OCS_AUTOMERGE_APP_ID != ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
 
