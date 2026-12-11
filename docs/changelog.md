@@ -12,7 +12,7 @@ hide:
     Looking for older entries? See the [GitHub release notes](https://github.com/dimagi/open-chat-studio-docs/releases).
 
 ## Dec 11, 2026
-* **CHANGE** Deleting a participant, in the UI or with `DELETE /api/v2/participants/{id}/`, now also erases their personal data from the traces that are kept: the participant data and session state snapshots, the participant data diff, trace error messages, and the request and response bodies and errors of Custom Action requests. Trace status, durations and costs are unchanged. Data already sent to external tracing providers such as Langfuse is not erased. Each deletion is now recorded in the audit log with the participant's public ID and platform, and the user and team that deleted it. See [Participant deletion](concepts/tracing.md#participant-deletion).
+* **NEW** Added a v2 API endpoint to delete a participant (`DELETE /api/v2/participants/{id}/`, where `id` is the participant's public ID). Like the delete button on the participant page, it deletes the participant's sessions, messages, participant data and scheduled messages on every chatbot. Traces and usage records are kept but the participant data and session state snapshots, the participant data diff, trace error messages, and the request and response bodies and errors of Custom Action requests are removed. Requires the `participants:write` OAuth scope and permission to delete participants; read-only API keys and client-credentials tokens limited to some chatbots are refused. See the [API documentation](api/index.md).
 
 ## Dec 9, 2026
 * **NEW** Chat exports have a new optional **Participant Remote ID** column next to **Participant Public ID**. See [Find and Review Sessions](how-to/sessions/find_and_review_sessions.md#export-columns).
