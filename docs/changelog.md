@@ -12,6 +12,7 @@ hide:
     Looking for older entries? See the [GitHub release notes](https://github.com/dimagi/open-chat-studio-docs/releases).
 
 ## Dec 11, 2026
+* **MIGRATION** Removed the Session Analysis feature, which was only available to teams with the `flag_session-analysis` feature flag. The **Session Analysis** menu item, the **Analyze Transcripts** action on the chatbot sessions table and the `/analysis/` pages are gone, and all stored transcript analyses are deleted. The `transcript_analyses` and `analysis_queries` team export API resources are also removed. Translating a chat transcript from the session view still works. Self-hosted operators should note that the migration drops the analysis tables and cannot be reversed; see the OCS `CHANGELOG.md` for upgrade notes.
 * **NEW** Added a v2 API endpoint to delete a participant (`DELETE /api/v2/participants/{id}/`, where `id` is the participant's public ID). Like the delete button on the participant page, it deletes the participant's sessions, messages, participant data and scheduled messages on every chatbot. Traces and usage records are kept but the participant data and session state snapshots, the participant data diff, trace error messages, and the request and response bodies and errors of Custom Action requests are removed. Requires the `participants:write` OAuth scope and permission to delete participants; read-only API keys and client-credentials tokens limited to some chatbots are refused. See the [API documentation](api/index.md).
 
 ## Dec 9, 2026
