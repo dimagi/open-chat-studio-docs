@@ -15,7 +15,7 @@ hide:
 * **NEW** Added a v2 API endpoint to delete a participant (`DELETE /api/v2/participants/{id}/`, where `id` is the participant's public ID). Like the delete button on the participant page, it deletes the participant's sessions, messages, participant data and scheduled messages on every chatbot. Traces and usage records are kept but the participant data and session state snapshots, the participant data diff, trace error messages, and the request and response bodies and errors of Custom Action requests are removed. Requires the `participants:write` OAuth scope and permission to delete participants; read-only API keys and client-credentials tokens limited to some chatbots are refused. See the [API documentation](api/index.md).
 
 ## Dec 9, 2026
-* **NEW** Chat exports have a new optional **Participant Remote ID** column next to **Participant Public ID**. See [Find and Review Sessions](how-to/sessions/find_and_review_sessions.md#export-columns).
+* **NEW** Chat exports have a new optional **Participant Remote ID** column next to **Participant Public ID**. See [Export Chat Sessions](how-to/sessions/export_chat_sessions.md#columns-that-need-explanation).
 
 ## Dec 7, 2026
 * **CHANGE** Evaluations, human annotation queues and the Concordance view are now available to every team without a feature flag. Access to them, and to **Create dataset**, **Add to Queue** and the Annotation Queues column and filter on the sessions tables, now depends on [user permissions](concepts/team/groups.md). Session CSV exports leave out the Annotation Queues column for users without permission to view annotation queues. See [Evaluations](concepts/evaluations/index.md) and [Annotations](concepts/annotations/index.md).

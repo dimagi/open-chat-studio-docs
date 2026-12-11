@@ -150,6 +150,7 @@ nav:
     - Participants & Conversations:
       - Find and Review Sessions: how-to/sessions/find_and_review_sessions.md
       - Find Sessions by Tag: how-to/sessions/find_sessions_by_tag.md
+      - Export Chat Sessions: how-to/sessions/export_chat_sessions.md
       - Reset Sessions: how-to/sessions/reset_sessions.md
       - Create and Manage Tags: how-to/manage_tags.md
     - Monitoring & Debugging:

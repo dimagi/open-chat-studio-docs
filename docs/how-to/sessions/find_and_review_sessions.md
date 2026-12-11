@@ -5,6 +5,9 @@ This guide shows you how to find [sessions](../../concepts/conversations/session
 For example, after you change a chatbot's prompt, filter the list by that chatbot and the last seven days.
 You can then open each session and read how the chatbot answered after the change.
 
+The **All Sessions** screen has no export.
+To download sessions as a CSV file, see [Export Chat Sessions](export_chat_sessions.md).
+
 ## Prerequisites
 
 - A chatbot with at least one session.
@@ -53,20 +56,12 @@ The same filter is in the dataset session pickers and the queue's **Add Sessions
 
 The column and filter appear only if you have permission to view annotation queues.
 
-The sessions CSV export has a matching **Annotation Queues** column after **Session Tags**, for example `Safety QA (Completed), Tone (Pending)`.
-Columns after it move one position to the right, and the column is left out without the permission.
-If you process the export with a script, refer to columns by header name rather than by position.
-
-## Export columns
-
-The sessions CSV export has an optional **Participant Remote ID** column next to **Participant Public ID**.
-Open Chat Studio neutralizes values in this column that a spreadsheet could read as formulas, because external systems set remote IDs.
-
 ## See also
 
 - [Sessions](../../concepts/conversations/sessions.md)
 - [Session Status](../../concepts/conversations/session_status.md)
 - [Tags](../../concepts/conversations/tags.md)
 - [Find Sessions by Tag](find_sessions_by_tag.md)
+- [Export Chat Sessions](export_chat_sessions.md)
 - [Annotation Queues](../../concepts/annotations/queues.md)
 - [Filter Tables with Natural Language](../nl_filter.md)
