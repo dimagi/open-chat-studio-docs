@@ -42,6 +42,25 @@ You can reach a single trace or a filtered list from several places:
 
 The **:fontawesome-solid-bars-staggered: View Traces** button and the message trace icons (:fontawesome-solid-diagram-project:) appear only for users with permission to view traces.
 
+### Participant deletion
+
+Deleting a participant, in the UI or with `DELETE /api/v2/participants/{id}/`, keeps the participant's traces but erases their personal data.
+The erased data is:
+
+- The participant data and session state snapshots.
+- The participant data changes.
+- Trace error messages.
+- The request and response bodies and errors of the Custom Actions those traces called.
+
+Status, durations, and cost totals are unchanged.
+Each deletion is recorded in the audit log with the participant's public ID and platform, and the user (or API key owner) and team that deleted it.
+The audit log stores no name or identifier.
+
+!!! warning
+    Deletion does not erase data already sent to external tracing providers such as Langfuse.
+    Custom Action request URLs and request and response headers are kept.
+    If a Custom Action builds its URL path or query parameters from participant data, the stored URL can still contain personal data.
+
 ## See also
 
 - [Langfuse Tracing](team/integrations/langfuse_tracing.md)
