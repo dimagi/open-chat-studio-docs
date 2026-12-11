@@ -14,6 +14,7 @@
 - The [`actions/create-github-app-token`](https://github.com/actions/create-github-app-token/blob/main/README.md) is used to mint a short-lived installation access token for the `ocs-agent` GitHub App.
 - By default, the token inherits all of the installation's permissions, so explicitly list the permissions that are required for the action.
 - The workflow's `permissions:` block only governs the default GITHUB_TOKEN. Wherever a step uses the `ocs-agent` token instead, that token's own permissions apply — the `permissions:` block has no effect on it.
+- `auto-merge-api-docs.yml` uses a second app, `ocs-automerge`, which can merge to `main` without a review. Never use its token in a job that checks out, builds or runs pull request code. Use `ocs-agent` there.
 
 ## Workflows using `claude-code-action`
 

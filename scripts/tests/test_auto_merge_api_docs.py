@@ -183,3 +183,107 @@ def test_approval_after_change_request_clears_it():
         {"user": {"login": "reviewer"}, "state": "APPROVED"},
     ]
     assert review_blockers(reviews) == []
+
+
+# ---------------------------------------------------------------------------
+# judge() and main() against a stubbed `gh`
+# ---------------------------------------------------------------------------
+class FakeGitHub:
+    """Answers the `gh api` calls the script makes, from a mutable state."""
+
+    def __init__(self, pull=None, files=None, commits=None, runs=None, decision=None, merge_error=None):
+        self.pull = pull or make_pull(number=7, title="Update API Documentation")
+        self.files = GOOD_FILES if files is None else files
+        self.commits = [make_commit(sha="abc123")] if commits is None else commits
+        self.runs = GOOD_RUNS if runs is None else runs
+        self.decision = decision
+        self.merge_error = merge_error
+        self.merges: list[tuple[str, ...]] = []
+
+    def gh_api(self, path, *args):
+        if path == "graphql":
+            return {"data": {"repository": {"pullRequest": {"reviewDecision": self.decision}}}}
+        if path.endswith("/status"):
+            return {"total_count": 0, "state": "pending"}
+        if "/check-runs" in path:
+            return [{"check_runs": self.runs}]
+        if path.startswith(f"repos/{REPO}/pulls?"):
+            return [[self.pull]]
+        if path.endswith("/files?per_page=100"):
+            return [self.files]
+        if path.endswith("/commits?per_page=100"):
+            return [self.commits]
+        if path.endswith("/reviews?per_page=100"):
+            return [[]]
+        if path == f"repos/{REPO}/pulls/7":
+            return self.pull
+        raise AssertionError(f"unexpected gh api call: {path}")
+
+    def gh(self, *args):
+        assert args[:3] == ("api", "-X", "PUT"), args
+        if self.merge_error:
+            raise RuntimeError(self.merge_error)
+        self.merges.append(args)
+        return "{}"
+
+
+@pytest.fixture
+def fake(monkeypatch):
+    from scripts import auto_merge_api_docs
+
+    github = FakeGitHub()
+    monkeypatch.setattr(auto_merge_api_docs, "gh_api", github.gh_api)
+    monkeypatch.setattr(auto_merge_api_docs, "gh", github.gh)
+    monkeypatch.delenv("GITHUB_STEP_SUMMARY", raising=False)
+    return github
+
+
+def test_judge_passes_generated_pull_request(fake):
+    from scripts.auto_merge_api_docs import judge
+
+    _, blockers = judge(REPO, 7)
+    assert blockers == []
+
+
+def test_judge_blocks_when_head_moved_while_reading(fake):
+    from scripts.auto_merge_api_docs import judge
+
+    fake.commits = [make_commit(sha="abc123"), make_commit(sha="newer999")]
+    _, blockers = judge(REPO, 7)
+    assert "the head commit changed while it was being read" in blockers
+
+
+def test_main_dry_run_does_not_merge(fake, capsys):
+    from scripts.auto_merge_api_docs import main
+
+    assert main(["--repo", REPO]) == 0
+    assert fake.merges == []
+    assert "Would merge" in capsys.readouterr().out
+
+
+def test_main_execute_merges_pinned_to_head(fake):
+    from scripts.auto_merge_api_docs import main
+
+    assert main(["--repo", REPO, "--execute"]) == 0
+    assert len(fake.merges) == 1
+    merge_args = fake.merges[0]
+    assert f"repos/{REPO}/pulls/7/merge" in merge_args
+    assert "sha=abc123" in merge_args
+    assert "merge_method=merge" in merge_args
+
+
+def test_main_execute_holds_back_blocked_pull_request(fake, capsys):
+    from scripts.auto_merge_api_docs import main
+
+    fake.files = [{"filename": "mkdocs.yml", "status": "modified"}]
+    assert main(["--repo", REPO, "--execute"]) == 0
+    assert fake.merges == []
+    assert "mkdocs.yml is outside docs/api/" in capsys.readouterr().out
+
+
+def test_main_reports_failed_merge(fake, capsys):
+    from scripts.auto_merge_api_docs import main
+
+    fake.merge_error = "409 head moved"
+    assert main(["--repo", REPO, "--execute"]) == 1
+    assert "Merge failed: 409 head moved" in capsys.readouterr().out

@@ -54,7 +54,8 @@ ACCEPTABLE_CONCLUSIONS = frozenset({"success", "skipped", "neutral"})
 # A review that only comments leaves the reviewer's standing position unchanged.
 IGNORED_REVIEW_STATES = ("COMMENTED", "PENDING")
 
-# `clean` only. `unstable` also covers a red or pending legacy commit status.
+# `clean`, or `blocked` while only a review is missing (see below). Not `unstable`,
+# which also covers a red or pending legacy commit status.
 MERGEABLE_STATES = frozenset({"clean"})
 
 # `main` requires an approving review, which GitHub reports as `blocked` until one is

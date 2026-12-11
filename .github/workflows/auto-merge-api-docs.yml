@@ -2,7 +2,9 @@
 #
 # Polls for the open `Update API Documentation` pull request that
 # update-api-docs.yml opens, and merges it once it has passed every check.
-# The rules live in `scripts/auto_merge_api_docs.py`.
+# Runs as a dry run, reporting what it would merge, until `AUTO_MERGE_API_DOCS`
+# is `enabled`. The rules live in `scripts/auto_merge_api_docs.py`, which uses
+# only the standard library and runs on the runner's own `python3`.
 #
 # Triggered on: every 15 minutes
 # Requirements: vars.OCS_AUTOMERGE_APP_ID and secrets.OCS_AUTOMERGE_PRIVATE_KEY
@@ -79,11 +81,6 @@ jobs:
           sparse-checkout: |
             scripts/auto_merge_api_docs.py
           sparse-checkout-cone-mode: false
-
-      - name: Set up Python
-        uses: actions/setup-python@v7
-        with:
-          python-version: '3.13'
 
       - name: Merge what qualifies
         env:
