@@ -18,6 +18,9 @@
 # - Uses one fixed branch, so each run updates the open PR rather than opening
 #   a new one. Open PRs from the old per-run `update-api-docs-<n>` branches are
 #   closed in favour of it.
+# - `sign-commits: true` makes the commits through the API as `ocs-agent[bot]`,
+#   verified. auto-merge-api-docs.yml only merges a PR whose commits all look
+#   like that, so do not remove it.
 
 name: Update API Documentation
 
@@ -146,6 +149,7 @@ jobs:
           delete-branch: true
           team-reviewers: dimagi/open-chat-studio
           labels: automated
+          sign-commits: true
 
       - name: Assign Pull Request
         if: steps.create-pr.outputs.pull-request-number != '' && steps.assignee.outputs.assignee != ''

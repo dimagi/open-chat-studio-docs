@@ -1,0 +1,94 @@
+# Auto-merge API Docs Workflow
+#
+# Polls for the open `Update API Documentation` pull request that
+# update-api-docs.yml opens, and merges it once it has passed every check.
+# The rules live in `scripts/auto_merge_api_docs.py`.
+#
+# Triggered on: every 15 minutes
+# Requirements: vars.OCS_AUTOMERGE_APP_ID and secrets.OCS_AUTOMERGE_PRIVATE_KEY
+# for the `ocs-automerge` GitHub App, installed on this repo with contents and
+# pull requests write
+#
+# Notes:
+# - **Dry run until `AUTO_MERGE_API_DOCS` is set to `enabled`** in the repository
+#   variables. Until then every run writes what it would have merged to the job
+#   summary and merges nothing. That variable is the only switch.
+# - `main` requires an approving review, so the merge is made by the
+#   `ocs-automerge` app, which must be a bypass actor on the `main` ruleset.
+#   Humans still need an approval; only this one identity does not.
+# - Only a PR that changes nothing outside `docs/api/` qualifies, and every
+#   commit on it must be a verified commit by `ocs-agent[bot]`
+#   (update-api-docs.yml sets `sign-commits: true`). A person pushing to the
+#   `update-api-docs` branch takes the PR out of auto-merge. The label, branch
+#   name and PR author are not trusted on their own.
+# - The `Build docs` check from build.yml must pass on the head commit, so a
+#   schema change that breaks the strict build is never merged.
+# - **`ocs-automerge` is deliberately not `ocs-agent`.** This workflow never
+#   checks out or runs PR code — it reads one script from the default branch —
+#   so the token that can bypass review stays out of reach of PR code. Do not
+#   reuse this app in a job that builds, tests or checks out a pull request.
+# - Schedule only. `workflow_dispatch` would let anyone with write access pick
+#   the ref the workflow file is read from, and a branch could rewrite this file
+#   to print the app token.
+# - Polled rather than event-driven: the merge becomes possible when the last of
+#   several workflows finishes, and there is no single event for that.
+# - GitHub computes mergeability lazily, so a PR can report `mergeable: null` on
+#   first read. That blocks this run; the read starts the computation, so the
+#   next poll has an answer.
+
+name: Auto-merge API Docs
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+
+concurrency:
+  group: auto-merge-api-docs
+  cancel-in-progress: false
+
+# The app token does the work; GITHUB_TOKEN only needs to read the script.
+permissions:
+  contents: read
+
+jobs:
+  auto-merge:
+    name: Merge the API docs pull request
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Generate app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ vars.OCS_AUTOMERGE_APP_ID }}
+          private-key: ${{ secrets.OCS_AUTOMERGE_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-checks: read
+          permission-statuses: read
+
+      - name: Check out the merge rules
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            scripts/auto_merge_api_docs.py
+          sparse-checkout-cone-mode: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+
+      - name: Merge what qualifies
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          ENABLED: ${{ vars.AUTO_MERGE_API_DOCS == 'enabled' }}
+        run: |
+          args=()
+          if [[ "$ENABLED" == "true" ]]; then
+            args+=(--execute)
+          fi
+          python3 scripts/auto_merge_api_docs.py "${args[@]}"

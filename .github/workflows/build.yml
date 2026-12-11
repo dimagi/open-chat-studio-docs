@@ -1,0 +1,44 @@
+# Build Docs Workflow
+#
+# Builds the Zensical site on every pull request, the same build ci.yml runs
+# before deploying. `strict: true` in mkdocs.yml makes it fail on broken
+# internal links.
+#
+# Triggered on: pull_request
+# Requirements: none
+#
+# Notes:
+# - The check is named `Build docs`. auto-merge-api-docs.yml requires it to
+#   pass on the head commit before it merges an API docs PR; rename both together.
+# - Runs pull request code with a read-only token and no secrets.
+
+name: Build docs
+
+on:
+  pull_request:
+
+# Restrict default permissions — job overrides as needed
+permissions: {}
+
+concurrency:
+  group: build-docs-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read  # needed for checkout
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
+
+      - run: uv sync --locked
+      - run: uv run zensical build --clean
