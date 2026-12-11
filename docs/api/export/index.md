@@ -23,7 +23,6 @@ Simplified per-tag references for LLM consumption:
 
 | Method | Path | Summary |
 | --- | --- | --- |
-| GET | `/api/export/analysis_queries/` | Analysis Queries |
 | GET | `/api/export/annotation_items/` | Annotation Items |
 | GET | `/api/export/annotation_queue_aggregates/` | Annotation Queue Aggregates |
 | GET | `/api/export/annotation_queues/` | Annotation Queues |
@@ -83,7 +82,6 @@ Simplified per-tag references for LLM consumption:
 | GET | `/api/export/timeout_triggers/` | Timeout Triggers |
 | GET | `/api/export/trace_providers/` | Trace Providers |
 | GET | `/api/export/traces/` | Traces |
-| GET | `/api/export/transcript_analyses/` | Transcript Analyses |
 | GET | `/api/export/usage_records/` | Usage Records |
 | GET | `/api/export/user_comments/` | User Comments |
 | GET | `/api/export/user_notification_preferences/` | User Notification Preferences |
