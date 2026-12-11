@@ -51,6 +51,8 @@ When adding or changing a command or agent, check that the workflow's `claude_ar
 
 The `automated` label exists so bot-authored docs PRs don't loop back into the AI review in `claude-review.yml`. It's applied by both `update-changelog.yml` and the unrelated, non-Claude `update-api-docs.yml` — removing the label from a PR created by either one makes it eligible for the AI review. The `Changelog + Docs` PRs get `claude-changelog-review.yml` instead.
 
+The label does not make a PR eligible for auto-merge. `auto-merge-api-docs.yml` (not a Claude workflow) merges the `update-api-docs` PR through the `ocs-automerge` app, and it checks the changed paths, commit authors and the `Build docs` check itself. See that workflow's header comment.
+
 ## Fork Limitations
 
 Engineers contributing from a fork may trigger these workflows by opening a pull request (or commenting on one) against this repo.
