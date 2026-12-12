@@ -1,6 +1,8 @@
 # Static Router Configuration
 
-The Static Router directs messages using specific data values already stored in your system. Unlike the LLM Router, it does not use an AI model. It resolves a value from your data and follows the route whose output keyword matches that value.
+The Static Router directs messages using specific data values already stored in your system.
+Unlike the LLM Router, it does not use an AI model.
+It resolves a value from your data and follows the route whose output keyword matches that value.
 
 ## Supported Data Sources
 
@@ -14,10 +16,11 @@ You choose one with the **Data Source** setting:
 See [Pipeline State](../../concepts/pipelines/state.md) for when to use each.
 
 ## Configuration: Keys and Paths
-You manage your router node through the Advanced Settings.
+To configure the router, select **Advanced** on the router node.
 
 ### 1. The Key (The "What")
-The key is the field name in the data source you want the router to check. The key must be from one of the supported data sources: Participant Data, Session State, or Temporary State.
+The key is the field name in the data source you want the router to check.
+The key must be from one of the supported data sources: Participant Data, Session State, or Temporary State.
 
 OCS supports selecting nested fields via dotted path notation, for example `your_field.your_subfield`.
 
@@ -43,7 +46,7 @@ At runtime:
 - OCS resolves the configured key to a value.
 - OCS compares that value to **output keywords** on downstream paths.
 - If a keyword matches, OCS follows that path.
-- If no keyword matches, OCS follows the Default Output (blue asterisk).
+- If no keyword matches, OCS follows the Default Output (marked with a star).
 
 Example:
 
@@ -51,11 +54,14 @@ Example:
 - Path A output keyword: EN
 - Path B output keyword: FR
 - Resolved value: EN
+
 Result: the router follows Path A
 
 #### Keyword Case Behavior
-To ensure technical consistency, OCS handles keywords with the following rules:
-- Automatic Uppercase: All keywords are stored in uppercase. While matching is case-insensitive (for example, `Help` matches `HELP`), we recommend using uppercase during configuration for clarity.
+OCS handles keywords as follows:
+
+- Automatic Uppercase: All keywords are stored in uppercase.
+  While matching is case-insensitive (for example, `Help` matches `HELP`), we recommend using uppercase during configuration for clarity.
 
 ### 3. Matching behavior and fallback
 - If the key is missing, routing falls back to Default Output.

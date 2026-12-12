@@ -17,9 +17,9 @@ With tagging on, each of those messages carries the tag `health_triage:CLINIC`.
 
 1. Open your chatbot and view the **Pipeline** workflow.
 2. Click the node edit button (or the **Advanced** link) to open the router node's settings.
-3. In the **Advanced Settings**, turn on **Tag Output Message**.
+3. In the settings panel, turn on **Tag Output Message**.
    It is in the same place for the **LLM Router** and the **Static Router**.
-4. Close the settings dialog to save your changes.
+4. Close the settings panel to save your changes.
 5. [Create and publish a version](../../tutorials/versioning_steps.md) of your chatbot.
 
 ## What is the name of a route tag?
