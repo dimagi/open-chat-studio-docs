@@ -19,10 +19,11 @@ See [Migrate a Team to Another OCS Instance](../../tech-hub/migrate_team.md) for
 
 Team Admins can delete a team.
 The team is disabled immediately and permanently deleted after a 30-day grace period.
-Permanent deletion removes everything that belongs to the team, including traces, evaluation messages, and event actions.  
+Permanent deletion removes everything that belongs to the team, including traces, evaluation messages, and event actions.
 OCS also tries to delete the team's remote OpenAI vector stores and uploaded files, but some may remain if that request fails.
 
-To prevent accidental deletion, OCS asks the Team Admin to confirm the deletion and to choose who is notified: themselves, the team admins, or all team members.
+To prevent accidental deletion, OCS asks the Team Admin to confirm the deletion.
+The Team Admin also chooses who is notified: themselves, the team admins, or all team members.
 Those people receive an email when the deletion is scheduled and another when it completes.
 
 ### While deletion is pending
@@ -44,8 +45,8 @@ OCS restores the team as it was before deletion was scheduled.
     To keep a copy of the team's files, [download them](#downloading-team-files) before deleting the team.
     Exports are not available while deletion is pending.
 
-!!! note "Self-hosted operators"  
-    Self-hosted instances can change the grace period. See the Tech Hub for configuration details.
+!!! note "Self-hosted operators"
+    Self-hosted instances can change the length of the grace period.
 
 ## See also
 

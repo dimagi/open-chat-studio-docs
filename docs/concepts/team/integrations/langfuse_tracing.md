@@ -18,7 +18,8 @@ Editing the provider itself, such as its team-wide sample rate, applies to new c
 With Langfuse configured, the trace detail page adds a **Langfuse Trace** panel and a **View in Langfuse** link to the same trace in Langfuse.
 The panel lists every span in the turn on the left.
 Select a span to see its input and output on the right, as readable text or raw JSON.
-It opens on the first span with an error, or on the first span if none has an error, so the likely cause is visible first.
+It opens on the first span with an error, so the likely cause is visible first.
+If no span has an error, it opens on the first span.
 
 If a trace has no Langfuse data, or Langfuse can't be reached, the page says so and the rest of the page still works.
 

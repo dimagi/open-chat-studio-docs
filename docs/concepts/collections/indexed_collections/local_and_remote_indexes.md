@@ -74,7 +74,8 @@ For chunk size, chunk overlap and embedding model selection, see [Local Index Op
 
 ### How local indexes retrieve content
 
-Local indexes use the following retrieval features.
+Local indexes use the following retrieval features:
+
 - **Hybrid search**: runs for every local index.
   OCS searches by meaning (vector search) and by keywords, then combines the two sets of results.
   By default, content is a keyword match only if it contains every word of the search.

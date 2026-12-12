@@ -89,7 +89,8 @@ On the CommCare Connect channel, files and images that the chatbot sends are del
 Files can come from a [media collection](collections/media_collections.md) (through the attach media tool) or from a [Python node](pipelines/nodes.md#python-node).
 
 - A file over 2.5 MB is sent as a download link in the message text instead.
-- If a reply has more than 10 files or more than 15 MB of files in total, the files that exceed the limit are sent as download links in the message text.
+- A reply can include up to 10 files and 15 MB of files in total.
+  Files beyond either limit are sent as download links in the message text.
 - Attachments expire after 90 days.
 - Participants on an app version that cannot show attachments see this text in place of any message that has attachments:
   "Your version of the app is too old to see this message. Please update your Android app."
@@ -106,7 +107,8 @@ To let a chatbot send cards, add the [Attach card](../tech-hub/tools.md#attach-c
 Then ask the chatbot for something visual, such as a chart.
 
 - Any reply with an attachment named `index.html` is sent as a card, whichever way the file was attached.
-- Other files in the reply that the card can use, such as images and stylesheets, are sent with the card. The rest follow in a second, ordinary message.
+- Other files in the reply that the card can use, such as images and stylesheets, are sent with the card.
+  The rest follow in a second, ordinary message.
 - On other channels, the card arrives as an ordinary file attachment named `index.html`.
 - Participants on an app version that cannot show cards see this text in its place:
   "This message contains a card that your version of the app cannot show. Please update your Android app."
@@ -120,7 +122,7 @@ See [Attach card](../tech-hub/tools.md#attach-card) in the Tools Reference for t
 
 Every linked channel has an **Enabled** toggle.
 Turning it off pauses a channel, for example for maintenance, to retire it temporarily, or to stop unwanted traffic.
-The channel and its configuration are kept.
+The channel and its configuration are kept, so you can turn it back on later.
 
 While a channel is disabled:
 

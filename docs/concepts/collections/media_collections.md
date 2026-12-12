@@ -4,52 +4,42 @@ title: Media collections
 
 # Media Collections
 
-## When should I use this?
-When you want your chatbot to be able to send multimedia files to participants.
+A media collection is a set of files your chatbot can send to participants during a conversation, such as images, PDFs, video or audio.
+Use one when you want the chatbot to share a file, not answer from its contents.
+To have the chatbot answer questions from your documents, use an [indexed collection](indexed_collections/index.md) instead.
 
-## Currently supported file types
+## Supported file types
 
-**Documents**
-.txt, .pdf, .doc, .docx, .xls, .xlsx, .csv
-
-**Images**
-.jpg, .jpeg, .png, .gif, .bmp, .webp, .svg
-
-**Video**
-.mp4, .mov, .avi
-
-**Audio**
-.mp3, .wav
-
-Once a collection is linked, your chatbot can send one or more of its files to participants.
-Files are sent either as a download link or directly, depending on the channel's support for the file type and file size.
+| Category | File types |
+|---|---|
+| Documents | .txt, .pdf, .doc, .docx, .rtf, .md, .xls, .xlsx, .xlsm, .csv, .tsv, .ics, .vcf |
+| Images | .jpg, .jpeg, .png, .gif, .bmp, .webp, .svg |
+| Video | .mp4, .mov, .avi |
+| Audio | .mp3, .wav |
+| Web and code | .html, .htm, .css, .js, .xml, .yaml, .yml, .py, .c |
 
 !!! note "Changes take effect on published chatbots immediately"
     Adding, removing, or replacing files in a media collection is reflected in the published chatbot without requiring a republish.
     See [Collections and published chatbots](index.md#collections-and-published-chatbots) for more detail.
 
-## How does it work?
-### How does the chatbot know when to attach a file?
+## How the chatbot knows when to attach a file
 
-When you create a collection and upload files to it, you'll be prompted to add a summary for each file.
-These summaries are included in the system prompt when you link a collection to your chatbot.
-This allows the chatbot to accurately determine when a particular file is relevant to a conversation.
+When you upload files to a collection, you add a summary for each file.
+When you link the collection to your chatbot, these summaries are included in the prompt, so the chatbot can tell when a file is relevant.
+OCS also gives the chatbot a tool to attach files to its responses.
 
-Additionally, OCS automatically provides the chatbot with a tool that enables it to attach files to its responses.
-
-The location in the prompt where these summaries are included is defined by the [{media} prompt variable](../prompt_variables.md).
-
-Here’s an example of how file details appear in the system prompt:
+The [`{media}` prompt variable](../prompt_variables.md) sets where in the prompt the summaries appear.
+For example, this prompt:
 
 ```text
-You are a friendly assistant. Here's some files that you can attach to your responses when you think the user will benefit from it:
+You are a friendly assistant. Here are some files that you can attach to your responses when you think the user will benefit from it:
 {media}
 ```
 
-becomes
+becomes:
 
 ```text
-You are a friendly assistant. Here’s some files that you can attach to your responses when you think the user will benefit from it:
+You are a friendly assistant. Here are some files that you can attach to your responses when you think the user will benefit from it:
 * File (id=22, content_type=image/png): This is an image of a border collie
 * File (id=23, content_type=application/pdf): This file contains information about the behaviours of border collies
 ```

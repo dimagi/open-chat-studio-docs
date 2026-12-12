@@ -9,7 +9,7 @@ Each organization is called a **Team**.
 Teams have their own settings, private data, and chatbots.
 
 As an OCS user, you can belong to several teams at once, with a different role in each.
-For example, you can be an Admin on one team and a Viewer on another.
+For example, you can be a **Team Admin** on one team and a **Chat Viewer** on another.
 Roles are managed with [User Groups](groups.md).
 
 Team Settings is organized into sections:
@@ -17,8 +17,9 @@ Team Settings is organized into sections:
 - **[Integrations](integrations/index.md)** — configure and manage the external services your chatbots use: LLM & embedding, Speech, Messaging, Authentication, and Tracing providers.
 - **[Notifications](notifications.md)** — set up Slack channels that receive the team's notifications.
 - **[Members](members.md)** — invite people to the team, and manage their roles and access.
-- **[Developers](developer.md)** — manage Custom Actions and OAuth applications for extending and integrating with your chatbots.
-- **[Data](data_migration.md)** — export your team's files, and migrate the team to another OCS instance.
+- **[Developers](developer.md)** — manage [Custom Actions](../llm_custom_action.md) and OAuth applications for extending and integrating with your chatbots.
+- **[Data & Migration](data_migration.md)** — export your team's files, migrate the team to another OCS instance, or delete the team.
+  Only Team Admins see this section.
 - **[Feature Flags](feature_flags.md)** — where Team Admins turn experimental features on or off for the team.
 
 ## Integrations

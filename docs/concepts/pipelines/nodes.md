@@ -6,8 +6,8 @@ It processes data that flows through the pipeline.
 
 ```mermaid
 graph LR
-  A@{ shape: stadium, label: "Input (i.e. data or prompt)" } --> B(Node);
-  B --> C@{ shape: stadium, label: "Output (i.e. LLM response)" };
+  A@{ shape: stadium, label: "Input (e.g. data or prompt)" } --> B(Node);
+  B --> C@{ shape: stadium, label: "Output (e.g. LLM response)" };
 ```
 
 For examples, see:
