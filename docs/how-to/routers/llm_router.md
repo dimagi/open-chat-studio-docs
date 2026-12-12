@@ -1,8 +1,9 @@
 # LLM Router Configuration
 
-The [LLM Router node](../../concepts/pipelines/router_nodes.md#llm-router-node) uses an AI model to read an incoming message and choose one of your **output keywords**.
-The conversation then follows the path for that keyword to the [linked downstream node](../../concepts/pipelines/router_nodes.md#useful-terms).
-This guide shows you how to set up the router's outputs and prompt.
+Use an [LLM Router](../../concepts/pipelines/router_nodes.md#llm-router-node) when the path depends on what the participant means, such as which health topic they ask about.
+An AI model reads the message and chooses one of your **output keywords**.
+The conversation then follows that path to the next node.
+This guide shows you how to set up the outputs and the router's prompt.
 
 ```mermaid
 flowchart LR
@@ -18,36 +19,29 @@ flowchart LR
 ## Prerequisites
 
 - A pipeline with an [LLM Router node](../../concepts/pipelines/router_nodes.md#llm-router-node) and the nodes it routes to, which can be of any type.
-- An [LLM provider](../../concepts/team/integrations/llm_providers.md) and model selected on the router node.
 
 ## Configure the router
 
 These steps use the **Standard** prompt mode, where OCS generates the router's prompt for you.
 To write the whole prompt yourself, see [Choose a prompt mode](#choose-a-prompt-mode).
 
-1. On the router node, select **Advanced** to open its settings.
-2. Choose the **LLM Model** and its parameters.
+1. On the router node, select **Advanced**, and choose the **LLM Model** as you would for an LLM node.
    See [Choose a model](#choose-a-model).
-3. Set **History**.
+2. Keep **History** set to **Node**, the default.
    See [Choose the history type](#choose-the-history-type).
-4. Set **Prompt Mode** to **Standard**.
-   New routers already use it.
-5. Under **Outputs**, enter one **output keyword** for each downstream path, such as `HIV`, `TB` and `GENERAL`.
-   Keywords are stored in uppercase and must be unique within the node.
-6. Under each keyword, describe when the router should choose it, for example "The participant asks about tuberculosis symptoms or treatment".
-   The description box is available once the keyword has a unique name.
-   The model relies on these descriptions, because OCS builds the prompt from them.
-   Make each one clearly different from the others.
-7. Select the star next to the output the router uses when it cannot decide, such as `GENERAL`.
-   This is the [Default Output](index.md#the-default-output).
-   OCS also uses it if the model returns no valid route.
-8. Optionally, add instructions in **Additional Context** to adjust how the router decides.
-   For example, "A cough that lasts more than two weeks counts as `TB`".
-9. Select **Preview generated prompt** and check that the prompt says what you expect.
-10. Optionally, turn on **Tag Output Message**.
-    See [Tag a Router's Route](tag_router_routes.md).
-11. Connect each output to its downstream node.
-12. Test the chatbot with messages for each path, and check that each message follows the path you expect.
+3. Check that **Prompt Mode** is **Standard**.
+   New routers already use it, but existing routers open in **Custom (Advanced)**.
+4. Under **Outputs**, enter an **output keyword** for each downstream path, such as `HIV`, `TB` and `GENERAL`.
+   Under each keyword, describe when the router should choose it, for example "The participant asks about tuberculosis symptoms or treatment".
+   - Keywords are stored in uppercase and must be unique within the node.
+   - The description box is disabled while the keyword is empty or matches another keyword.
+   - The model relies on these descriptions, so make each one clearly different from the others.
+5. Select the star next to the [Default Output](index.md#the-default-output), such as `GENERAL`.
+   The router uses it when it cannot decide, or when the model returns no valid route.
+6. Optionally, add instructions in **Additional Context**, such as "A cough that lasts more than two weeks counts as `TB`".
+   Then select **Preview generated prompt** and check that the prompt says what you expect.
+7. Connect each output to its downstream node, then test each path with sample messages.
+   To record which route each message took, turn on [**Tag Output Message**](tag_router_routes.md).
 
 ## Choose a model
 
@@ -56,12 +50,9 @@ For example, lower the reasoning effort, verbosity or temperature, where the mod
 
 ## Choose the history type
 
-**History** controls which past messages are part of the router's [conversation context](../../concepts/pipelines/router_nodes.md#useful-terms).
 We strongly recommend [Node history](../../concepts/pipelines/history.md#node) for an LLM Router.
-
-With full conversation history, earlier routing decisions can bias the router.
+With full conversation history, the router can be biased by its earlier decisions.
 For example, it may choose `HIV` again because it chose it before.
-Node history helps the model focus on the participant's latest message.
 
 ## Choose a prompt mode
 
@@ -73,21 +64,14 @@ Switching modes keeps the text you entered in each mode.
 
 === "Standard"
 
-    OCS generates the prompt from your output keywords, their descriptions and the Default Output.
-    You cannot edit the generated prompt, and you don't need to write one.
+    You cannot edit the generated prompt.
+    To change how the router decides, add instructions in **Additional Context**.
 
-    To adjust how the router decides, add instructions in **Additional Context**.
-    OCS adds this text to the generated prompt.
-    Leave it blank to use the generated prompt as it is.
-
-    The generated prompt tells the model to choose exactly one route.
     If no route clearly fits, or the message could fit several, the model chooses the Default Output.
-
-    **Preview generated prompt** shows the prompt with your routes, descriptions, context and Default Output.
 
     A router keeps the version of the standard prompt it was created with, so a newer version never changes how it routes.
     When a newer version is available, the node shows **Switch to latest**, and the preview shows both prompts.
-    After switching, publish a new chatbot version to use the change in the published chatbot.
+    After switching, [publish a new chatbot version](../../tutorials/versioning_steps.md) to use the change in the published chatbot.
 
 === "Custom (Advanced)"
 
@@ -95,10 +79,40 @@ Switching modes keeps the text you entered in each mode.
     Your prompt does not receive later improvements to the standard prompt.
 
     The **Prompt** field does not start with the generated prompt.
-    To start from it, first copy the text from **Preview generated prompt** in Standard mode.
-    Then paste it into **Prompt** and replace the list of routes with `{routes}`.
-    In the last rule, replace the Default Output's name with "the default routing destination".
-    OCS adds the name after your prompt, so it stays correct if you change the Default Output.
+    To start from it:
+
+    1. With **Prompt Mode** set to **Standard**, select **Preview generated prompt**.
+    2. Copy the whole text, then close the preview.
+    3. Set **Prompt Mode** to **Custom (Advanced)**.
+    4. Replace the text in **Prompt** with the text you copied.
+    5. Under `Available routes:`, replace every line that starts with a keyword, such as `- HIV:`, with `{routes}`.
+    6. In the last line, replace the Default Output's name with `the default routing destination`.
+
+    For example, these lines from the copied prompt:
+
+    ```text
+    Available routes:
+    - HIV: The participant asks about HIV testing or treatment
+    - TB: The participant asks about tuberculosis symptoms or treatment
+    - GENERAL: Any other question
+    ...
+    - If no route clearly fits, or the message could fit several, choose GENERAL.
+    ```
+
+    become:
+
+    ```text
+    Available routes:
+    {routes}
+    ...
+    - If no route clearly fits, or the message could fit several, choose the default routing destination.
+    ```
+
+    OCS adds this line after your prompt, so you don't need to name the Default Output yourself:
+
+    ```text
+    The default routing destination is: GENERAL
+    ```
 
     Write your prompt as a classifier that chooses exactly one keyword:
 
@@ -114,7 +128,7 @@ Switching modes keeps the text you entered in each mode.
     To have an AI assistant review your prompt, select **Help** in the prompt editor.
     See [Ask for prompt help](../pipeline_editor_search_and_prompt_help.md#ask-for-prompt-help).
 
-### Variables you can use in the prompt
+## Variables you can use in the prompt
 
 You can use variables, in single braces, in **Additional Context** or in a Custom **Prompt**.
 Two are only for routers:
@@ -128,7 +142,8 @@ To read a single value, see [nested data access](../../tech-hub/prompt_variables
 
 ## Common issues
 
-- **The router always takes the Default Output.** Add route descriptions or make them more specific.
-  In Standard mode, you can also add **Additional Context** for borderline cases.
-- **A route description is missing.** Deleting a keyword also deletes its description.
+- **The router always takes the Default Output.**
+  In Standard mode, make the route descriptions more specific, or add **Additional Context**.
+  In Custom mode, describe each route in your prompt, or include `{routes}`.
+- **A route description is missing (both prompt modes).** Deleting a keyword also deletes its description.
   To keep the description, rename the keyword instead of deleting it and adding a new one.

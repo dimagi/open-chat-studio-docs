@@ -1,6 +1,7 @@
 # Search and Get Prompt Help in the Pipeline Editor
 
-This guide explains how to find text across the nodes of a pipeline, refer to enabled tools by name in an LLM prompt, and ask an AI assistant to review a prompt.
+The pipeline editor helps you work with large pipelines and long prompts.
+This guide shows you how to find text across nodes, refer to enabled tools by name in an LLM prompt, and get AI suggestions for a prompt.
 
 ## Prerequisites
 

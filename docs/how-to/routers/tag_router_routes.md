@@ -1,8 +1,8 @@
 # Tag a Router's Route
 
-This guide shows you how to tag a router's output message with the route it chose.
-Route tags help you review how participants move through your chatbot.
-This applies to both the **LLM Router** and **Static Router** nodes.
+Route tags record which path a router chose for each message.
+Use them to find the sessions that took a route, or the messages that fell back to the Default Output.
+This guide shows you how to turn them on for **LLM Router** and **Static Router** nodes.
 
 For background on message tags, see [Tags](../../concepts/conversations/tags.md#message-tags-and-session-tags).
 
@@ -16,7 +16,7 @@ With tagging on, each of those messages carries the tag `health_triage:CLINIC`.
 ## How do I turn on route tagging?
 
 1. Open your chatbot and view the **Pipeline** workflow.
-2. Click the node edit button (or the **Advanced** link) to open the router node's settings.
+2. On the router node, select **Advanced** to open its settings.
 3. In the settings panel, turn on **Tag Output Message**.
    It is in the same place for the **LLM Router** and the **Static Router**.
 4. Close the settings panel to save your changes.

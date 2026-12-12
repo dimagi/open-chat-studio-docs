@@ -1,8 +1,8 @@
 # Static Router Configuration
 
-The Static Router directs messages using specific data values already stored in your system.
-Unlike the LLM Router, it does not use an AI model.
-It resolves a value from your data and follows the route whose output keyword matches that value.
+Use a [Static Router](../../concepts/pipelines/router_nodes.md#static-router-node) when the path depends on something you already know, such as a participant's preferred language.
+It reads a stored value and follows the path whose output keyword matches, without using an AI model.
+This guide shows you how to choose the data source, key and output keywords.
 
 ## Supported Data Sources
 

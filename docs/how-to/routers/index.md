@@ -1,10 +1,10 @@
 # Configuration for Router Nodes
 
-This page covers the configuration steps that apply to all router node types.
-For a conceptual overview of how routers work, see [Router Nodes in Pipelines](../../concepts/pipelines/router_nodes.md).
+A router sends a conversation down one of several paths in your pipeline.
+This page covers what LLM Routers and Static Routers share: the Default Output, route tagging and tracing.
+To learn how each type works and when to use it, see [Router Nodes in Pipelines](../../concepts/pipelines/router_nodes.md).
 
-Both LLM Routers (intent-based) and Static Routers (data-based) share the same core configuration pattern for directing conversation flow.
-To find these settings, select **Advanced** on the router node.
+To find a router's settings, select **Advanced** on the router node.
 
 For router-specific configuration, see:
 
