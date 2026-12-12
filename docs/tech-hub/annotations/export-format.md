@@ -2,7 +2,7 @@
 
 Reference for the CSV and JSONL files exported from an annotation queue. To run an export, see [Export Annotations](../../how-to/annotations/export-annotations.md).
 
-Both formats show each reviewer's answers side by side and list fields in the queue's [field order](../../concepts/annotations/queues.md#field-order).
+Both formats show each reviewer's scores side by side and list fields in the queue's [field order](../../concepts/annotations/queues.md#field-order).
 For why and when to export, see [Exporting Results](../../concepts/annotations/queues.md#exporting-results).
 For how these fields are defined, see [Schema Fields](../../concepts/annotations/queues.md#schema-fields).
 
@@ -27,9 +27,9 @@ Each exported item carries these fields:
 | `authoritative_annotator` | Email of the reviewer whose annotation was picked as authoritative for the item; blank if none has been picked. Auto-set on single-reviewer queues; chosen during resolution on multi-reviewer queues. See [Resolving Multi-Reviewer Conflicts](../../concepts/annotations/annotating.md#resolving-multi-reviewer-conflicts). |
 | `annotated_at` | ISO 8601 creation timestamp of the item's most recent annotation. For a flagged item with no annotations, this is an empty string in both CSV and JSONL. |
 
-## Reviewer Answers
+## Reviewer Scores
 
-Each reviewer's answers to the schema fields are added differently in each format:
+Each reviewer's scores for the schema fields are added differently in each format:
 
 - **CSV** adds a `field` column (the schema field name) and one column per reviewer email. Each row is one item/field combination; the reviewer columns hold that reviewer's value, blank where they did not answer.
 - **JSONL** adds a `fields` object shaped `{field: {reviewer_email: value}}`. A field a reviewer did not answer is `null`, and values keep their JSON types (numbers stay numbers).

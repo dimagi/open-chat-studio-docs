@@ -15,8 +15,7 @@ If you are new to OCS, start with the [Tutorials](../tutorials/index.md).
 
 ## Terms
 [Annotations](annotations/index.md)
-: A human review system for labeling and scoring sessions and messages against a schema.
-Use it for quality assurance, moderation, and evaluation datasets.
+: A human review system to check the quality of conversations.
 
 [Assistant](assistants.md)
 : A retired chatbot type powered by the OpenAI Assistants API.

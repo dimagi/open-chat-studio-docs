@@ -1,23 +1,38 @@
 # Concordance
 
 An [LLM evaluator](evaluators.md#llm-evaluator) can score far more sessions than a person can review.
-Before you rely on its scores, you need to know whether they match what a human reviewer would say.
-**Concordance** answers this by comparing an evaluation's judge scores with human annotations from an [annotation queue](../annotations/queues.md).
-It shows the **Agreement**: how often the judge and the human give the same value for the same session.
+Before you rely on its scores, you need to know whether it judges sessions the way your reviewers do.
+**Concordance** answers this by comparing the evaluator's scores with human annotations from an [annotation queue](../annotations/queues.md).
+Concordance calls the evaluator the **judge**.
+It shows the **Agreement**: how often the judge and a reviewer give the same score for the same session.
+
+## Use the same criteria for both
+
+Agreement only means something if the judge and the reviewers score the same thing on the same scale.
+Write your criteria once: what is checked, the allowed scores, and what each score means.
+Then use them in two places:
+
+- In the LLM evaluator's prompt and [output schema](evaluators.md#output-schema).
+- In the annotation queue's [schema fields](../annotations/queues.md#schema-fields) and their descriptions.
+
+Give the field the same name and type on both sides, because Concordance compares only matching fields.
+The type must be choice or binary.
+Integer, float and text fields are not offered for comparison.
+To compare a rating, define it as a choice, for example with the options `1` to `5`.
+Concordance compares sessions, so the evaluation must use a [session-level dataset](dataset.md#evaluation-levels).
+Shared criteria also keep results comparable as you move between automated evaluations and human review.
+When the judge and a reviewer disagree, the cause is then the judge, not a difference in instructions.
 
 ## Why check agreement
 
-A high agreement gives you evidence that the judge applies your criteria the way your reviewers do.
+High agreement gives you evidence that the judge applies your criteria the way your reviewers do.
 You can then use it at scale with more confidence, for example to run [tag rules](tag_rules.md) or to [score live sessions in real time](../../how-to/evaluations/realtime_llm_judge.md).
 
-A low agreement tells you the judge is not ready.
-
-## What is compared
-
-Concordance compares one field at a time.
-The field must have the same name and type in the evaluator's [output schema](evaluators.md#output-schema) and in the queue's schema.
-The comparison is per session, so only evaluations on [session-level datasets](dataset.md#evaluation-levels) can be used.
-On the human side, only the [authoritative annotation](../annotations/annotating.md#resolving-multi-reviewer-conflicts) for each queue item counts.
+Low agreement tells you the judge is not ready.
+The sessions where the judge and the reviewer disagree show where the prompt doesn't express your criteria clearly.
+Improve the prompt, run the evaluation again, and compare the new agreement.
+Concordance uses the judge's latest score for each session, so a new run replaces the earlier scores for the sessions in that run.
+Change the prompt to meet your target rather than lowering the target.
 
 ## Next steps
 

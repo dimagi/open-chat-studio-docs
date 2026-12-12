@@ -16,22 +16,24 @@ You add them in the **Schema Fields** section of the queue form.
 | **Integer** | Whole number input | Optional **Minimum** and **Maximum** |
 | **Float** | Decimal number input | Optional **Minimum** and **Maximum** |
 | **Choice** | Dropdown with predefined options | List of allowed values (required) |
-| **Binary** | Dropdown with two answers, such as yes and no | **True label** and **False label**, the words reviewers see (default `True` and `False`) |
+| **Binary** | Dropdown with two options, such as yes and no | **True label** and **False label**, the words reviewers see (default `True` and `False`) |
 
 Each field has a **name**, an optional **description** to guide reviewers, and a **Required** checkbox, which is selected by default.
 Reviewers can't submit an annotation until they answer every required field.
 
-A **Binary** field stores the answer as `1` (the true label) or `0` (the false label), whatever the labels say.
+A **Binary** field stores the score as `1` (the true label) or `0` (the false label), whatever the labels say.
 The labels appear only in the annotation form and the aggregate scores.
 
 **Example schema fields:**
 
 | Field Name | Type | Description |
 |------------|------|-------------|
-| `helpfulness` | Integer (1–5) | How helpful was the assistant's response? |
+| `helpfulness` | Integer (1–5) | How helpful was the chatbot's response? |
 | `tone` | Choice (professional, neutral, inappropriate) | Describe the tone of the conversation |
-| `resolved` | Binary (Yes / No) | Did the assistant resolve the user's question? |
+| `resolved` | Binary (Yes / No) | Did the chatbot resolve the participant's question? |
 | `notes` | Text | Any additional observations |
+
+To compare your reviewers' annotations with an LLM evaluator's scores, see [Use the same criteria for both](../evaluations/concordance.md#use-the-same-criteria-for-both).
 
 ### Field Order
 
@@ -67,7 +69,11 @@ To set one up, see [Create an Annotation Queue and Add Sessions](../../how-to/an
 !!! tip "Multiple reviews"
     Set **Num reviews required** to more than 1 when you want several reviewers to annotate the same session independently.
     For example, use it to measure inter-rater agreement or to get a consensus rating.
-    A session is marked **Completed** only when it has received the required number of reviews.
+
+When an item in a multi-reviewer queue has the required number of reviews, a reviewer must mark one annotation as authoritative.
+The item is then marked **Completed**.
+OCS does not choose the authoritative annotation by majority.
+See [Resolving Multi-Reviewer Conflicts](annotating.md#resolving-multi-reviewer-conflicts).
 
 ### Queue Status
 
@@ -98,7 +104,7 @@ The queue list shows the same review count for every queue.
 
 ## Aggregate Scores
 
-Aggregate scores summarise reviewers' answers for each field across the whole queue.
+Aggregate scores summarise reviewers' scores for each field across the whole queue.
 They appear in the **Aggregate Scores** card on the queue detail page once the first annotation is submitted.
 The card has one panel per field, in the queue's [field order](#field-order).
 **Text** fields have no aggregate.
@@ -108,8 +114,8 @@ The card has one panel per field, in the queue's [field order](#field-order).
 | Field Type | Aggregates Shown |
 |------------|-----------------|
 | **Integer**, **Float** | Mean, median, minimum and maximum |
-| **Choice** | The most common answer (mode) and the percentage of answers for each option |
-| **Binary** | The mean, which is the share of answers that were the true label, and the count for each label, such as `Yes: 7/10` |
+| **Choice** | The most common score (mode) and the percentage of scores for each option |
+| **Binary** | The mean, which is the share of scores that were the true label, and the count for each label, such as `Yes: 7/10` |
 
 The top right of each panel shows how many annotations were counted.
 An annotation that left the field blank isn't counted.
@@ -120,10 +126,11 @@ If a Binary field has stored values other than `1` and `0`, they are left out an
 For each item, the aggregates use the item's authoritative annotation if it has one.
 Items without an authoritative annotation contribute every submitted annotation, so an item with three reviews counts three times.
 On single-reviewer queues, every reviewed item has an authoritative annotation, so each item counts once.
+Once an item has an authoritative annotation, edits to its other annotations don't change the aggregates.
 
 When the counted annotations include both kinds, the panel shows a second line, such as `6 authoritative · 4 from unresolved items`.
-A large unresolved count means the scores still include disagreeing reviews.
-To count one answer per item, [resolve the items awaiting resolution](../../how-to/annotations/annotate-items.md#resolve-an-item-awaiting-resolution).
+A large unresolved count means the aggregate scores still include disagreeing reviews.
+To count one annotation per item, [resolve the items awaiting resolution](../../how-to/annotations/annotate-items.md#resolve-an-item-awaiting-resolution).
 
 All items count, including flagged ones and items still **In Progress**.
 
@@ -138,7 +145,7 @@ Aggregates are recalculated when:
 ## Exporting Results
 
 You can export all submitted annotations from the queue detail page as CSV or JSONL.
-Each reviewer's answers appear side by side, and flagged items are always included.
+Each reviewer's scores appear side by side, and flagged items are always included.
 To export, see [Export Annotations](../../how-to/annotations/export-annotations.md).
 For the file contents, see [Annotation Export Format](../../tech-hub/annotations/export-format.md).
 
@@ -146,6 +153,7 @@ For the file contents, see [Annotation Export Format](../../tech-hub/annotations
 
 Use **Manage Assignees** on the queue detail page to add or remove reviewers.
 Assignees receive access to the queue and can see it in their annotation queue list.
+Team members who can create queues see every queue in the list, whether or not they are assignees.
 
 !!! note
     If a queue has no assignees, any team member with annotation access can annotate items in it.
