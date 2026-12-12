@@ -1,6 +1,7 @@
 # Search and Get Prompt Help in the Pipeline Editor
 
-This guide explains how to find text across the nodes of a pipeline, refer to enabled tools by name in an LLM prompt, and ask an AI assistant to review a prompt.
+The pipeline editor helps you work with large pipelines and long prompts.
+This guide shows you how to find text across nodes, refer to enabled tools by name in an LLM prompt, and get AI suggestions for a prompt.
 
 ## Prerequisites
 
@@ -10,7 +11,7 @@ This guide explains how to find text across the nodes of a pipeline, refer to en
 ## Find text in a pipeline
 
 Find in pipeline searches the text written on every node: prompts, code, templates, router keywords, node names, and node IDs.
-Hidden fields and select fields are not searched.
+Hidden fields, select fields and router route descriptions are not searched.
 
 1. Select the magnifying glass button next to the add and test buttons on the canvas, or press **Ctrl+F** (**Cmd+F** on macOS).
 2. Type the text to find.
@@ -36,7 +37,8 @@ These include agent tools, custom actions, MCP tools, file search, and attach-me
 3. Press **Enter** to insert the suggested name.
 
 The name is inserted as plain text, so the prompt refers to the tool exactly as the model sees it.
-A suggestion appears when what you type matches the start of the name or the start of any part of the name separated by `-` or `_`.
+A suggestion appears when what you type matches the start of the name.
+It also appears when it matches the start of any part of the name separated by `-` or `_`.
 For example, with One-off Reminder enabled, typing `one` or `remind` suggests `one-off-reminder`.
 
 Built-in provider tools, such as web search and code execution, are not suggested because they have no name the model can refer to.
@@ -46,6 +48,7 @@ File search is suggested only for local collection indexes, not remote ones.
 
 The LLM node and the [Router node](../concepts/pipelines/router_nodes.md) prompt editors have a **Help** button.
 It asks an AI assistant to review the prompt and suggest a revision.
+On a router, it is available when **Prompt Mode** is **Custom (Advanced)**, not for **Additional Context**.
 
 1. Open the node and select **Help** in the prompt editor.
 2. Optionally, enter an instruction, such as "make it formal".
