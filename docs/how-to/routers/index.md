@@ -1,34 +1,70 @@
 # Configuration for Router Nodes
 
-This page covers the configuration steps that apply to all router node types.
-For a conceptual overview of how routers work, see [Router Nodes in Pipelines](../../concepts/pipelines/router_nodes.md).
+The [Default Output](#the-default-output) and [route tags](#route-tagging-observability) work the same way on LLM Routers and Static Routers.
+To learn how each node type works and when to use it, see [Router Nodes in Pipelines](../../concepts/pipelines/router_nodes.md).
 
-Both LLM Routers (intent-based) and Static Routers (data-based) share the same core configuration pattern for directing conversation flow.
-You find these settings in the Advanced Settings of the node.
+For router-specific how-to guides, see:
 
-For router-specific configuration, see:
+- [LLM Router Configuration](llm_router.md)
+- [Static Router Configuration](static_router.md)
 
-1. [LLM Router Configuration](llm_router.md)
-2. [Static Router Configuration](static_router.md)
+## Settings for both router types
 
-## The Default Output
+To find a router's settings, select **Advanced** on the router node.
 
-Every router needs a fallback output so the conversation always continues.
-This is called the Default Output.
+### The Default Output
 
-- The Indicator: The default output is marked with a blue asterisk (*) in the node configuration.
-- The Logic: If the router cannot find a match for your configured outputs, or if a technical error occurs, the message goes to the Default Output.
-  The message is automatically directed to the downstream node connected to it.
-  This includes when an LLM Router's model returns no classification at all.
-- Customization: You can change the Default Output by clicking the blue * next to a different output keyword in your output list.
+Every router has one Default Output, so the conversation continues when nothing else matches.
+It is marked with a filled star in the node configuration.
+To change it, select the star next to a different output keyword.
+
+In this example, `GENERAL` is the Default Output:
+
+```mermaid
+flowchart LR
+    m([Message]) --> r{LLM or Static Router}
+    r -.HIV.-> hiv[HIV node]
+    r -.TB.-> tb[TB node]
+    r -."GENERAL ★ or no match".-> gen[General node]
+```
+
+The router uses the Default Output when:
+
+- **LLM Router:** the model returns no valid route, or no classification at all.
+- **Static Router:** the key is missing, or its value matches no output keyword.
+
+### Connecting outputs
+
+A router output doesn't have to be connected to a node.
+Use this when one path needs no further processing, such as a safety check that only acts on unsafe messages.
+The [Safety check in parallel](../workflow_cookbook.md#safety-check-in-parallel) pipeline recipe shows a router with an unconnected output, running alongside the node that writes the reply.
+
+You can also connect several outputs to the same node, or one output to several nodes.
+See the [multiple outputs examples](../../concepts/pipelines/parallel.md#multiple-outputs).
 
 <a id="route-tagging-observability"></a>
 
-## Route Tagging & Tracing (Observability)
+### Route Tagging
 
-To understand how participants move through your chatbot, you can enable Output Message Tagging.
-This is useful for debugging and analyzing routing performance.
+Route tags record which path the router chose for each message.
+They are different from the tags you add to other nodes:
 
-- [Tagging](tag_router_routes.md): Toggle the **Tag Output Message** flag within the Router node settings.
-  The guide covers the tag naming rules, including the `:default` suffix.
-- [Tracing](../../concepts/tracing.md): Configure this for path-level analysis for debugging.
+- **Router nodes:** turn on the **Tag Output Message** toggle.
+  OCS builds the tag name as `<node_name>:<route_name>`, so it tells you which route was chosen.
+- **[Other nodes](../tag_node_output.md):** enter your own text in the **Message Tag** field.
+  The tag tells you which node produced the message.
+
+To turn on route tags, see [Tag a Router's Route](tag_router_routes.md).
+
+### Tracing
+
+OCS records a [trace](../../concepts/tracing.md) for every conversation turn, with no setup.
+Use it to debug a turn where the chatbot took an unexpected path.
+To see the detail of an LLM Router's model call, use [Langfuse Tracing](../../concepts/team/integrations/langfuse_tracing.md).
+
+## See also
+
+- [Router Nodes in Pipelines](../../concepts/pipelines/router_nodes.md)
+- [Workflow Cookbook](../workflow_cookbook.md)
+- [Parallel Pipelines](../../concepts/pipelines/parallel.md)
+- [Tags](../../concepts/conversations/tags.md)
