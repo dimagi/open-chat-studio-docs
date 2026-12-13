@@ -22,7 +22,7 @@ Understanding session status helps you:
 
 ## How sessions move through statuses
 
-Sessions move through statuses automatically, so you never set a status yourself.
+Sessions move through statuses automatically.
 The path depends on how the participant arrived and what features are configured for your chatbot.
 
 ### Web invitation flow
