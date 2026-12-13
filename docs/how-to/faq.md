@@ -17,7 +17,7 @@ To move to it:
 3. Test each path with sample messages.
 4. [Publish a new chatbot version](../tutorials/versioning_steps.md).
 
-## How do I switch an existing LLM Router to use Standard prompt?
+## How do I switch an existing LLM Router to the Standard prompt mode?
 
 Switching to **Standard** changes how the router decides.
 It uses the generated prompt, and ignores any rules you wrote in **Prompt**.
@@ -26,7 +26,9 @@ OCS keeps that text, but only uses it in **Custom (Advanced)**.
 Before you publish the change:
 
 1. Copy each category's description from **Prompt** into the box under its output keyword.
-2. Add your other rules, such as tie-breaks and example messages, to **Additional Context**.
-3. Select **Preview generated prompt** and check that no rule is missing.
-   Where your rules conflict with the generated ones, stay on **Custom (Advanced)**.
-4. Test each path with sample messages.
+2. Set **Prompt Mode** to **Standard**.
+3. Add your other rules, such as tie-breaks and example messages, to **Additional Context**.
+4. Select **Preview generated prompt** and check that no rule is missing.
+   If your rules conflict with the generated ones, set **Prompt Mode** back to **Custom (Advanced)**.
+5. Test each path with sample messages.
+6. [Publish a new chatbot version](../tutorials/versioning_steps.md).

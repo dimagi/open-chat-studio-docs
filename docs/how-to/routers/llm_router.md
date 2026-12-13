@@ -20,7 +20,7 @@ To write the whole prompt yourself, see [Choose a prompt mode](#choose-a-prompt-
    See [Choose the history type](#choose-the-history-type).
 3. Check that **Prompt Mode** is **Standard**.
    New routers already use it, but existing routers open in **Custom (Advanced)**.
-   Before you change an existing router, see [Switch an existing router to Standard](../faq.md#how-do-i-switch-an-existing-llm-router-to-use-standard-prompt).
+   Before you change an existing router, see [Switch an existing router to Standard](../faq.md#how-do-i-switch-an-existing-llm-router-to-the-standard-prompt-mode).
 4. Under **Outputs**, enter an **output keyword** for each downstream path, such as `HIV`, `TB` and `GENERAL`.
    Under each keyword, describe when the router should choose it, for example "The participant asks about tuberculosis symptoms or treatment".
    - Keywords are stored in uppercase and must be unique within the node.
@@ -52,11 +52,12 @@ Move to **Custom (Advanced)** only when **Additional Context** cannot meet your 
 
     Existing routers open in **Custom (Advanced)** with their current prompt, and keep working unchanged.
     **Standard** ignores the rules in **Prompt**, so move them before you switch.
-    To move one to the generated prompt, see [Switch an existing router to Standard](../faq.md#how-do-i-switch-an-existing-llm-router-to-use-standard-prompt).
 
 In **Standard** mode, you cannot edit the generated prompt.
 To change how the router decides, add instructions in **Additional Context**.
 If no route clearly fits, or the message could fit several, the model chooses the Default Output.
+When OCS improves the Standard prompt, the node shows **Switch to latest**.
+See [Will an OCS update change how my LLM Router routes?](../faq.md#will-an-ocs-update-change-how-my-llm-router-routes).
 
 In **Custom (Advanced)** mode, you write the whole prompt in **Prompt**.
 See [LLM Router Custom Prompts](../../tech-hub/llm_router_custom_prompt.md).
@@ -71,7 +72,8 @@ See the [list of router variables](../../tech-hub/llm_router_custom_prompt.md#va
 - **The router always takes the Default Output.**
   In Standard mode, make the route descriptions more specific, or add **Additional Context**.
   In **Custom (Advanced)** mode, describe each route in your prompt, or include `{routes}`.
-- **A route description is missing (both prompt modes).** Deleting a keyword also deletes its description.
+- **A route description disappeared.**
+  Deleting a keyword also deletes its description.
   To keep the description, rename the keyword instead of deleting it and adding a new one.
 
 ## See also
