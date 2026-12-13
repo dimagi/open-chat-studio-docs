@@ -68,6 +68,9 @@ OCS handles keywords as follows:
 - If the key resolves but no output keyword matches, routing falls back to Default Output.
 - If part of a nested path is missing (for example, user.profile.language when profile does not exist), routing falls back to Default Output.
 
-## Route Tagging
+## See also
 
-See [Tag a Router's Route](tag_router_routes.md).
+- [Static Router Node](../../concepts/pipelines/router_nodes.md#static-router-node)
+- [Configuration for Router Nodes](index.md)
+- [Tag a Router's Route](tag_router_routes.md)
+- [Pipeline State](../../concepts/pipelines/state.md)

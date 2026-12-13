@@ -46,7 +46,7 @@ File search is suggested only for local collection indexes, not remote ones.
 
 ## Ask for prompt help
 
-The LLM node and the [Router node](../concepts/pipelines/router_nodes.md) prompt editors have a **Help** button.
+The LLM node and the [LLM Router](routers/llm_router.md) prompt editors have a **Help** button.
 It asks an AI assistant to review the prompt and suggest a revision.
 On a router, it is available when **Prompt Mode** is **Custom (Advanced)**, not for **Additional Context**.
 
