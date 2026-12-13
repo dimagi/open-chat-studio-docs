@@ -60,7 +60,8 @@ See [Local Index Optimization](../../../tech-hub/collections/local-index-optimiz
 ### Indexing Options
 
 - **Supported LLM providers**: OpenAI, Voyage AI, Google Gemini
-- **Supported file types**: txt, md, pdf, doc, docx, pptx, html, json, and common code files (c, cs, cpp, java, php, py, rb, tex, css, js, sh, ts)
+- **Supported file types**: txt, md, pdf, doc, docx, pptx, html and json.
+  Common code files also work: c, cs, cpp, java, php, py, rb, tex, css, js, sh and ts.
 - **Supported embedding models**: The embedding models available for the LLM provider you select.
 
 `.csv` and `.tsv` files are not accepted through regular file upload.

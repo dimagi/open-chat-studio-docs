@@ -37,7 +37,8 @@ Those people receive an email when the deletion is scheduled and another when it
 
 ### Cancel a deletion
 
-A Team Admin, or a superuser with access to the team, can cancel the deletion during the grace period from the "scheduled for deletion" page.
+A Team Admin, or a superuser with access to the team, can cancel the deletion during the grace period.
+To cancel, use the "scheduled for deletion" page.
 OCS restores the team as it was before deletion was scheduled.
 
 !!! warning

@@ -53,6 +53,7 @@ You can still change whether each field is **Required**.
 Annotations are stored by field name, so you can reorder fields at any time, including after the lock.
 
 A queue that has never been saved since field ordering was introduced has no order of its own.
+Its fields keep appearing as they did before.
 Open the queue's form and save it to give it an explicit order.
 
 ## Queue Settings
@@ -85,7 +86,8 @@ See [Filter by annotation queue](../../how-to/sessions/find_and_review_sessions.
 
 The **Progress** card on the queue detail page shows:
 
-- A progress bar and the review count, such as `12/20 reviews (60%)`: the reviews submitted out of the reviews needed (items × **Num reviews required**)
+- A progress bar and the review count, such as `12/20 reviews (60%)`.
+  It shows the reviews submitted out of the reviews needed (items × **Num reviews required**)
 - The completed item count, such as `5/10 items resolved`
 - The number of items **awaiting resolution**, when there are any (see [Resolving Multi-Reviewer Conflicts](annotating.md#resolving-multi-reviewer-conflicts))
 - The number of **flagged** items, when there are any

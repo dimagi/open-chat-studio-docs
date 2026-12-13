@@ -8,15 +8,8 @@ A media collection is a set of files your chatbot can send to participants durin
 Use one when you want the chatbot to share a file, not answer from its contents.
 To have the chatbot answer questions from your documents, use an [indexed collection](indexed_collections/index.md) instead.
 
-## Supported file types
-
-| Category | File types |
-|---|---|
-| Documents | .txt, .pdf, .doc, .docx, .rtf, .md, .xls, .xlsx, .xlsm, .csv, .tsv, .ics, .vcf |
-| Images | .jpg, .jpeg, .png, .gif, .bmp, .webp, .svg |
-| Video | .mp4, .mov, .avi |
-| Audio | .mp3, .wav |
-| Web and code | .html, .htm, .css, .js, .xml, .yaml, .yml, .py, .c |
+A collection accepts common document, image, video, audio, web and code files.
+See the [full list of file types](../../tech-hub/collections/index.md#media-collection-file-types).
 
 !!! note "Changes take effect on published chatbots immediately"
     Adding, removing, or replacing files in a media collection is reflected in the published chatbot without requiring a republish.
@@ -25,24 +18,12 @@ To have the chatbot answer questions from your documents, use an [indexed collec
 ## How the chatbot knows when to attach a file
 
 When you upload files to a collection, you add a summary for each file.
-When you link the collection to your chatbot, these summaries are included in the prompt, so the chatbot can tell when a file is relevant.
+When you link the collection to your chatbot, these summaries are included in the prompt.
+The chatbot uses them to tell when a file is relevant.
 OCS also gives the chatbot a tool to attach files to its responses.
 
-The [`{media}` prompt variable](../prompt_variables.md) sets where in the prompt the summaries appear.
-For example, this prompt:
-
-```text
-You are a friendly assistant. Here are some files that you can attach to your responses when you think the user will benefit from it:
-{media}
-```
-
-becomes:
-
-```text
-You are a friendly assistant. Here are some files that you can attach to your responses when you think the user will benefit from it:
-* File (id=22, content_type=image/png): This is an image of a border collie
-* File (id=23, content_type=application/pdf): This file contains information about the behaviours of border collies
-```
+The `{media}` [prompt variable](../prompt_variables.md) sets where in the prompt the summaries appear.
+See [an example prompt](../../tech-hub/collections/index.md#media-file-summaries-in-the-prompt).
 
 ## How are attachments sent?
 
@@ -68,7 +49,8 @@ These channels do not yet support sending multimedia files:
 ### Multimedia-supported channels
 
 Channels that support sending multimedia files will receive each attachment as a separate message, following the chatbot’s initial response.
-If a file type is not supported by the channel, or the file size exceeds the allowed limit, a download link will be appended to the chatbot’s message instead.
+A channel may not support a file type, or a file may exceed the size limit.
+In either case, a download link is added to the chatbot’s message instead.
 These channels support sending multimedia files:
 
 * API — see the [API documentation](https://openchatstudio.com/api/v1/docs/#tag/Channels/operation/new_api_message) for more information

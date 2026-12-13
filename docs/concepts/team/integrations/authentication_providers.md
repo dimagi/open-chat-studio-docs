@@ -35,7 +35,9 @@ Basic Auth is a simple authentication scheme built into the HTTP protocol where 
 API Key is a simple authentication scheme that sends a key with each request.
 The key is sent in a header of the request.
 The name of the header can be customized when creating your Authentication Provider.
-The header name must be a valid HTTP header name: letters, digits and the characters `` !#$%&'*+-.^_`|~ ``, with no spaces, colons or other separators.
+The header name must be a valid HTTP header name.
+It can contain letters, digits and the characters `` !#$%&'*+-.^_`|~ ``.
+Spaces, colons and other separators are not allowed.
 `Host` and `Transfer-Encoding` can't be used.
 Typing a space in the **Header Name** field enters a hyphen, so `X Api Key` becomes `X-Api-Key`.
 Pasted text is not changed.

@@ -9,7 +9,8 @@ Connect it when you need more detail than the [builtin trace](../../tracing.md) 
 Langfuse also records each step inside a turn, called a span.
 A span is one LLM call, tool call, or retrieval step.
 
-When Langfuse is configured for a chatbot, Open Chat Studio sends detailed trace data to Langfuse and adds span-level information to the trace detail page.
+When Langfuse is configured for a chatbot, Open Chat Studio sends detailed trace data to Langfuse.
+It also adds span-level information to the trace detail page.
 Choosing the trace provider is a chatbot setting, so it takes effect for participants only after you publish a version that includes it.
 Editing the provider itself, such as its team-wide sample rate, applies to new conversation turns straight away.
 

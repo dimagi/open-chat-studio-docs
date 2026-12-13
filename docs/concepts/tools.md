@@ -12,7 +12,7 @@ For [user-configurable tools](#user-configurable-tools), Open Chat Studio (OCS) 
 
 !!! tip
 
-    You choose which tools to enable for each chatbot.
+    You choose which tools to enable on each LLM node.
     Only enable tools that match what your chatbot needs to do — this keeps the chatbot focused and reduces the chance of unintended actions.
 
 ## Calling a tool in a prompt
@@ -27,7 +27,7 @@ Each tool name below links to its full argument details in the [Tools Reference]
 
 Tools in Open Chat Studio fall into two categories:
 
-- **[User-configurable tools](#user-configurable-tools)** — tools you as an OCS user enable on each chatbot
+- **[User-configurable tools](#user-configurable-tools)** — tools you as an OCS user enable on an LLM node
 - **[LLM provider tools](#llm-provider-tools)** — tools provided by AI models that are available for OCS chatbots to use
 
 ## User-configurable tools
