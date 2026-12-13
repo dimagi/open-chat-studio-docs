@@ -52,6 +52,7 @@ A Slack messaging provider is also used to post your team's notifications to Sla
 See [Team Settings: Notifications](../notifications.md).
 
 ## See also
+
 - [Channels](../../channels.md)
 - [Configure a messaging provider](../../../tutorials/configure_msg_providers.md)
 - [Set up WhatsApp with Turn.io](../../../how-to/channels/turnio_whatsapp.md)

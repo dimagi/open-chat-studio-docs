@@ -1,6 +1,6 @@
 # Chatbots
 
-A chatbot in Open Chat Studio is the bot configuration that participants interact with.
+A chatbot in Open Chat Studio is the configuration that participants interact with.
 It defines the conversational experience, while the underlying [pipeline](../pipelines/index.md) controls how messages are processed and responses are generated.
 
 Chatbots can connect to one or more [channels](../channels.md) and use [LLMs](../llm.md) to generate responses.
@@ -13,14 +13,15 @@ Use the resources below to learn how to create a chatbot and how its pipeline wo
 
 - :material-clock-fast:{ .lg .middle } [__Quickstart Guide__](../../tutorials/first_chatbot.md)
 - :material-chat-question:{ .lg .middle } [__What is a Pipeline?__](../pipelines/index.md#what-is-a-pipeline)
-- :material-whatsapp:{ .lg .middle } [__Deploying your bot__](../../how-to/channels/deploy_to_different_channels.md)
+- :material-whatsapp:{ .lg .middle } [__Deploying your chatbot__](../../how-to/channels/deploy_to_different_channels.md)
 
 ## Unavailable message
 
 Sometimes a chatbot cannot reply, for example when its LLM provider is down or rejects the configured API key.
 Participants then get a default error reply: "Sorry, something went wrong while processing your message. Please try again later".
 
-Set **Unavailable Message** on the chatbot's **Settings** tab to send your own text after that reply, such as when to try again or another way to get help.
+Set **Unavailable Message** on the chatbot's **Settings** tab to send your own text after that reply.
+For example, say when to try again or give another way to get help.
 It is sent on every channel.
 Errors the participant can fix, such as an unsupported file type, keep their own message.
 

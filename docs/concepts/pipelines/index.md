@@ -41,7 +41,7 @@ See [Configure an LLM Node](../../tutorials/configure_llm_node.md) for a step-by
 ## Complex Pipelines
 
 Most real-world chatbots are more complex than a single node.
-They combine several types of nodes to handle different tasks.  
+They combine several types of nodes to handle different tasks.
 
 Breaking work into separate nodes lets you:
 
@@ -100,11 +100,9 @@ This repeats until all nodes have completed or a maximum step limit is reached.
 
 ## Asking the Assistant About a Pipeline
 
-!!! tip "Chat widget context"
-
-    When you view a pipeline in OCS, the in-app chat widget automatically receives its structure (nodes and connections) and event trigger data as context.
-    You can ask the assistant about the pipeline you are editing, for example what a node does or how the flow is connected.
-    The context updates automatically as you make changes to the pipeline.
+When you view a pipeline in OCS, the in-app chat widget receives its structure (nodes and connections) and event trigger data as context.
+You can ask the assistant about the pipeline you are editing, for example what a node does or how the flow is connected.
+The context updates as you change the pipeline.
 
 ## Next steps
 

@@ -39,15 +39,12 @@ See [Review Models and Manage Pricing](../../../how-to/review_models_and_manage_
 
 If a model you need isn't pre-configured, see [Add a Custom LLM Model](../../../how-to/add_custom_llm_model.md) for how to add one.
 
-!!! note "LiteLLM has no pre-configured models"
+!!! note "LiteLLM and OpenRouter have no pre-configured models"
 
-    LiteLLM connects to a model gateway you run yourself, so Open Chat Studio has no way to know in advance which models it serves.
-    After adding a LiteLLM provider, add every model you want to use as a [custom model](../../../how-to/add_custom_llm_model.md).
-
-!!! note "OpenRouter has no pre-configured models"
-
+    LiteLLM connects to a model gateway you run yourself, so Open Chat Studio can't know in advance which models it serves.
     OpenRouter gives access to hundreds of models from many vendors, and Open Chat Studio doesn't pre-configure any of them.
-    After adding an OpenRouter provider, add every model you want to use as a [custom model](../../../how-to/add_custom_llm_model.md#openrouter-models).
+    After adding either provider, add every model you want to use as a [custom model](../../../how-to/add_custom_llm_model.md).
+    For OpenRouter naming, see [OpenRouter models](../../../how-to/add_custom_llm_model.md#openrouter-models).
 
 ## Credential Verification
 

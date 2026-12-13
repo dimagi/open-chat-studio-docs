@@ -10,16 +10,11 @@ flowchart LR
     LLM2 --> out
 ```
 
-!!! warning "Limitations"
+## Limitations
 
-    **Cycles**
-
-    Configurations that result in cycles (recursive loops) are not supported.
-
-    **Multiple execution**
-
-    When branches of different lengths merge, the node after the merge runs more than once unless you handle this deliberately.
-    See [Uneven branches](#uneven-branches) below.
+- **Cycles**: configurations that result in cycles (recursive loops) are not supported.
+- **Multiple execution**: when branches of different lengths merge, the node after the merge runs more than once unless you handle this deliberately.
+  See [Uneven branches](#uneven-branches).
 
 ## Dangling nodes
 
@@ -67,8 +62,8 @@ See this pattern used in the Workflow Cookbook: [Router for classification](../.
 A node runs once for every time an upstream branch reaches it.
 Each run has:
 
-* **`input`** — the output that arrived most recently, i.e. from the branch that triggered this run.
-* **`node_inputs`** — every output that has arrived so far, oldest first.
+- **`input`** — the output that arrived most recently, i.e. from the branch that triggered this run.
+- **`node_inputs`** — every output that has arrived so far, oldest first.
   On a node where branches merge this list grows with each run, which is how a node sees more than one branch at once.
 
 Inputs are ordered by when they arrived, not by the order the connections were drawn.

@@ -26,7 +26,7 @@ Configuring a speech provider allows chatbots to synthesize spoken audio from te
 1. Obtain an API key from your [ElevenLabs account](https://elevenlabs.io).
 2. In Open Chat Studio, open **Team Settings → [Integrations](index.md)**.
 3. Click **Add integration**, choose **ElevenLabs** from the **Speech** group, and enter your API key.
-4. On creation, OCS will automatically sync available voices from your ElevenLabs catalog.
+4. When you save the provider, OCS syncs the available voices from your ElevenLabs catalog.
 
 ### Voices
 
@@ -62,14 +62,14 @@ It provides synthetic voices across a wide range of African and international ac
 1. Obtain an API key from your intron.io account.
 2. In Open Chat Studio, open **Team Settings → [Integrations](index.md)**.
 3. Click **Add integration**, choose **intron.io** from the **Speech** group, and enter your API key.
-4. On creation, OCS will automatically seed all available voices for the provider.
+4. When you save the provider, OCS adds all its available voices.
 
 ### Voices
 
 When you create an intron.io provider, OCS automatically creates 90 voices — one male and one female variant for each of 45 accents.
 Example accents include Afrikaans, Hausa, Igbo, Kinyarwanda, Luganda, Swahili, Xhosa, Yoruba, and Zulu, alongside a further 36 African and international accents.
 
-Voice seeding is idempotent: saving or re-saving the provider will not create duplicate voices.
+Saving the provider again does not create duplicate voices.
 
 ## MiniMax
 
@@ -89,10 +89,15 @@ MiniMax provides text-to-speech only — it does not offer speech-to-text.
 1. Obtain an API key and Group ID from the [MiniMax platform](https://platform.minimax.io).
 2. In Open Chat Studio, open **Team Settings → [Integrations](index.md)**.
 3. Click **Add integration**, choose **MiniMax** from the **Speech** group, and enter your API key and Group ID.
-   You can optionally set the T2A model; a sensible default is filled in for you.
-4. On creation, OCS automatically seeds the available MiniMax voices.
+   You can optionally set the T2A model; a default is filled in.
+4. When you save the provider, OCS adds the available MiniMax voices.
 
 ### Voices
 
 When you create a MiniMax provider, OCS automatically seeds its built-in MiniMax voices, so they are ready to select in your chatbots.
-Voice seeding is idempotent: saving or re-saving the provider will not create duplicate voices.
+Saving the provider again does not create duplicate voices.
+
+## See also
+
+- [Integrations](index.md)
+- [Channels](../../channels.md)

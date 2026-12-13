@@ -13,7 +13,7 @@ Other AI tools call this *human evaluation* or *data labeling*, and the results 
 
 - **Quality assurance**: have reviewers rate conversations on a defined scale, alongside automated [evaluations](../evaluations/index.md)
 - **Content moderation**: categorise problems in conversations using a list of answers
-- **Dataset labeling**: annotate conversations to use for training or fine-tuning a model
+- **Training data**: annotate conversations to use for training or fine-tuning a model
 - **Inter-rater agreement**: collect several independent reviews per conversation, then export them to measure how closely reviewers agree
 
 ## How It Works

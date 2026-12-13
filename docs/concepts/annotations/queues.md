@@ -28,14 +28,15 @@ The labels appear only in the annotation form and the aggregate scores.
 
 | Field Name | Type | Description |
 |------------|------|-------------|
-| `helpfulness` | Integer (1–5) | How helpful was the assistant's response? |
+| `helpfulness` | Integer (1–5) | How helpful was the chatbot's response? |
 | `tone` | Choice (professional, neutral, inappropriate) | Describe the tone of the conversation |
-| `resolved` | Binary (Yes / No) | Did the assistant resolve the user's question? |
+| `resolved` | Binary (Yes / No) | Did the chatbot resolve the participant's question? |
 | `notes` | Text | Any additional observations |
 
 ### Field Order
 
 Each field card in the **Schema Fields** section has a drag handle and up/down buttons (▲▼) for reordering.
+Use the buttons if you prefer not to drag.
 
 The order you set is used everywhere fields are displayed:
 
@@ -48,16 +49,12 @@ The order you set is used everywhere fields are displayed:
 Once an item in the queue has a submitted review, the schema fields lock because changing them would invalidate earlier annotations.
 The queue form shows a banner saying the schema structure is locked.
 You can no longer add or remove a field or change its name, type, description or options.
-You can still change whether each field is **Required**, and reordering is not affected by the lock.
-Annotations are stored by field name, so changing the display order doesn't change what was recorded.
-You can keep reordering fields at any time, including after the lock.
+You can still change whether each field is **Required**.
+Annotations are stored by field name, so you can reorder fields at any time, including after the lock.
 
 A queue that has never been saved since field ordering was introduced has no order of its own.
 Its fields keep appearing as they did before.
 Open the queue's form and save it to give it an explicit order.
-
-!!! tip "Keyboard and screen reader support"
-    Use the up/down buttons instead of dragging if you prefer not to use drag-and-drop.
 
 ## Queue Settings
 
@@ -89,7 +86,8 @@ See [Filter by annotation queue](../../how-to/sessions/find_and_review_sessions.
 
 The **Progress** card on the queue detail page shows:
 
-- A progress bar and the review count, such as `12/20 reviews (60%)`: the reviews submitted out of the reviews needed (items × **Num reviews required**)
+- A progress bar and the review count, such as `12/20 reviews (60%)`.
+  It shows the reviews submitted out of the reviews needed (items × **Num reviews required**)
 - The completed item count, such as `5/10 items resolved`
 - The number of items **awaiting resolution**, when there are any (see [Resolving Multi-Reviewer Conflicts](annotating.md#resolving-multi-reviewer-conflicts))
 - The number of **flagged** items, when there are any

@@ -3,21 +3,24 @@
 Source Material lets you give your chatbot specific content, information, or data to use as a reference or knowledge base.
 This is particularly useful for [LLM](llm.md)-based chatbots, because it helps tailor their responses to your needs or the chatbot's theme.
 
+To add source material to a chatbot, see [Add a knowledge base](../how-to/add_a_knowledge_base.md).
+
 ## How to use source material
-- Content Integration: You can integrate specific documents or text into the chatbot.
-  This could be health information in FAQ format, program-specific data, or other content you want your chatbot to reference.
 
-- Contextual Relevance: This material gives the chatbot focused, relevant context.
-  Your chatbot can then provide more accurate and tailored responses based on the Source Materials you've provided.
-
-- Updating Information: Keep your Source Materials up-to-date.
-  When program materials change (for example guidelines for counselling or home visits), update your Source Materials so your chatbot stays relevant and effective.
+- **Add your own content.**
+  For example, add health information in FAQ format, program-specific data, or other content you want your chatbot to reference.
+- **Give focused context.**
+  The chatbot bases its responses on the material you provide, so they are more accurate and specific to your program.
+- **Keep it up to date.**
+  When program materials change, such as guidelines for counselling or home visits, update your Source Material so the chatbot's answers stay correct.
 
 ## Best Practices
-- Relevance and Accuracy: Ensure the materials are relevant to the conversations your chatbot will engage in.
 
-- Organization and Structure: Well-organized Source Materials make it easier for the chatbot to retrieve and use the information.
+- **Keep it relevant.**
+  Include only material that relates to the conversations your chatbot will have.
+- **Organize it.**
   Structure your content clearly and concisely, with labels for different sections.
+  Well-organized material is easier for the chatbot to find and use.
 
 ## Deleting source material
 
