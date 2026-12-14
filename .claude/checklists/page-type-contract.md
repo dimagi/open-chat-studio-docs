@@ -12,8 +12,9 @@
 ## Notes
 
 1. Configuration done in the UI goes in `how-to/`; configuration that needs code or API calls goes in `tech-hub/`. Widget configuration goes in `chat_widget/`.
-2. Example prompts are not code. Include them where they help the reader.
-3. A `concepts/` page helps the reader understand or decide: what happens and why it matters to the chatbot builder. How it works internally goes in `tech-hub/`.
-4. A brief common-issues list is optional in `how-to/` and `tech-hub/` pages. In `how-to/`, keep it to a few symptom → fix bullets without diagnostics.
-5. Do not include OCS roles or permissions in `how-to/` prerequisites. Access to external services (e.g. Slack workspace admin) can be included.
-6. Diagrams and flowcharts (e.g. mermaid) are useful on any page type to illustrate concepts or steps.
+2. A short list needed to complete a task can stay in `how-to/`; link to the full list in `tech-hub/`.
+3. Example prompts are not code. Include them where they help the reader.
+4. A `concepts/` page helps the reader understand or decide: what happens and why it matters to the chatbot builder. How it works internally goes in `tech-hub/`.
+5. A brief common-issues list is optional in `how-to/` and `tech-hub/` pages. In `how-to/`, keep it to a few symptom → fix bullets without diagnostics.
+6. Do not include OCS roles or permissions in `how-to/` prerequisites. Access to external services (e.g. Slack workspace admin) can be included.
+7. Diagrams and flowcharts (e.g. mermaid) are useful on any page type to illustrate concepts or steps.
