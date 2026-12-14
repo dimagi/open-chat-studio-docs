@@ -21,7 +21,8 @@ Integer, float and text fields are not offered for comparison.
 To compare a rating, define it as a choice, for example with the options `1` to `5`.
 Concordance compares sessions, so the evaluation must use a [session-level dataset](dataset.md#evaluation-levels).
 Shared criteria also keep results comparable as you move between automated evaluations and human review.
-When the judge and a reviewer disagree, the cause is then the judge, not a difference in instructions.
+Shared criteria rule out different instructions as the cause of a disagreement.
+The cause can still be the judge, a reviewer's mistake, or unclear criteria.
 
 ## Why check agreement
 
@@ -29,8 +30,9 @@ High agreement gives you evidence that the judge applies your criteria the way y
 You can then use it at scale with more confidence, for example to run [tag rules](tag_rules.md) or to [score live sessions in real time](../../how-to/evaluations/realtime_llm_judge.md).
 
 Low agreement tells you the judge is not ready.
-The sessions where the judge and the reviewer disagree show where the prompt doesn't express your criteria clearly.
-Improve the prompt, run the evaluation again, and compare the new agreement.
+Read the sessions where the judge and the reviewer disagree to find the cause.
+If the judge is wrong, improve the prompt, run the evaluation again, and compare the new agreement.
+If the criteria are unclear, rewrite them in both the prompt and the schema field descriptions.
 Concordance uses the judge's latest score for each session, so a new run replaces the earlier scores for the sessions in that run.
 Change the prompt to meet your target rather than lowering the target.
 

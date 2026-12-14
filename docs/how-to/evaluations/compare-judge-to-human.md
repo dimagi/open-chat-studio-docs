@@ -21,6 +21,8 @@ It shows how often the two agree and links to the sessions where they differ.
 4. Click **Compare**.
 5. If the evaluation and queue share more than one field, select one in **Field** and click **Compare** again.
    If they share exactly one field, it is selected for you.
+   If they share none, the page shows "No shared categorical fields between this evaluation and queue."
+   Check the field requirement in the [prerequisites](#prerequisites).
 
 ## Read the results
 

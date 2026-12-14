@@ -69,11 +69,8 @@ To set one up, see [Create an Annotation Queue and Add Sessions](../../how-to/an
 !!! tip "Multiple reviews"
     Set **Num reviews required** to more than 1 when you want several reviewers to annotate the same session independently.
     For example, use it to measure inter-rater agreement or to get a consensus rating.
-
-When an item in a multi-reviewer queue has the required number of reviews, a reviewer must mark one annotation as authoritative.
-The item is then marked **Completed**.
-OCS does not choose the authoritative annotation by majority.
-See [Resolving Multi-Reviewer Conflicts](annotating.md#resolving-multi-reviewer-conflicts).
+    In a multi-reviewer queue, an item with all its required reviews is **Completed** only after a reviewer [marks one annotation as authoritative](annotating.md#resolving-multi-reviewer-conflicts).
+    OCS does not choose one by majority.
 
 ### Queue Status
 
