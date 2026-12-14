@@ -55,7 +55,7 @@ Determine the page type using `.claude/checklists/page-type-contract.md`
 
 ### 4. Write or update the page or pages
 
-- Use the correct page type template and include its required elements (see `.claude/checklists/page-type-contract.md`).
+- Use the correct page type and include the elements that are relevant to the topic (see `.claude/checklists/page-type-contract.md`).
 - Follow the editorial conventions below — voice, terminology, structure, formatting. If a convention is undefined for a situation, match the closest existing pattern in the current docs rather than inventing a new style.
 
 ### 5. Review and edit the draft
