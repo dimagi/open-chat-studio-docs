@@ -33,7 +33,7 @@ The summary at the top shows four numbers:
 | **Agreement** | The percentage of matched sessions where the **Judge value** and **Human value** match, with the count, such as `18 / 20 matched`. |
 | **Matched** | Sessions that have both a judge score and a reviewer score. |
 | **Eval only** | Sessions with a judge score that are waiting for a reviewer's annotation. |
-| **Human only** | Sessions with a human annotation that the evaluation has not scored. |
+| **Human only** | Sessions with an authoritative annotation that the evaluation has not scored. |
 
 Sessions added to the dataset after you import it into the queue, for example by [auto-population](../../tech-hub/evaluations/auto_population.md), show under **Eval only**.
 To add them to the queue, import the dataset again.

@@ -31,8 +31,8 @@ Each exported item carries these fields:
 
 Each reviewer's scores for the schema fields are added differently in each format:
 
-- **CSV** adds a `field` column (the schema field name) and one column per reviewer email. Each row is one item/field combination; the reviewer columns hold that reviewer's value, blank where they did not answer.
-- **JSONL** adds a `fields` object shaped `{field: {reviewer_email: value}}`. A field a reviewer did not answer is `null`, and values keep their JSON types (numbers stay numbers).
+- **CSV** adds a `field` column (the schema field name) and one column per reviewer email. Each row is one item/field combination; the reviewer columns hold that reviewer's value, blank where they did not score.
+- **JSONL** adds a `fields` object shaped `{field: {reviewer_email: value}}`. A field a reviewer did not score is `null`, and values keep their JSON types (numbers stay numbers).
 
 Binary fields export as `1` or `0`, not as the field's labels. See [Field Types](../../concepts/annotations/queues.md#field-types).
 
