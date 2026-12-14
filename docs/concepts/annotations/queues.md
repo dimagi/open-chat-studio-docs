@@ -15,7 +15,7 @@ You add them in the **Schema Fields** section of the queue form.
 | **Text** | Free-text input | Optional **Max length** |
 | **Integer** | Whole number input | Optional **Minimum** and **Maximum** |
 | **Float** | Decimal number input | Optional **Minimum** and **Maximum** |
-| **Choice** | Dropdown with predefined options | List of allowed values (required) |
+| **Choice** | Dropdown with predefined options | List of options (required) |
 | **Binary** | Dropdown with two options, such as yes and no | **True label** and **False label**, the words reviewers see (default `True` and `False`) |
 
 Each field has a **name**, an optional **description** to guide reviewers, and a **Required** checkbox, which is selected by default.
@@ -121,7 +121,7 @@ If a Binary field has stored values other than `1` and `0`, they are left out an
 For each item, the aggregates use the item's authoritative annotation if it has one.
 Items without an authoritative annotation contribute every submitted annotation, so an item with three reviews counts three times.
 On single-reviewer queues, every reviewed item has an authoritative annotation, so each item counts once.
-Once an item has an authoritative annotation, edits to its other annotations don't change the aggregates.
+Once an item has an authoritative annotation, edits to its non-authoritative annotations don't change the aggregates.
 
 When the counted annotations include both kinds, the panel shows a second line, such as `6 authoritative · 4 from unresolved items`.
 A large unresolved count means the aggregate scores still include disagreeing reviews.
