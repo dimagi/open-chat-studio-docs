@@ -88,12 +88,12 @@ This can happen in several ways.
 - A Python [pipeline node](../pipelines/nodes.md#python-node) calls [`end_session()`](../../tech-hub/ending_sessions.md#the-end_session-helper-in-a-python-node).
 - An [event](../events.md) fires with an [End the conversation action](../../tech-hub/ending_sessions.md#events-with-an-end-the-conversation-action).
 
-**OCS User actions:**
+**Team member actions:**
 
-- Clicks **End Session** button on a Chatbot Review session detail page in the OCS admin.
-- Clicks **New Session** button on a messaging channel session (ie non-web channels), which ends the old session as a side effect.
+- Clicks **End Session** on a session's detail page in OCS.
+- Clicks **New Session** on a messaging channel session, which ends the old session.
 
-**API:**
+**API actions:**
 
 - An integrator calls the public end session endpoint.
 

@@ -28,9 +28,9 @@ Participants who consented to the old wording are asked to consent again.
 
 Some common elements you may want to include in a consent form are:
 
-* A disclaimer stating that the accuracy of chatbot responses is not guaranteed.
-* How you might use data from chatbot interactions.
-* An email address and phone number for the relevant team responsible for managing the chatbot.
+- A disclaimer stating that the accuracy of chatbot responses is not guaranteed.
+- How you might use data from chatbot interactions.
+- An email address and phone number for the team responsible for the chatbot.
 
 ## See also
 

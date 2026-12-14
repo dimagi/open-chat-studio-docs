@@ -1,7 +1,5 @@
 # Sessions
 
-## Overview
-
 In OCS, a session is a conversation thread between a participant and your chatbot on a specific channel.
 Sessions are isolated, which keeps data private and preserves context for the duration of a conversation.
 
@@ -26,7 +24,7 @@ See [Session Status](session_status.md).
 
 ## Messages
 
-A **message** is one piece of content within a [session](#overview): a human message from the participant, or an AI message from the chatbot.
+A **message** is one piece of content within a session: a human message from the participant, or an AI message from the chatbot.
 
 ## History Management
 
