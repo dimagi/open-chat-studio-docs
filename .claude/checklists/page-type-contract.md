@@ -15,5 +15,5 @@
 2. Example prompts are not code. Include them where they help the reader.
 3. A `concepts/` page helps the reader understand or decide: what happens and why it matters to the chatbot builder. How it works internally goes in `tech-hub/`.
 4. A brief common-issues list is optional in `how-to/` and `tech-hub/` pages. In `how-to/`, keep it to a few symptom → fix bullets without diagnostics.
-5. Do not include permissions for features in `how-to/` prerequisites.
+5. Do not include OCS roles or permissions in `how-to/` prerequisites. Access to external services (e.g. Slack workspace admin) can be included.
 6. Diagrams and flowcharts (e.g. mermaid) are useful on any page type to illustrate concepts or steps.
