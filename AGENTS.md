@@ -30,12 +30,13 @@ Do **not** invoke `mkdocs` directly — the project uses Zensical, which reads `
 Each top-level docs folder has a strict content contract — keep content in the right place:
 
 | Folder           | Audience                               | Contains                                |
-|------------------|-----------------------------------------|------------------------------------------|
+|------------------|----------------------------------------|-----------------------------------------|
 | `tutorials/`     | End users (first-time)                 | Guided, end-to-end walkthroughs         |
-| `how-to/`        | End users, advanced users, developers  | Task-focused step-by-steps              |
+| `how-to/`        | End users, advanced users, developers  | Task-focused step-by-steps, UI settings |
 | `concepts/`      | End users, advanced users, developers  | "What" and "why" explanations           |
-| `tech-hub/`      | Advanced users, developers             | API refs, code, advanced config         |
+| `tech-hub/`      | Advanced users, developers             | API, reference lists, code/API config   |
 | `chat_widget/`   | Developers                             | Widget-only reference and integration   |
+| `api/`           | Developers                             | Generated API reference                 |
 
 See full guidelines: `.claude/checklists/page-type-contract.md`.
 
