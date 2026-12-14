@@ -27,7 +27,7 @@ The queue detail page has two ways to start annotating.
    The oldest **Pending** or **In Progress** item that you haven't annotated opens.
 2. Read the session conversation in the left panel.
    It shows the participant's identifier, then all the messages in the session with timestamps and an icon for who sent each one.
-3. Fill in your answers in the right panel.
+3. Fill in each field in the right panel.
    Each field's description explains how to answer it.
    Below the form, the **Participant Data** and **Session State** tabs show more context to help you annotate.
 4. Click **Submit**.
@@ -44,9 +44,9 @@ Use this to annotate a specific session outside the **Start Annotating** sequenc
 1. On the queue detail page, click **Annotate** on the item's row in the **Items** table.
    The item opens whatever its status.
 2. If you haven't annotated the item, the annotation form opens.
-   Fill in your answers and click **Submit**.
+   Fill in each field and click **Submit**.
 3. If you already annotated the item, the annotations list opens instead.
-   Click **Edit** next to your annotation, change your answers and click **Save**.
+   Click **Edit** next to your annotation, change the fields and click **Save**.
    Click **Cancel** to discard your changes.
 
 Saving an edit updates your annotation and recalculates the queue's [aggregate scores](../../concepts/annotations/queues.md#aggregate-scores).

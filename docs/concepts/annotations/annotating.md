@@ -39,7 +39,7 @@ See [Flagging Items](#flagging-items).
 ## Resolving Multi-Reviewer Conflicts
 
 When a multi-reviewer queue collects all required reviews for an item, the item enters **Awaiting resolution**.
-It stays there until a reviewer picks one annotation as the authoritative answer.
+It stays there until a reviewer marks one annotation as authoritative.
 Only one annotation per item can be authoritative, and choosing a different one replaces the earlier choice.
 Clearing the choice returns the item to **Awaiting resolution**.
 
@@ -48,7 +48,7 @@ For the steps, see [Resolve an Item Awaiting Resolution](../../how-to/annotation
 !!! tip "Effect on aggregate scores"
     Aggregate scores use the authoritative annotation when one is set.
     Only when no annotation is authoritative do they average across all submitted annotations.
-    Marking an authoritative annotation therefore resolves the conflict and makes the queue's aggregate scores reflect the agreed answer.
+    Marking an authoritative annotation therefore resolves the conflict and makes the queue's aggregate scores reflect the chosen annotation.
 
 ## Flagging Items
 
@@ -66,7 +66,7 @@ For the steps, see [Flag an Item](../../how-to/annotations/annotate-items.md#fla
 
 Each reviewer can submit only one annotation per item.
 When you open an item you've already annotated, you see the item content and the annotations list without the submission form.
-To change your answers, see [Annotate or Edit a Single Item](../../how-to/annotations/annotate-items.md#annotate-or-edit-a-single-item).
+To edit your annotation, see [Annotate or Edit a Single Item](../../how-to/annotations/annotate-items.md#annotate-or-edit-a-single-item).
 
 If the queue has assignees and you are not one of them, you also see the annotations list instead of the form.
 You can read the item and its annotations, but you can't submit one.

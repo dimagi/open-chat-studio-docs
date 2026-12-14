@@ -55,7 +55,7 @@ When a run completes, the run page shows:
 - **Results**: the number of scored dataset items.
 - **Failed messages**: shown only when some dataset items failed. See [Failed messages](#failed-messages).
 - **Cost** and token count, and **Duration**. Cost shows **Not recorded** when no usage was recorded for the run.
-- Aggregate statistics for each evaluator output field.
+- **Aggregates**: the aggregate scores for each evaluator output field, such as the mean or the share of each choice.
 
 The results table has one row per dataset item, with a column for each evaluator output field.
 Use the filter pills above the table to show only the dataset items with a particular output value.
