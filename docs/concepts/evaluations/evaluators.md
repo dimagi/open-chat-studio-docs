@@ -89,6 +89,7 @@ See [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output
 See [Tag Rules](./tag_rules.md) to automatically tag sessions or messages based on these output values.
 
 To compare the evaluator's scores with human annotations, see [Use the same criteria for both](./concordance.md#use-the-same-criteria-for-both).
+Only choice and binary fields can be compared.
 
 ### Python evaluator
 
