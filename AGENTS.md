@@ -20,14 +20,14 @@ Do **not** invoke `mkdocs` directly — the project uses Zensical, which reads `
 - `docs/` — All site content (markdown). Navigation declared in `mkdocs.yml`.
 - `mkdocs.yml` — Site config (theme, plugins, nav). Zensical-compatible MkDocs format.
 - `overrides/` — Theme template overrides (Material for MkDocs).
-- `src/ocs_docs/openapi_to_docs.py` — Converts the OCS OpenAPI schema into markdown under `docs/api/`. Run by the `update-api-docs` workflow; `docs/api/` is generated — do not hand-edit.
+- `src/ocs_docs/openapi_to_docs.py` — Converts the OCS OpenAPI schema into markdown under `docs/api/`. Run by the `update-api-docs` workflow; `docs/api/<version>/` is generated — do not hand-edit.
 - `src/python_node/` — Source for Python-node API reference (rendered via `mkdocstrings`).
 - `scripts/update_confluence_release.py` — Publishes release rows to a Confluence page (used by the `update-confluence` workflow).
 - `.github/workflows/` — For CI/CD and AI assisted development.
 
 ## Page-Type Conventions Summary
 
-Each top-level docs folder has a strict content contract — keep content in the right place:
+Each top-level docs folder has a content contract. Include what is relevant to the topic, and keep excluded content out of the folder:
 
 | Folder           | Audience                               | Contains                                |
 |------------------|----------------------------------------|-----------------------------------------|
@@ -36,7 +36,7 @@ Each top-level docs folder has a strict content contract — keep content in the
 | `concepts/`      | End users, advanced users, developers  | "What" and "why" explanations           |
 | `tech-hub/`      | Advanced users, developers             | API, reference lists, code/API config   |
 | `chat_widget/`   | Developers                             | Widget-only reference and integration   |
-| `api/`           | Developers                             | Generated API reference                 |
+| `api/`           | Developers                             | Generated reference, a few guides       |
 
 See full guidelines: `.claude/checklists/page-type-contract.md`.
 
@@ -84,7 +84,7 @@ Use `/create-release <tag> <title>` to draft a GitHub release from the diff of `
 ## Gotchas
 
 - `strict: true` in `mkdocs.yml` makes `zensical build` fail on broken internal links without needing `--strict`, so a plain local build matches CI. `serve` still only *warns* (it keeps serving so the dev loop isn't broken) — watch its console output, or run a build before pushing if you've added cross-references.
-- `docs/api/` is regenerated from OpenAPI by the `update-api-docs` workflow. Don't hand-edit.
+- `docs/api/<version>/` and the versions list in `docs/api/index.md` are regenerated from OpenAPI by the `update-api-docs` workflow. Don't hand-edit them.
 - The generated `update-api-docs` PR can merge without a review: `auto-merge-api-docs.yml` merges it when it only changes `docs/api/` and `Build docs` passes. It is a dry run until the `AUTO_MERGE_API_DOCS` repository variable is `enabled`. Pushing to that branch by hand takes the PR out of auto-merge.
 - `uv` self-ignores `.venv/` and `.cache/` by dropping `.gitignore` files inside them, so the repo `.gitignore` doesn't need entries for those.
 - Markdown linting runs on `markdownlint-cli2`, not classic `markdownlint-cli`. Rules live in `.markdownlint.yaml`, cli2 settings (including `ignores`) in `.markdownlint-cli2.yaml`.
