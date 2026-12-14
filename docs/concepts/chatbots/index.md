@@ -15,57 +15,28 @@ Use the resources below to learn how to create a chatbot and how its pipeline wo
 - :material-chat-question:{ .lg .middle } [__What is a Pipeline?__](../pipelines/index.md#what-is-a-pipeline)
 - :material-whatsapp:{ .lg .middle } [__Deploying your chatbot__](../../how-to/channels/deploy_to_different_channels.md)
 
+## Explore by topic
+
+[Behavior & Content](behavior_and_content/index.md)
+:   Go here to give your chatbot information to draw on, let it take actions, or make things happen automatically.
+
+[Management & Monitoring](management_and_monitoring/index.md)
+:   Go here before you publish your chatbot, or when you need to investigate a problem.
+
+[Participants & Conversations](../conversations/index.md)
+:   Go here to understand what OCS records about the people who chat with your chatbot and how you organize it.
+
 ## Chatbot settings
 
-Each chatbot has a **Settings** tab with options that apply to the whole chatbot.
-These are separate from the settings on individual [pipeline nodes](../pipelines/nodes.md).
-Settings changes reach participants on the published chatbot after you [publish a new version](../versioning.md).
-For step-by-step instructions, see [Configure Chatbot Settings](../../how-to/configure_chatbot_settings.md).
+Settings on the chatbot's **Settings** tab apply to the whole chatbot, not to a single [pipeline node](../pipelines/nodes.md).
+Use them to:
 
-### Speech
-
-Speech settings let the chatbot reply with voice messages on channels that support voice.
-
-- **Provider** is the team's [speech provider](../team/speech_providers.md) used to create audio.
-- **Synthetic Voice** is the voice used for replies, chosen from the selected provider's voices.
-- **Response Type** controls when the chatbot replies with voice: always, never, or only when the participant sends a voice note (**Reciprocal**).
-- **Echo Transcript** sends the participant the text transcribed from their voice note.
-
-See [Set up voice replies](../../how-to/configure_chatbot_settings.md#set-up-voice-replies).
-
-### Tracing
-
-**Trace Provider** sends the chatbot's traces to an external service such as Langfuse.
-**Sample Rate** sets the fraction of conversation turns sent to that provider.
-See [Tracing](../tracing.md) and [Configure Langfuse Trace Sampling](../../how-to/configure_langfuse_trace_sampling.md).
-
-### Consent
-
-**Conversational Consent** asks for consent inside the chat.
-Turn it on for channels other than web chat, such as WhatsApp or Telegram.
-**Consent Form** is the form shown to participants before they chat.
-See [Consent Forms](../consent.md).
-
-### Seed message
-
-A seed message is sent to the chatbot when a new web chat session starts, so the chatbot speaks first.
-See [Set a seed message](../../how-to/configure_chatbot_settings.md#set-a-seed-message).
-
-### Unavailable message
-
-The unavailable message is sent after the default error reply when the chatbot cannot reply, for example when its LLM provider is down.
-See [Set an unavailable message](../../how-to/configure_chatbot_settings.md#set-an-unavailable-message).
-
-### File uploads
-
-When file uploads are enabled, participants can attach files to their messages for the chatbot to process.
-See [Reading participant-uploaded files](../../how-to/workflow_cookbook.md#reading-participant-uploaded-files).
-
-### Archive
-
-Archiving retires a chatbot without deleting it and releases its channel identifiers for other chatbots.
-You can un-archive it later.
-See [Archive and un-archive a chatbot](../../how-to/configure_chatbot_settings.md#archive-and-un-archive-a-chatbot).
+- [Reply with voice messages](../../how-to/configure_chatbot_settings.md#set-up-voice-replies), for participants who prefer listening to reading.
+- [Tell participants what to do](../../how-to/configure_chatbot_settings.md#set-an-unavailable-message) when the chatbot can't reply.
+- [Ask for consent](../conversations/consent.md) before participants chat.
+- [Accept files](../../how-to/workflow_cookbook.md#reading-participant-uploaded-files) from web chat participants.
+- [Send traces](../tracing.md) to an external service to investigate problems.
+- [Archive the chatbot](../../how-to/configure_chatbot_settings.md#archive-and-un-archive-a-chatbot) when you no longer need it.
 
 ## See also
 

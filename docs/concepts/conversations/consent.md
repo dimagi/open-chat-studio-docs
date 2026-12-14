@@ -10,6 +10,7 @@ Consent forms are displayed to participants before they start interacting with t
 
 A default consent form is created for each team.
 You can customize this default form or create new forms by navigating to the **Consent Forms** section of Open Chat Studio.
+To use a form, select it on the chatbot's **Settings** tab.
 
 ## Consent forms and published versions
 
@@ -34,7 +35,6 @@ Some common elements you may want to include in a consent form are:
 
 ## See also
 
-- [Chatbot settings](chatbots/index.md#consent) — where to select a consent form and turn on conversational consent
 - [Versioning](../versioning.md)
 - [Channels](../channels.md)
 - [Session Status](session_status.md)
