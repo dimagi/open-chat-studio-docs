@@ -1,8 +1,7 @@
 # Create an Annotation Queue and Add Sessions
 
-This guide shows how to set up an annotation queue and fill it with the sessions you want reviewed.
-
-To understand what queues, schema fields and reviews are before you start, read the [Annotations overview](../../concepts/annotations/index.md) and [Annotation Queues](../../concepts/annotations/queues.md).
+Set up an annotation queue and fill it with the sessions you want reviewed.
+For what queues, schema fields and reviews are, see the [Annotations overview](../../concepts/annotations/index.md) and [Annotation Queues](../../concepts/annotations/queues.md).
 
 ## Prerequisites
 
@@ -72,3 +71,9 @@ Use this method to add a single session while you are reading it.
 - The queue detail page shows the items you added, all with the status **Pending**.
 - Assignees can click **Start Annotating**. See [Annotate Queue Items](annotate-items.md).
 - To change the queue later, remove sessions or delete it, see [Manage an Annotation Queue](manage-a-queue.md).
+
+## See also
+
+- [Annotation Queues](../../concepts/annotations/queues.md): settings, field types and assignees.
+- [Compare an LLM Judge to Human Annotations](../evaluations/compare-judge-to-human.md): use a queue to check an evaluator.
+- [Find and Review Sessions](../sessions/find_and_review_sessions.md): filter the sessions to add.

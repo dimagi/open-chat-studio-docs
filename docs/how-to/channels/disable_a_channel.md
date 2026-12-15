@@ -6,10 +6,13 @@ To disable a channel:
 
 1. Navigate to the **Chatbot** the channel is linked to.
 2. Open the channel from the list and switch off **Enabled**.
-3. Optionally, enter a **Disabled message** — a static reply sent to any participant who messages the channel, or tries to start a chat on it, while it's off. The field appears once **Enabled** is switched off. Leave it blank to keep the channel silent instead.
+3. Optionally, enter a **Disabled message**.
+   This is a static reply sent to any participant who messages the channel, or tries to start a chat on it, while it is off.
+   The field appears once **Enabled** is switched off.
+   Leave it blank to keep the channel silent.
 4. Click **Save**.
 
-Disabled channels are highlighted in the chatbot's channel list, so you can see at a glance which ones are off.
+The chatbot's channel list highlights disabled channels.
 
 ## What participants and admins see
 
@@ -45,8 +48,10 @@ Nothing that happened while the channel was off is replayed:
 - Scheduled and event messages that came due were **skipped, not queued**. Each one still counts as a trigger, so a schedule with a fixed number of repeats has fewer left, and one that reached its last repeat while disabled is marked complete without ever having sent.
 
 ## See also
-- [Channels][disabling-concept] — what disabling does and why you might use it
-- [Deploying your chatbot to different channels][deploy]
+
+- [Channels][disabling-concept]: what disabling does and why you might use it
+- [Deploy your chatbot to different channels][deploy]
+- [Public link channel][public-link]
 
 [disabling-concept]: ../../concepts/channels.md#disabling-a-channel
 [deploy]: ./deploy_to_different_channels.md

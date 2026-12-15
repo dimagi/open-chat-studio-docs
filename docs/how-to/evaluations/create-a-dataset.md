@@ -2,20 +2,21 @@
 
 A dataset is a collection of test cases that an evaluation scores, so the cases you choose decide what it checks.
 Each test case is called a **[dataset item](../../concepts/evaluations/dataset.md)**.
-This guide explains how to create a dataset and add items to it.
+This guide covers creating a dataset and adding items to it.
 
 Before you start, read [Evaluation Datasets](../../concepts/evaluations/dataset.md) to understand evaluation levels and which creation mode to use.
 
 ## Prerequisites
 
 - A team with at least one chatbot.
-- Permission to create datasets. Datasets are created from **Evaluations** > **Datasets** in the left navigation.
+- Datasets are created from **Evaluations** > **Datasets** in the left navigation.
 
 ## Create a dataset
 
 1. Click the **Add new** button to open the create dataset form.
 2. Enter a name for the dataset.
-3. Choose the **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**: **Message level** or **Session level**. You can't change this later, and it decides which creation modes you can use.
+3. Choose the **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**: **Message level** or **Session level**.
+   You cannot change this later, and it decides which creation modes you can use.
 4. Choose a **Dataset creation mode** and follow the steps for that mode below.
 5. Click **Create Dataset**.
 

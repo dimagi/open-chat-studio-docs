@@ -1,6 +1,6 @@
 # Annotate Queue Items
 
-This guide shows how to work through an annotation queue as a reviewer: submit annotations, edit them, skip items, flag items and resolve items that reviewers disagree on.
+Work through an annotation queue as a reviewer: submit and edit annotations, skip or flag items, and resolve items that reviewers disagree on.
 For the bigger picture, see the [Annotations overview](../../concepts/annotations/index.md).
 
 ## Prerequisites
@@ -60,7 +60,7 @@ Because items are served oldest first, it opens again after you submit the next 
 
 ## Flag an Item
 
-Flag an item when something prevents you from annotating it, such as missing content, a corrupted session, or content that needs an admin to review.
+Flag an item when something prevents you from annotating it, such as missing content, a corrupted session, or content that needs a team member to review.
 
 1. Click **Flag** on the annotation form.
 2. Optionally, enter a reason.
@@ -96,4 +96,5 @@ To undo the choice, click **Clear authoritative**.
 ## See also
 
 - To analyse the results outside OCS, see [Export Annotations](export-annotations.md).
+- To compare reviewers with an LLM judge, see [Compare an LLM Judge to Human Annotations](../evaluations/compare-judge-to-human.md).
 - To unflag items, change reviewers or edit the queue, see [Manage an Annotation Queue](manage-a-queue.md).

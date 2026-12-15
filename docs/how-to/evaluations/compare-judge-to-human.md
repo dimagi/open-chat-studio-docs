@@ -1,6 +1,6 @@
 # Compare an LLM Judge to Human Annotations
 
-This guide shows you how to use the **[Concordance](../../concepts/evaluations/concordance.md)** page to compare an evaluation's [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with a human [annotation queue](../../concepts/annotations/queues.md).
+Use the **[Concordance](../../concepts/evaluations/concordance.md)** page to compare an evaluation's [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with a human [annotation queue](../../concepts/annotations/queues.md).
 The page lists the judge's score and the reviewer's score for each session on a field they share.
 It shows how often the two agree and links to the sessions where they differ.
 

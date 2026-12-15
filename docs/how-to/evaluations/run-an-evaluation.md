@@ -1,6 +1,7 @@
 # Run an Evaluation
 
-This guide shows you how to create an evaluation, run it, and read the results. An evaluation combines a [dataset](../../concepts/evaluations/dataset.md) with one or more [evaluators](../../concepts/evaluations/evaluators.md). Each run scores the dataset and records the results.
+Create an evaluation, run it, and read the results.
+An evaluation combines a [dataset](../../concepts/evaluations/dataset.md) with one or more [evaluators](../../concepts/evaluations/evaluators.md). Each run scores the dataset and records the results.
 
 ```mermaid
 flowchart LR
@@ -86,7 +87,8 @@ The **Evaluation Runs** page also shows **Trends** across runs and your **Spend*
 
 ## Download results
 
-Click **Download results** on a run page to download that run, or **Download Latest Results** on the runs page for the evaluation's latest results. Large files are prepared in the background and a download link appears when ready.
+Click **Download results** on a run page to download that run, or **Download Latest Results** on the runs page for the latest results.
+OCS prepares large files in the background and shows a download link when they are ready.
 
 The downloaded file has an **Applied Tags** column, which lists the tags that [tag rules](add-tag-rules.md) applied to each dataset item.
 The run page does not show tags.
@@ -121,7 +123,7 @@ For thresholds, notifications and the CSV error column, see [Failed messages](..
 - **Delete** removes the evaluation with all of its runs and results.
 
 !!! warning "Both actions are permanent"
-    [Download the results](#download-results) you need first. Each button appears only for users with the matching delete permission.
+    [Download the results](#download-results) you need first.
 
 Neither action works while a run is pending or processing. Wait for the run to finish, then try again.
 
@@ -129,3 +131,10 @@ Neither action works while a run is pending or processing. Wait for the run to f
 
 - **An evaluator is missing when creating the evaluation.** Its **Evaluation mode** does not match the dataset's [evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels), or it is [archived](../../concepts/evaluations/evaluators.md#archiving-evaluators).
 - **Run Evaluation shows an error.** The evaluation has no evaluators, or all of them are archived.
+
+## See also
+
+- [Create a dataset](create-a-dataset.md)
+- [Add tag rules](add-tag-rules.md)
+- [Compare a judge to human reviewers](compare-judge-to-human.md)
+- [Evaluations concepts](../../concepts/evaluations/index.md)

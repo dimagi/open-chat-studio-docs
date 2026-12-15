@@ -1,6 +1,6 @@
 # Add Tag Rules
 
-This guide shows you how to add [tag rules](../../concepts/evaluations/tag_rules.md) to an LLM evaluator.
+Add [tag rules](../../concepts/evaluations/tag_rules.md) to an LLM evaluator.
 A tag rule tags a message or session automatically when an evaluator output meets a condition.
 You can then find the sessions or messages that need attention without reading every result.
 
@@ -14,7 +14,6 @@ A rule that tags every `no` session as `goal-not-met` lets your team find those 
   See [Tag Rules](../../concepts/evaluations/tag_rules.md) for why.
 - An [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with at least one field in its [output schema](../../concepts/evaluations/evaluators.md#output-schema).
   Python evaluators do not support tag rules.
-- Permission to change evaluators.
 
 ## Add a rule
 

@@ -8,7 +8,7 @@ When creating an email channel, the form has the following fields:
 
 - **Email address**: The inbound address that participants send messages to. Incoming emails addressed to this value are routed to this chatbot.
 - **From address**: The address that appears in the "From" field of outgoing replies.
-- **Default channel**: When enabled, this channel acts as the fallback for inbound emails that do not match any other configured email address in your team.
+- **Default channel**: When enabled, this channel receives inbound emails that match no other email address configured in your team.
 
 !!! info "Note"
     Only one email channel per team can be set as the default.
@@ -27,7 +27,11 @@ Replying to a chatbot email continues the same conversation session. Sending a f
 
 ## Customizing the outbound subject
 
-When the chatbot starts a new email thread (for example, via the [Trigger bot Message](https://www.openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) API), the subject line defaults to "New message". To override this, set an `email_subject` value in [session state](../../concepts/pipelines/state.md#session-state) before the email is sent — for example from a pipeline's Python node, or via the `session_data` parameter when triggering the chatbot. Inbound reply threads always reuse the subject of the original email and are unaffected by this value.
+When the chatbot starts a new email thread, the subject line defaults to "New message".
+This happens, for example, when you use the [Trigger bot Message](https://www.openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) API.
+To override the subject, set `email_subject` in [session state](../../concepts/pipelines/state.md#session-state) before the email is sent.
+You can set it from a pipeline's Python node, or with the `session_data` parameter when triggering the chatbot.
+Reply threads always reuse the original subject, so this value does not affect them.
 
 ## File attachments
 
@@ -35,7 +39,9 @@ The email channel supports bidirectional file attachments. For a comparison of f
 
 ### Inbound attachments (participant to chatbot)
 
-When a participant emails files to the chatbot, each attachment is saved and made available to the LLM or pipeline as a file record. Attachments behave like files uploaded through any other channel: they appear in the `attachments` list in the pipeline's [temporary state](../../tech-hub/python_node_state_and_attachments.md#attachments) and are passed to the LLM for processing.
+Each file a participant emails to the chatbot is saved and made available to the LLM or pipeline as a file record.
+Attachments behave like files uploaded through any other channel.
+They appear in the `attachments` list in the pipeline's [temporary state](../../tech-hub/python_node_state_and_attachments.md#attachments) and are passed to the LLM.
 
 The following attachments are rejected automatically:
 
@@ -45,15 +51,20 @@ The following attachments are rejected automatically:
 | Executable file type (e.g. `.exe`, `.sh`), including Windows executables renamed to another extension | Bracketed note in the message text |
 | Content-type mismatch (declared MIME type does not match actual file bytes) | Bracketed note in the message text |
 
-Rejection notes are inserted inline into the participants's message so the chatbot can read them and explain the problem to the participant in its reply.
+Rejection notes are inserted into the participant's message, so the chatbot can explain the problem in its reply.
 
 ### Outbound attachments (chatbot to participant)
 
-Files produced by the pipeline are sent as MIME attachments in the same threaded reply as the chatbot's text response. From a Python node, call `add_file_attachment()` to attach a file — see the [Python Node documentation](../../tech-hub/python_node.md#python_node.add_file_attachment) for the full API reference and example.
+Files produced by the pipeline are sent as MIME attachments in the same threaded reply as the chatbot's text.
+To attach a file from a Python node, call `add_file_attachment()`.
+See the [Python Node documentation](../../tech-hub/python_node.md#python_node.add_file_attachment) for the API reference.
 
-If a pipeline-produced file cannot be sent as an attachment (for example, it exceeds the size limit or is a denylisted type), the email body will contain an inline download link for that file instead.
+If a file cannot be sent as an attachment, the email body contains a download link for it instead.
+This happens when the file exceeds the size limit or is a denylisted type.
 
 ## See also
 
 - [Deploy your chatbot to different channels](deploy_to_different_channels.md)
 - [Python Node documentation](../../tech-hub/python_node.md)
+- [Channels concept](../../concepts/channels.md)
+- [Disable a channel](disable_a_channel.md)
