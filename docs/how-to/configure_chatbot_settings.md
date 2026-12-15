@@ -1,43 +1,81 @@
 # Configure Chatbot Settings
 
-This guide covers the chatbot settings that take more than one step to configure.
-For what the settings are used for, see [Chatbot settings](../concepts/chatbots/index.md#chatbot-settings).
+This guide covers the settings on a chatbot's **Settings** tab: voice replies, tracing, consent, the seed message, the unavailable message, and file uploads.
+These settings apply to the whole chatbot, not to a single [pipeline node](../concepts/pipelines/nodes.md).
 
 The **Settings** tab is on the chatbot's page, next to **Sessions**, **Versions** and **Events**.
-It is not the same as the **Advanced** settings on a [pipeline node](../concepts/pipelines/nodes.md).
 
 ## Prerequisites
 
 - For voice replies, your team has a [speech provider](../concepts/team/integrations/speech_providers.md) set up.
+- For tracing, your team has a [tracing provider](../concepts/team/integrations/index.md) set up.
+- For consent, your team has a [consent form](../concepts/conversations/consent.md).
 
 ## Edit the settings
 
 1. Open the chatbot.
 2. Select the **Settings** tab.
-3. Click **Edit**.
+3. Click **Edit** button.
 4. Change the fields you need, then save.
 
-Settings changes apply to the unreleased version.
+Settings changes apply to the [unreleased version](../concepts/versioning.md#terminology).
 They reach participants on the published chatbot after you [publish a new version](../tutorials/versioning_steps.md).
 
 ## Set up voice replies
 
-Voice replies work on channels with voice support: Telegram, WhatsApp and Facebook Messenger.
+Voice replies work on Telegram, and on WhatsApp and Facebook Messenger when the channel's messaging provider supports voice.
+The chatbot sends a voice reply only when a synthetic voice is selected.
 
 1. Open the **Settings** tab and click **Edit**.
 2. Under **Speech**, select a **Speech Provider**.
-3. Select a **Synthetic Voice**.
-   The list shows only the voices of the selected provider.
+3. Select a **Synthetic voice**.
+   The list fills with the voices that work with the selected provider.
 4. Set **Response Provider**:
     - **Always**: every reply is sent as a voice message.
     - **Reciprocal**: the chatbot replies with voice only when the participant sends a voice note.
     - **Never**: every reply is sent as text.
-5. Optionally, select **Echo Transcript**.
-   The chatbot then sends the participant the text it transcribed from their voice note, before its reply.
+5. Optionally, clear **Echo transcript**, which is on by default.
+   When it is on, the chatbot sends the participant the text it transcribed from their voice note.
 6. Save, then publish a new version.
 
 A participant who sends a voice note on WhatsApp gets a voice reply in the selected voice when **Response Provider** is **Reciprocal**.
 If they type a message, they get a text reply.
+
+## Send traces to an external service
+
+1. Open the **Settings** tab and click **Edit**.
+2. Under **Tracing**, select a **Trace provider**.
+3. Optionally, set **Trace sample rate** to send only a share of conversation turns.
+   Leave it blank to use the provider's rate.
+4. Save, then publish a new version.
+
+See [Configure Langfuse Trace Sampling](configure_langfuse_trace_sampling.md) for how sampling works.
+
+## Ask for consent
+
+On web chat, participants see the consent form before they start.
+On other channels, such as Telegram and WhatsApp, the chatbot sends the form in the chat and waits for the participant to agree.
+
+1. Open the **Settings** tab and click **Edit**.
+2. Under **Consent**, select a **Consent form**.
+3. For channels other than web chat, select **Conversational consent enabled**.
+4. Set a seed message, as described in the next section.
+5. Save, then publish a new version.
+
+Without a seed message, the chatbot sends nothing after the participant agrees, until they write a message.
+The email channel does not support conversational consent.
+
+## Set a seed message
+
+The seed message is sent to the chatbot as the first message of every new conversation, so the chatbot opens the conversation.
+For example, set it to "Introduce yourself and ask how you can help".
+
+1. Open the **Settings** tab and click **Edit**.
+2. In **Seed message**, enter the text.
+3. Save, then publish a new version.
+
+When conversational consent is on, the seed message is sent after the participant agrees.
+If the participant had already written a message, the chatbot answers that message instead.
 
 ## Set an unavailable message
 
@@ -45,52 +83,32 @@ Sometimes a chatbot cannot reply, for example when its LLM provider is down or r
 Participants then get a default error reply: "Sorry, something went wrong while processing your message. Please try again later".
 
 1. Open the **Settings** tab and click **Edit**.
-2. In **Unavailable Message**, enter the text to send after the default error reply.
+2. In **Unavailable message**, enter the text to send after the default error reply.
    For example, say when to try again or give another way to get help.
 3. Save, then publish a new version.
 
 The message is sent on every channel.
 Errors the participant can fix, such as an unsupported file type, keep their own message.
 
-## Archive and un-archive a chatbot
+## Accept file uploads
 
-Archive a chatbot to retire it without losing it.
+File uploads let web chat participants attach files to their messages.
 
-1. Open the chatbot and select the **Settings** tab.
-2. Click **Archive** and confirm.
+1. Open the **Settings** tab and click **Edit**.
+2. Under **Web Chat Features**, select **File uploads enabled**.
+3. Save, then publish a new version.
 
-Archiving does the following:
-
-- It releases the chatbot's channel identifiers, such as a Telegram bot token, so another chatbot can use them.
-- It deletes the chatbot's scheduled messages.
-- It archives the chatbot's pipeline, unless another live chatbot uses it or a static trigger starts it.
-  The pipeline builder of an archived chatbot opens read-only.
-
-To bring the chatbot back:
-
-1. Open the archived chatbot.
-   The **Archived** badge appears on its page.
-2. Select the **Settings** tab and click **Un-archive**.
-3. Optionally, select the checkbox to reconnect the chatbot's channels.
-   The checkbox is off by default.
-4. Confirm.
-
-The chatbot, all its versions and its pipeline are restored.
-Scheduled messages deleted at archive time are not restored.
-
-When you reconnect channels, OCS skips any channel whose identifier another chatbot now uses, and names each skipped channel in a warning.
-It always skips Slack channels.
-To reconnect a skipped channel, free its identifier on the other chatbot if needed, then [add the channel again](channels/deploy_to_different_channels.md).
+See [Reading participant-uploaded files](workflow_cookbook.md#reading-participant-uploaded-files) for how to use the files in a pipeline.
 
 ## Common issues
 
-- **No voices are listed.** Your team has no speech provider, or no **Speech Provider** is selected yet.
 - **A setting change doesn't reach participants.** Publish a new version of the chatbot.
-- **A channel is still disconnected after un-archiving.** You did not select the checkbox, another chatbot uses the identifier, or it is a Slack channel.
 
 ## See also
 
+- [Archive and Un-archive a Chatbot](archive_a_chatbot.md)
 - [Chatbots](../concepts/chatbots/index.md)
+- [Tracing](../concepts/tracing.md)
 - [Speech Service Providers](../concepts/team/integrations/speech_providers.md)
 - [Consent Forms](../concepts/conversations/consent.md)
 - [Configure Langfuse Trace Sampling](configure_langfuse_trace_sampling.md)

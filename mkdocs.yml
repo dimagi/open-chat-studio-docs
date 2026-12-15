@@ -123,6 +123,7 @@ nav:
     - FAQ: how-to/faq.md
     - Building Chatbots:
       - Configure Chatbot Settings: how-to/configure_chatbot_settings.md
+      - Archive and Un-archive a Chatbot: how-to/archive_a_chatbot.md
       - Choose an LLM Model: how-to/choose_llm_model.md
       - Adjust LLM Node Model Parameters: how-to/adjust_llm_node_model_parameters.md
       - Search and Get Prompt Help in the Pipeline Editor: how-to/pipeline_editor_search_and_prompt_help.md

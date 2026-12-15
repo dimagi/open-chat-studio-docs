@@ -150,7 +150,7 @@ See [Disable a channel](../how-to/channels/disable_a_channel.md) for how to turn
 ## Archiving a chatbot
 
 Archiving a chatbot releases the identifiers that connect it to its channels, such as a Telegram bot token, so another chatbot can use them.
-See [Archive and un-archive a chatbot](../how-to/configure_chatbot_settings.md#archive-and-un-archive-a-chatbot) for the steps and for how channels are reconnected.
+See [Archive and Un-archive a Chatbot](../how-to/archive_a_chatbot.md) for the steps and for how channels are reconnected.
 
 ## See also
 
