@@ -9,13 +9,12 @@ The **Settings** tab is on the chatbot's page, next to **Sessions**, **Versions*
 
 - For voice replies, your team has a [speech provider](../concepts/team/integrations/speech_providers.md) set up.
 - For tracing, your team has a [tracing provider](../concepts/team/integrations/index.md) set up.
-- For consent, your team has a [consent form](../concepts/conversations/consent.md).
 
 ## Edit the settings
 
 1. Open the chatbot.
 2. Select the **Settings** tab.
-3. Click **Edit** button.
+3. Click **Edit**.
 4. Change the fields you need, then save.
 
 Settings changes apply to the [unreleased version](../concepts/versioning.md#terminology).
@@ -50,6 +49,7 @@ If they type a message, they get a text reply.
 4. Save, then publish a new version.
 
 See [Configure Langfuse Trace Sampling](configure_langfuse_trace_sampling.md) for how sampling works.
+Builtin [tracing](../concepts/tracing.md) records every turn without a provider.
 
 ## Ask for consent
 

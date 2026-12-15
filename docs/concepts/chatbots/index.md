@@ -14,11 +14,10 @@ flowchart LR
     end
 ```
 
-A chatbot is built from a pipeline, a chain of nodes that each do one job, such as calling an LLM or running code.
+A chatbot is built from a pipeline, a connected set of nodes that each do one job, such as calling an LLM or running code.
 A participant sends a message on a channel, the message passes through the pipeline, and the reply goes back through the same channel.
 
 ## Creating a Chatbot
-Every chatbot in Open Chat Studio is configured using a visual workflow called a [**Pipeline**](../pipelines/index.md).
 
 Use the resources below to learn how to create a chatbot and how its pipeline works:
 

@@ -5,25 +5,28 @@ Consent forms are displayed to participants before they start interacting with t
 
 ![Example of how a consent form is displayed on the web](../../assets/images/consent_web.webp)
 
-!!! info "Using consent forms on WhatsApp, Telegram and other channels"
-    If you deploy your chatbot on WhatsApp, Telegram, or any [channel](../channels.md) other than Web, enable the **Conversational Consent** option to include a consent form.
-
 ```mermaid
 flowchart TD
     start(["Participant starts a chat"]) --> channel{"Which channel?"}
-    channel -->|"Web"| page["The consent form is shown on a page"]
-    channel -->|"Telegram, WhatsApp and other channels"| chat["The chatbot sends the form in the chat<br/>(Conversational Consent enabled)"]
+    channel -->|"Web and chat widget"| page["The participant sees the consent form"]
+    channel -->|"All other channels"| chat["The chatbot sends the form in the chat<br/>(Conversational Consent enabled)"]
     page --> agree["Participant agrees"]
     chat --> agree
     agree --> begin(["The conversation begins"])
 ```
 
-On channels other than Web, the chatbot needs a seed message so it has something to say once the participant agrees.
+On all other channels, the chatbot needs a seed message so it has something to say once the participant agrees.
 The email channel does not support conversational consent.
 
-A default consent form is created for each team.
-You can customize this default form or create new forms by navigating to the **Consent Forms** section of Open Chat Studio.
-To use a form, select it on the chatbot's **Settings** tab.
+## The default consent form
+
+Each team gets a consent form named **Default Consent** when the team is created.
+It appears in the **Consent form** list on the chatbot's **Settings** tab, along with the other forms your team has created.
+You can edit it, but you cannot delete it.
+When you archive another consent form, the chatbots that used it switch to **Default Consent**.
+
+To add your own forms, go to the **Consent Forms** section of Open Chat Studio.
+To use a form, select it in **Consent form** on the chatbot's **Settings** tab.
 
 ## Consent forms and published versions
 
