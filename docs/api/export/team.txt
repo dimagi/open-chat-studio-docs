@@ -1201,6 +1201,7 @@ CustomActionOperationDetail:
   - updated_at: string (required)
   - operation_id: string (required)
   - _operation_schema: Unknown
+  - is_archived: boolean
   - working_version: integer
   - node: integer
   - custom_action: integer (required)
