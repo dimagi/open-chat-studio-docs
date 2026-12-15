@@ -1,4 +1,4 @@
-# Deploy Your Chatbot to Email
+# Deploy your chatbot to email
 
 The email channel lets participants interact with your chatbot by sending and receiving emails.
 Use it when participants prefer email, or need to send files such as documents.

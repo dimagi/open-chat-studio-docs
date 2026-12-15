@@ -1,4 +1,4 @@
-# Set Up WhatsApp with Turn.io
+# Set up WhatsApp with Turn.io
 
 Connect a WhatsApp number to Open Chat Studio (OCS) with **Turn.io**, and optionally secure the webhook with a signing secret.
 Turn.io is an alternative to Twilio or [Meta Cloud API](whatsapp_meta_cloud_api.md) as your WhatsApp provider.
@@ -9,7 +9,7 @@ A webhook is the URL where Turn.io sends participants' messages to OCS.
 - A Turn.io account with an approved WhatsApp number.
 - Your Turn.io **Auth Token**.
 
-## 1. Add Your Provider to OCS
+## 1. Add your provider to OCS
 
 1. Navigate to your **Team Settings → [Integrations](../../concepts/team/integrations/index.md)** in OCS.
 2. Click **Add integration**, then choose **Turn.io** from the **Messaging** group.
@@ -22,12 +22,12 @@ A webhook is the URL where Turn.io sends participants' messages to OCS.
 
 The provider is now available to use when creating channels.
 
-## 2. Create a WhatsApp Channel
+## 2. Create a WhatsApp channel
 
 Follow the [channel deployment steps](deploy_to_different_channels.md) to link a WhatsApp channel to your chatbot.
 Select the Turn.io provider you just created.
 
-## 3. Configure the Webhook in Turn.io
+## 3. Configure the webhook in Turn.io
 
 Turn.io does not configure webhooks automatically, so do this step by hand.
 
@@ -45,7 +45,7 @@ Turn.io does not configure webhooks automatically, so do this step by hand.
 Your WhatsApp channel now works.
 The next step is optional and adds signature verification.
 
-## 4. Secure the Webhook with a Signing Secret (Optional)
+## 4. Secure the webhook with a signing secret (optional)
 
 By default, OCS accepts any request sent to a Turn.io webhook URL without checking its source.
 A signing secret lets OCS verify that inbound requests came from Turn.io.

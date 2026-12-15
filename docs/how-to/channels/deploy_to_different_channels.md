@@ -16,7 +16,7 @@ To link a channel to your chatbot:
     You may need to [configure a messaging provider][6] for the platform before you can select it from the dropdown.
     Not all channels require a messaging provider.
 
-## Supported Channels
+## Supported channels
 
 - [Web Embedded Widget](#web) — built-in chat interface, no setup required
 - [Public Link](#public-link) — hosted chat page, no embedding required
@@ -36,7 +36,7 @@ The web channel is OCS's built-in chat interface.
 It is enabled by default for every chatbot, so there is no provider to configure and nothing to link.
 To embed it on your own website, use the [chat widget][chat-widget].
 
-## Public Link
+## Public link
 
 A public link gives your chatbot its own hosted chat page.
 Share the link and anyone can chat, with no embedding required.
@@ -139,7 +139,7 @@ The email channel lets participants interact with your chatbot by sending and re
 
 See the [Email channel guide](deploy_email_channel.md) for full setup and configuration details.
 
-## SureAdhere for secure In-App Messaging
+## SureAdhere for secure in-app messaging
 
 1. Enter the **Tenant ID** you received when you set up your SureAdhere account.
 2. After you submit the form, OCS shows a webhook URL.

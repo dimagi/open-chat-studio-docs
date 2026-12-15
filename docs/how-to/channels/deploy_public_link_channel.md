@@ -1,4 +1,4 @@
-# Deploy Your Chatbot with a Public Link
+# Deploy your chatbot with a public link
 
 A public link gives your chatbot a hosted chat page that anyone can open, with no embedding or website required.
 See [Public link](../../concepts/channels.md#public-link) for what it is and what participants see.

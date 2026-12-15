@@ -54,7 +54,7 @@ Without it, broadcasts to participants outside the service window fail to delive
 - [Channels][channels-concept] — what channels are and how disabling one works
 - [Disable a channel][disable]
 - [Deploy your chatbot to different channels][deploy]
-- [Set Up WhatsApp with Meta Cloud API][whatsapp-meta]
+- [Set up WhatsApp with Meta Cloud API][whatsapp-meta]
 
 [deploy]: ./deploy_to_different_channels.md
 [disable]: ./disable_a_channel.md

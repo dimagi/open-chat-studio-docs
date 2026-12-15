@@ -1,4 +1,4 @@
-# Set Up WhatsApp with Meta Cloud API
+# Set up WhatsApp with Meta Cloud API
 
 Connect a WhatsApp number to Open Chat Studio (OCS) with the **Meta Cloud API**.
 This is an alternative to [Twilio or Turn.io](turnio_whatsapp.md) as your WhatsApp provider.
@@ -43,16 +43,16 @@ The following media types are accepted:
 
 ---
 
-## 1. Create a Meta Business Portfolio and Add Your Phone Number
+## 1. Create a Meta Business Portfolio and add your phone number
 
-### Enable Two-Factor Authentication
+### Enable two-factor authentication
 
 Log in to [Meta Business Manager](https://business.facebook.com) and enable two-factor authentication (2FA) in the **Security Center**.
 
 !!! warning "Required step"
     Two-factor authentication must be enabled before you can register a phone number or generate system user access tokens.
 
-### Create a System User and Generate an Access Token
+### Create a system user and generate an access token
 
 Follow the [Meta documentation on admin system users](https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens#admin-system-users) to create a system user and generate an access token.
 
@@ -67,7 +67,7 @@ Copy and securely store the generated token — this is your **System User Acces
     A token can expire after a fixed duration or never.
     Use a non-expiring token in production to avoid service interruptions.
 
-### Add and Register Your Phone Number
+### Add and register your phone number
 
 1. Open **WhatsApp Manager** in your Business Portfolio.
 2. Click **Add Phone Number** and follow the prompts to add your number.
@@ -106,7 +106,7 @@ curl -X POST \
 
 ---
 
-## 2. Create a Meta App with the WhatsApp Use Case
+## 2. Create a Meta App with the WhatsApp use case
 
 1. Follow the [Meta WhatsApp get-started guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) to create a new Meta App.
 2. When prompted to select a use case, choose **WhatsApp**.
@@ -117,7 +117,7 @@ curl -X POST \
 
 ---
 
-## 3. Add Your Provider to OCS
+## 3. Add your provider to OCS
 
 Before connecting OCS to Meta, configure a messaging provider in OCS.
 Gather these values:
@@ -252,7 +252,7 @@ To update the language code:
 
 ---
 
-## 4. Configure the Webhook in Your Meta App
+## 4. Configure the webhook in your Meta App
 
 !!! warning "Order matters"
     Configure the webhook in Meta only after you save the messaging provider in OCS.
@@ -296,7 +296,7 @@ To configure the webhook:
 
 ---
 
-## Test the Channel
+## Test the channel
 
 Once the webhook is verified and subscribed, the provider is ready.
 
