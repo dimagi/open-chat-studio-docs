@@ -1,7 +1,8 @@
 # Set Up WhatsApp with Turn.io
 
 Connect a WhatsApp number to Open Chat Studio (OCS) with **Turn.io**, and optionally secure the webhook with a signing secret.
-Turn.io is an alternative to Twilio or Meta Cloud API as your WhatsApp provider.
+Turn.io is an alternative to Twilio or [Meta Cloud API](whatsapp_meta_cloud_api.md) as your WhatsApp provider.
+A webhook is the URL where Turn.io sends participants' messages to OCS.
 
 ## Prerequisites
 

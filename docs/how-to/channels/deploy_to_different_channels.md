@@ -1,5 +1,9 @@
 # Deploy your chatbot to different channels
 
+A channel is the platform where participants chat with your chatbot, such as Telegram, WhatsApp or Slack.
+Link a channel so participants can reach the chatbot where they already are.
+See [Channels](../../concepts/channels.md) for what each channel offers.
+
 To link a channel to your chatbot:
 
 1. Navigate to the **Chatbot** you want to link to a channel.
@@ -137,7 +141,7 @@ See the [Email channel guide](deploy_email_channel.md) for full setup and config
 
 ## SureAdhere for secure In-App Messaging
 
-1. Enter the Tenant ID you received when you set up your SureAdhere account.
+1. Enter the **Tenant ID** you received when you set up your SureAdhere account.
 2. After you submit the form, OCS shows a webhook URL.
    Copy it.
 3. In your provider's settings, configure the webhook with this URL.
@@ -150,6 +154,7 @@ Use them to integrate with third-party systems or build custom front ends.
 ## See also
 
 - [Disable a channel][disable]
+- [Send a broadcast message](broadcast_message.md)
 - [Messaging providers](../../concepts/team/integrations/messaging_providers.md)
 - [Channels concept](../../concepts/channels.md)
 

@@ -1,6 +1,8 @@
 # Manage an Annotation Queue
 
 Edit a queue, unflag an item, remove a session or delete a queue.
+Use these actions to keep a queue accurate as your review work changes.
+For what queues are, see [Annotation Queues](../../concepts/annotations/queues.md).
 
 ## Prerequisites
 

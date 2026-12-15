@@ -1,6 +1,8 @@
 # Deploy Your Chatbot to Email
 
 The email channel lets participants interact with your chatbot by sending and receiving emails.
+Use it when participants prefer email, or need to send files such as documents.
+See [Channels](../../concepts/channels.md) for how it compares with other channels.
 
 ## Configuration
 

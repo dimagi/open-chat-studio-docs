@@ -1,7 +1,9 @@
 # Set Up WhatsApp with Meta Cloud API
 
 Connect a WhatsApp number to Open Chat Studio (OCS) with the **Meta Cloud API**.
-This is an alternative to Twilio or Turn.io as your WhatsApp provider.
+This is an alternative to [Twilio or Turn.io](turnio_whatsapp.md) as your WhatsApp provider.
+Choose it to connect directly to the WhatsApp Business Platform, with no third-party intermediary.
+A webhook is the URL where WhatsApp sends participants' messages to OCS.
 
 ## Overview
 
@@ -122,7 +124,7 @@ Gather these values:
 
 | Value | Where to find it |
 |---|---|
-| `WhatsApp Business Account ID` | In Business Settings > Accounts > WhatsApp Accounts, select your account and copy the **Account ID** |
+| `WhatsApp Business Account ID` | In **Business Settings** > **Accounts** > **WhatsApp Accounts**, select your account and copy the **Account ID** |
 | `App Secret` | **Meta App** > **App Settings** > **Basic** > **App Secret** |
 | `Webhook Verify Token` | A random string you generate yourself (see note below) |
 | `System User Access Token` | Generated in [Step 1](#create-a-system-user-and-generate-an-access-token) |
@@ -157,8 +159,8 @@ The provider is now available to use when creating channels.
 OCS validates the phone number against your WhatsApp Business Account and stores the phone number ID.
 If validation fails, check that:
 
-- The phone number is registered under the WhatsApp Business Account ID you provided.
-- The System User Access Token has the required permissions.
+- The phone number is registered under the **WhatsApp Business Account ID** you provided.
+- The **System User Access Token** has the required permissions.
 
 ---
 
@@ -316,7 +318,7 @@ Once the webhook is verified and subscribed, the provider is ready.
 
 - In your Meta App dashboard, go to **WhatsApp** > **Configuration** and confirm the `messages` webhook field is subscribed.
 - Check that the phone number entered during channel creation matches exactly the number registered in your WhatsApp Business Account, including the country code.
-- Confirm the System User Access Token has not expired.
+- Confirm the **System User Access Token** has not expired.
 
 ### The `/register` API call returned an authorization error
 
@@ -330,9 +332,9 @@ This is almost always caused by the system user's access token not having permis
 
 ### Phone number validation failed during channel creation
 
-- Verify that the phone number is registered under the WhatsApp Business Account ID you provided.
-- Verify that the System User Access Token has the `whatsapp_business_management` permission.
-- Confirm there are no typos in the Account ID or access token fields.
+- Verify that the phone number is registered under the **WhatsApp Business Account ID** you provided.
+- Verify that the **System User Access Token** has the `whatsapp_business_management` permission.
+- Confirm there are no typos in the **WhatsApp Business Account ID** or **System User Access Token** fields.
 
 ### Messages are delivered but the chatbot does not respond
 
