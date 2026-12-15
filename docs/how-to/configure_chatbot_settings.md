@@ -53,17 +53,12 @@ See [Configure Langfuse Trace Sampling](configure_langfuse_trace_sampling.md) fo
 
 ## Ask for consent
 
-On web chat, participants see the consent form before they start.
-On other channels, such as Telegram and WhatsApp, the chatbot sends the form in the chat and waits for the participant to agree.
+Use a [consent form](../concepts/conversations/consent.md) to tell participants how their data is used before they chat.
 
 1. Open the **Settings** tab and click **Edit**.
 2. Under **Consent**, select a **Consent form**.
-3. For channels other than web chat, select **Conversational consent enabled**.
-4. Set a seed message, as described in the next section.
-5. Save, then publish a new version.
-
-Without a seed message, the chatbot sends nothing after the participant agrees, until they write a message.
-The email channel does not support conversational consent.
+3. For channels other than web chat, select **Conversational consent enabled**, and [set a seed message](#set-a-seed-message).
+4. Save, then publish a new version.
 
 ## Set a seed message
 
