@@ -5,7 +5,8 @@ For the bigger picture, see the [Annotations overview](../../concepts/annotation
 
 ## Prerequisites
 
-- An annotation queue that contains sessions. See [Create an Annotation Queue and Add Sessions](create-a-queue.md).
+- An annotation queue that contains sessions.
+  See [Create an Annotation Queue and Add Sessions](create-a-queue.md).
 
 ## Open Your Queue
 
@@ -34,7 +35,7 @@ The queue detail page has two ways to start annotating.
 5. The next item opens automatically.
    Repeat steps 2 to 4, or [skip](#skip-an-item) or [flag](#flag-an-item) an item you can't annotate.
 
-The badge at the top of the page shows how many items you have reviewed out of the total number of items in the queue.
+The badge at the top of the page shows how many items you have reviewed, out of all items in the queue.
 The total includes items that are flagged or completed, so the count may not reach the total when you finish.
 
 ## Annotate or Edit a Single Item
@@ -60,7 +61,8 @@ Because items are served oldest first, it opens again after you submit the next 
 
 ## Flag an Item
 
-Flag an item when something prevents you from annotating it, such as missing content, a corrupted session, or content that needs a team member to review.
+Flag an item when something prevents you from annotating it.
+Examples are missing content, a corrupted session, or content that needs a team member's review.
 
 1. Click **Flag** on the annotation form.
 2. Optionally, enter a reason.
@@ -80,7 +82,8 @@ See [Resolving Multi-Reviewer Conflicts](../../concepts/annotations/annotating.m
 
 1. On the queue detail page, find an item with the status **Awaiting resolution** in the **Items** table and click **Annotate**.
 2. Compare the annotations in the list.
-   The list replaces the form only if you have already annotated the item, or the queue has assignees and you are not one of them.
+   The list replaces the form in two cases.
+   You have already annotated the item, or the queue has assignees and you are not one of them.
    See [Read-Only View](../../concepts/annotations/annotating.md#read-only-view).
 3. Click **Mark authoritative** next to the annotation you agree with.
 

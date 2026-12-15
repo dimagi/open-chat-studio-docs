@@ -69,7 +69,8 @@ Use this method to add a single session while you are reading it.
 
 - The queue appears in the **Annotation Queues** list for you and for each assignee you selected.
 - The queue detail page shows the items you added, all with the status **Pending**.
-- Assignees can click **Start Annotating**. See [Annotate Queue Items](annotate-items.md).
+- Assignees can click **Start Annotating**.
+  See [Annotate Queue Items](annotate-items.md).
 - To change the queue later, remove sessions or delete it, see [Manage an Annotation Queue](manage-a-queue.md).
 
 ## See also

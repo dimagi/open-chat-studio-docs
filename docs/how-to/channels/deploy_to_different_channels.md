@@ -12,7 +12,7 @@ To link a channel to your chatbot:
     You may need to [configure a messaging provider][6] for the platform before you can select it from the dropdown.
     Not all channels require a messaging provider.
 
-## Supported channels
+## Supported Channels
 
 - [Web Embedded Widget](#web) — built-in chat interface, no setup required
 - [Public Link](#public-link) — hosted chat page, no embedding required
@@ -42,7 +42,8 @@ See the [public link setup guide][public-link] for how to add one, share and reg
 ## Telegram
 
 1. Follow [this guide][1] to create a Telegram chatbot.
-2. Copy the chatbot token and paste it into the form on OCS. It will look something like this: `4839574812:AAFD39kkdpWt3ywyRZergyOLMaJhac60qc`.
+2. Copy the chatbot token and paste it into the form on OCS.
+   It looks something like this: `4839574812:AAFD39kkdpWt3ywyRZergyOLMaJhac60qc`.
 
 !!! info "Note"
 
@@ -79,14 +80,17 @@ Set up the webhook by hand and paste the signing secret back into Open Chat Stud
    Copy that URL.
 2. In your Turn.io account, go to **Settings → API & Webhooks**.
 3. Select **Add a webhook** and paste the URL from step 1.
-4. Copy the webhook's **HMAC secret** from the same Turn.io screen. If it does not have one yet, generate it there first.
-5. Back in Open Chat Studio, go to **Team Settings → [Integrations](../../concepts/team/integrations/index.md)**, filter by **Messaging**, edit the Turn.io provider, paste the value into **Webhook HMAC Secret**, and save.
+4. Copy the webhook's **HMAC secret** from the same Turn.io screen.
+   If it does not have one yet, generate it there first.
+5. Back in Open Chat Studio, go to **Team Settings → [Integrations](../../concepts/team/integrations/index.md)** and filter by **Messaging**.
+   Edit the Turn.io provider, paste the value into **Webhook HMAC Secret**, and save.
 6. Send a test message on WhatsApp and confirm the chatbot replies.
 
 !!! warning "Each chatbot has its own Turn.io webhook URL"
 
     A Turn.io webhook URL contains the chatbot's ID, so it works for one chatbot only.
-    Copy it from that chatbot's channel in OCS. Do not type it out or reuse one from another chatbot.
+    Copy it from that chatbot's channel in OCS.
+    Do not type it out or reuse one from another chatbot.
 
 !!! info "The HMAC secret is optional, but leaving it blank leaves the webhook unauthenticated"
 
@@ -114,7 +118,8 @@ See the [Meta Cloud API setup guide][meta] for the steps.
     If not, follow [this guide][4] first.
 
 1. Add the ID of your Facebook page.
-2. After you submit the form, OCS shows a webhook URL. Copy it.
+2. After you submit the form, OCS shows a webhook URL.
+   Copy it.
 3. In your provider's settings, configure the webhook with this URL.
    For Twilio, edit your Facebook page settings and paste the URL into the **Webhook URL for incoming messages** field.
 
@@ -130,10 +135,11 @@ The email channel lets participants interact with your chatbot by sending and re
 
 See the [Email channel guide](deploy_email_channel.md) for full setup and configuration details.
 
-## SureAdhere for secure in-app messaging
+## SureAdhere for secure In-App Messaging
 
 1. Enter the Tenant ID you received when you set up your SureAdhere account.
-2. After you submit the form, OCS shows a webhook URL. Copy it.
+2. After you submit the form, OCS shows a webhook URL.
+   Copy it.
 3. In your provider's settings, configure the webhook with this URL.
 
 ## API

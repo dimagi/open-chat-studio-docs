@@ -4,7 +4,8 @@ Edit a queue, unflag an item, remove a session or delete a queue.
 
 ## Prerequisites
 
-- An existing annotation queue. See [Create an Annotation Queue and Add Sessions](create-a-queue.md).
+- An existing annotation queue.
+  See [Create an Annotation Queue and Add Sessions](create-a-queue.md).
 
 ## Edit the Queue Settings
 

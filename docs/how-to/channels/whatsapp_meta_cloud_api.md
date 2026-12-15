@@ -74,7 +74,8 @@ Copy and securely store the generated token — this is your **System User Acces
 5. Wait for your **display name** to be verified by Meta before proceeding.
 
     !!! info "Display name verification"
-        Display name verification typically takes 2–3 hours. You cannot complete the registration step until this is approved.
+        Display name verification typically takes 2–3 hours.
+        You cannot complete the registration step until this is approved.
 
 6. While you wait, go to your [system user page](https://business.facebook.com/settings/system-users).
    Click **Add Assets**, select **WhatsApp Accounts**, choose the new WhatsApp Business Account, and enable the **Phone numbers view and manage** permission.
@@ -237,7 +238,8 @@ The **Template Language Code** field in the provider form sets which language va
 
 - The default is `en` (English).
 - Set it to the language you chose when creating the template in Meta Business Manager.
-- Common codes include `en_US`, `es`, `fr` and `pt_BR`. For the full list, see the [Meta locale codes reference](https://developers.facebook.com/docs/whatsapp/api/messages/message-templates#supported-languages).
+- Common codes include `en_US`, `es`, `fr` and `pt_BR`.
+  For the full list, see the [Meta locale codes reference](https://developers.facebook.com/docs/whatsapp/api/messages/message-templates#supported-languages).
 
 To update the language code:
 
@@ -251,7 +253,8 @@ To update the language code:
 ## 4. Configure the Webhook in Your Meta App
 
 !!! warning "Order matters"
-    Only configure the webhook in Meta after the messaging provider has been saved in OCS. Meta verifies the webhook immediately, and OCS needs the provider to exist in order to respond successfully.
+    Configure the webhook in Meta only after you save the messaging provider in OCS.
+    Meta verifies the webhook immediately, and OCS needs the provider to exist to respond.
 
 OCS uses a **single global webhook endpoint** for all Meta Cloud API channels:
 
@@ -291,7 +294,7 @@ To configure the webhook:
 
 ---
 
-## Test the channel
+## Test the Channel
 
 Once the webhook is verified and subscribed, the provider is ready.
 
@@ -306,7 +309,8 @@ Once the webhook is verified and subscribed, the provider is ready.
 ### The webhook verification failed
 
 - Confirm that the **Webhook Verify Token** in Open Chat Studio and in the Meta App dashboard are identical (exact case match).
-- Confirm that the webhook URL is reachable from the internet. On a self-hosted instance, ensure your server is publicly accessible and TLS is configured.
+- Confirm that the webhook URL is reachable from the internet.
+  On a self-hosted instance, ensure your server is publicly accessible and TLS is configured.
 
 ### Messages are not reaching the chatbot
 
@@ -341,7 +345,8 @@ This is almost always caused by the system user's access token not having permis
 If the chatbot is not reaching participants after the 24-hour service window expires:
 
 - Confirm that the template named `new_bot_message` exists in your Meta Business account under **WhatsApp Manager** > **Account tools** > **Message templates**.
-- Confirm the template status is **Approved**. Templates that are pending review or that have been rejected cannot be sent.
+- Confirm the template status is **Approved**.
+  Templates that are pending review or that have been rejected cannot be sent.
 - Confirm that the **Template Language Code** in your OCS provider settings matches the language of the approved template exactly (for example, `en` vs `en_US`).
 - Confirm that the template body variable is named `{{1}}` and that the static text surrounding it does not exceed 100 characters.
 - If the template was recently approved, wait a few minutes and try again — there may be a short propagation delay.

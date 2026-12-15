@@ -8,7 +8,8 @@ See [Public link](../../concepts/channels.md#public-link) for what it is and wha
 
 ## Prerequisites
 
-- A **published version** of your chatbot. Participants always reach the published version.
+- A **published version** of your chatbot.
+  Participants always reach the published version.
   Without one, they see a banner instead of the chat.
   See [Create & publish versions](../../tutorials/versioning_steps.md).
 
@@ -16,7 +17,8 @@ See [Public link](../../concepts/channels.md#public-link) for what it is and wha
 
 1. Navigate to the **Chatbot** you want to share.
 2. Click the :material-plus: (plus) icon and select **Public link** from the dropdown.
-3. Set a **Welcome message** and, optionally, **Starter questions** for the channel. These greet participants when they open the page.
+3. Set a **Welcome message** and, optionally, **Starter questions** for the channel.
+   These greet participants when they open the page.
 4. Click **Create**.
 
 The channel dialog then shows your link, such as `https://www.openchatstudio.com/c/<token>/`, with a **copy** button.
@@ -24,7 +26,8 @@ You can also copy it from the **Copy link** chip next to the channel button on t
 
 ![Chatbot page showing channels including the Public link and Copy Link chip](../../assets/images/chatbot-channels-with-public-link.png)
 
-Only one public link can be added per chatbot. If you already have one, add its welcome message and starter questions by opening the existing channel instead.
+Only one public link can be added per chatbot.
+If you already have one, add its welcome message and starter questions by opening the existing channel instead.
 
 ## Share the link
 
@@ -39,7 +42,8 @@ It always uses light mode, whatever your app theme, and search engines do not in
 To stop a shared link from working, open the channel and click **Regenerate link**.
 
 !!! warning "Regenerating revokes the old link immediately"
-    The previous link stops working right away, and any conversation still open on it is ended. Anyone who wants to keep chatting needs the new link.
+    The previous link stops working right away, and any conversation still open on it is ended.
+    Anyone who wants to keep chatting needs the new link.
 
 ## Turning it off
 
@@ -114,7 +118,8 @@ Self-hosted operators: the enforcement flag, the response headers, and the notif
   On a restricted network, ask the participant to check that those domains are not blocked.
 
 **Participants are told to try again later**
-: Public link chat starts are rate limited per IP address to prevent abuse. Ask them to wait a moment and try again.
+: Public link chat starts are rate limited per IP address to prevent abuse.
+  Ask them to wait a moment and try again.
 
 **A returning participant doesn't see their previous conversation**
 : This is expected.

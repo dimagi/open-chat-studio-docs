@@ -38,7 +38,8 @@ Turn.io does not configure webhooks automatically, so do this step by hand.
 
 !!! warning "Each chatbot has its own Turn.io webhook URL"
     A Turn.io webhook URL contains the chatbot's ID, so it works for one chatbot only.
-    Copy it from that chatbot's channel in OCS. Do not type it out or reuse one from another chatbot.
+    Copy it from that chatbot's channel in OCS.
+    Do not type it out or reuse one from another chatbot.
 
 Your WhatsApp channel now works.
 The next step is optional and adds signature verification.
@@ -49,7 +50,8 @@ By default, OCS accepts any request sent to a Turn.io webhook URL without checki
 A signing secret lets OCS verify that inbound requests came from Turn.io.
 
 1. In Turn.io, copy the webhook's **HMAC secret** from the same **Settings → API & Webhooks**
-   screen where you added the webhook. If it does not have one yet, generate it there first.
+   screen where you added the webhook.
+   If it does not have one yet, generate it there first.
 2. In OCS, open **Team Settings → [Integrations](../../concepts/team/integrations/index.md)**, filter by **Messaging**, and edit your Turn.io provider.
 3. Paste the same value into the **Webhook HMAC Secret** field.
 4. Click **Save**.
@@ -81,7 +83,8 @@ To turn verification off, clear the **Webhook HMAC Secret** field and save.
 ### Turn.io shows failed deliveries or has stopped retrying
 
 - Confirm the **Webhook HMAC Secret** in OCS exactly matches the signing secret for that webhook in Turn.io.
-- The field is masked after saving. If you are unsure of the value, set a new one on both sides.
+- The field is masked after saving.
+  If you are unsure of the value, set a new one on both sides.
 - If you do not need signature verification, clear the **Webhook HMAC Secret** field in OCS and save.
 
 ### Messages are not reaching the chatbot

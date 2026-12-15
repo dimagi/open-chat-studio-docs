@@ -6,7 +6,8 @@ The email channel lets participants interact with your chatbot by sending and re
 
 When creating an email channel, the form has the following fields:
 
-- **Email address**: The inbound address that participants send messages to. Incoming emails addressed to this value are routed to this chatbot.
+- **Email address**: The inbound address that participants send messages to.
+  Incoming emails addressed to this value are routed to this chatbot.
 - **From address**: The address that appears in the "From" field of outgoing replies.
 - **Default channel**: When enabled, this channel receives inbound emails that match no other email address configured in your team.
 
@@ -17,13 +18,14 @@ When creating an email channel, the form has the following fields:
 
 Inbound emails are matched to the correct chatbot in this order:
 
-1. **In-Reply-To header** - If the email is a reply to a previous message sent by the chatbot, it is routed to the same channel and continues the existing conversation thread.
+1. **In-Reply-To header**: if the email replies to a message the chatbot sent, it goes to the same channel and continues that conversation thread.
 2. **To address** - If no prior thread is found, the recipient address is matched against configured email channels.
 3. **Default channel** - If no address match is found, the email is delivered to the team's default email channel (if one is configured).
 
 ## Thread continuity
 
-Replying to a chatbot email continues the same conversation session. Sending a fresh email to the channel address starts a new session.
+Replying to a chatbot email continues the same conversation session.
+Sending a fresh email to the channel address starts a new session.
 
 ## Customizing the outbound subject
 
@@ -35,7 +37,8 @@ Reply threads always reuse the original subject, so this value does not affect t
 
 ## File attachments
 
-The email channel supports bidirectional file attachments. For a comparison of file support across all channels, see [channel file support](../../concepts/channels.md#file-support).
+The email channel supports bidirectional file attachments.
+For a comparison of file support across all channels, see [channel file support](../../concepts/channels.md#file-support).
 
 ### Inbound attachments (participant to chatbot)
 

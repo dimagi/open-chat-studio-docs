@@ -4,13 +4,14 @@ Participants can interact with your chatbot from Slack, either in specific Slack
 
 ## Prerequisites
 
-Before you configure a Slack channel, set up a Slack [messaging provider](../../concepts/team/integrations/messaging_providers.md). You need:
+Before you configure a Slack channel, set up a Slack [messaging provider](../../concepts/team/integrations/messaging_providers.md).
+You need:
 
 - Admin access to your Slack workspace
 - To complete the Slack OAuth and app installation flow
 - To configure the messaging provider in Open Chat Studio (see [Configure a messaging provider][6])
 
-## Configuration options
+## Configuration Options
 
 You can configure three ways for your chatbot to respond to Slack messages.
 OCS checks them in this order of priority:
@@ -30,7 +31,7 @@ OCS checks them in this order of priority:
 - The chatbot responds to any message on any channel that matches neither of the previous two options.
 - Only one chatbot per Slack workspace can be configured with this option.
 
-## Chatbot interaction
+## Chatbot Interaction
 
 Once the channel is linked, participants mention the chatbot in Slack messages.
 Your Slack app configuration sets the mention name.

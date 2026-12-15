@@ -35,7 +35,8 @@ Each rule requires:
 A dataset can have several rules, for example to combine sessions from multiple chatbots.
 
 !!! note
-    A rule ingests only sessions created **after the rule was created**. It does not backfill historical sessions.
+    A rule ingests only sessions created **after the rule was created**.
+    It does not backfill historical sessions.
 
 For how ingestion works once the rule is active, see [Auto-Population Rules](../../tech-hub/evaluations/auto_population.md#how-ingestion-works).
 
@@ -66,7 +67,8 @@ Respond with the fields defined in the output schema.
 | `goal_completion` | choice | Options: `yes`, `partial`, `no` |
 | `quality_score` | integer | Scale of 1–5 |
 
-Define output schema fields that match what the prompt asks for. See [Output schema](../../concepts/evaluations/evaluators.md#output-schema) for the field types.
+Define output schema fields that match what the prompt asks for.
+See [Output schema](../../concepts/evaluations/evaluators.md#output-schema) for the field types.
 
 ## Step 4 (optional): Add tag rules to flag results automatically
 

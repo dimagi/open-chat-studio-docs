@@ -1,7 +1,8 @@
 # Run an Evaluation
 
 Create an evaluation, run it, and read the results.
-An evaluation combines a [dataset](../../concepts/evaluations/dataset.md) with one or more [evaluators](../../concepts/evaluations/evaluators.md). Each run scores the dataset and records the results.
+An evaluation combines a [dataset](../../concepts/evaluations/dataset.md) with one or more [evaluators](../../concepts/evaluations/evaluators.md).
+Each run scores the dataset and records the results.
 
 ```mermaid
 flowchart LR
@@ -17,26 +18,34 @@ flowchart LR
 
 ## Prerequisites
 
-- A dataset with at least one [dataset item](../../concepts/evaluations/dataset.md). See [Create a Dataset](create-a-dataset.md).
+- A dataset with at least one [dataset item](../../concepts/evaluations/dataset.md).
+  See [Create a Dataset](create-a-dataset.md).
 - At least one evaluator whose **[Evaluation mode](../../concepts/evaluations/evaluators.md)** matches the dataset's **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**.
 
 ## Create an evaluation
 
 Under **Evaluations**, click **Add new** and choose:
 
-- The **Dataset** and the **Evaluators** to run. Evaluators whose mode does not match the dataset's level are hidden from the list. Until you select a dataset, only Message-mode evaluators are shown.
-- Optional: **Run generation step before evaluation**, with a **Chatbot** and **Chatbot version**, to score a response your chatbot generates instead of the one stored in the dataset item. Generation is available for message-level datasets only.
-- Optional: **Auto-run when new rows are auto-populated**. See [Set Up a Real-Time LLM-as-a-Judge](realtime_llm_judge.md) for how this works and what it costs.
+- The **Dataset** and the **Evaluators** to run.
+  Evaluators whose mode does not match the dataset's level are hidden from the list.
+  Until you select a dataset, only Message-mode evaluators are shown.
+- Optional: **Run generation step before evaluation**, with a **Chatbot** and **Chatbot version**.
+  This scores a response your chatbot generates, instead of the one stored in the dataset item.
+  Generation is available for message-level datasets only.
+- Optional: **Auto-run when new rows are auto-populated**.
+  See [Set Up a Real-Time LLM-as-a-Judge](realtime_llm_judge.md) for how this works and what it costs.
 
 Use **Edit** on the evaluation to change these later.
 
 ## Preview the evaluation
 
-A preview scores a sample of 10 dataset items. Use it to check your evaluator prompts and output fields before you pay for a full run.
+A preview scores a sample of 10 dataset items.
+Use it to check your evaluator prompts and output fields before you pay for a full run.
 
 1. Open the evaluation from the **Evaluations** list.
 2. Click **Preview**.
-3. Review the results. If they look right, click **Run evaluation (N messages)** on the preview page to do the full run, where N is the number of dataset items.
+3. Review the results.
+   If they look right, click **Run evaluation (N messages)** on the preview page, where N is the number of dataset items.
 
 Previews are deleted after one day.
 
@@ -47,15 +56,18 @@ Previews are deleted after one day.
 
 The run page opens and shows the run status: **Pending**, **Processing**, **Completed** or **Failed**.
 
-A manual run scores the whole dataset. The runs list also shows [delta runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs), which start automatically and score only new dataset items.
+A manual run scores the whole dataset.
+The runs list also shows [delta runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs), which start automatically and score only new dataset items.
 
 ## Read the results
 
 When a run completes, the run page shows:
 
 - **Results**: the number of scored dataset items.
-- **Failed messages**: shown only when some dataset items failed. See [Failed messages](#failed-messages).
-- **Cost** and token count, and **Duration**. Cost shows **Not recorded** when no usage was recorded for the run.
+- **Failed messages**: shown only when some dataset items failed.
+  See [Failed messages](#failed-messages).
+- **Cost** and token count, and **Duration**.
+  Cost shows **Not recorded** when no usage was recorded for the run.
 - **Aggregates**: the aggregate scores for each evaluator output field, such as the mean or the share of each choice.
 
 The results table has one row per dataset item, with a column for each evaluator output field.
@@ -75,7 +87,8 @@ The **Links** column is shown by default.
 To change the columns:
 
 1. Click **Columns** next to the filter pills.
-2. Choose the columns to show or hide. You can show or hide any column, including evaluator output fields and **Cost**.
+2. Choose the columns to show or hide.
+   You can show or hide any column, including evaluator output fields and **Cost**.
 3. To undo your changes, click **Reset to defaults**.
 
 Your choice is saved for that evaluation in your browser.
@@ -93,7 +106,8 @@ OCS prepares large files in the background and shows a download link when they a
 The downloaded file has an **Applied Tags** column, which lists the tags that [tag rules](add-tag-rules.md) applied to each dataset item.
 The run page does not show tags.
 
-In the CSV, cells that start with `=`, `+`, `-`, `@`, a tab, or a carriage return are prefixed with an apostrophe so spreadsheet applications show them as text.
+In the CSV, cells that start with `=`, `+`, `-`, `@`, a tab, or a carriage return get a leading apostrophe.
+This makes spreadsheet applications show them as text.
 Uploading the file again removes the apostrophe.
 See [Formula characters in exports and uploads](../../tech-hub/evaluations/dataset-structure.md#formula-characters-in-exports-and-uploads).
 
@@ -119,13 +133,15 @@ For thresholds, notifications and the CSV error column, see [Failed messages](..
 
 ## Clear run history or delete the evaluation
 
-- **Clear all** on the runs page deletes every run and result, and removes the tags those runs applied through [tag rules](../../concepts/evaluations/tag_rules.md). Tags added by hand are kept.
+- **Clear all** on the runs page deletes every run and result, and removes the tags those runs applied through [tag rules](../../concepts/evaluations/tag_rules.md).
+  Tags added by hand are kept.
 - **Delete** removes the evaluation with all of its runs and results.
 
 !!! warning "Both actions are permanent"
     [Download the results](#download-results) you need first.
 
-Neither action works while a run is pending or processing. Wait for the run to finish, then try again.
+Neither action works while a run is pending or processing.
+Wait for the run to finish, then try again.
 
 ## Common issues
 
