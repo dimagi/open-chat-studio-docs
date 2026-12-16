@@ -52,7 +52,7 @@ hide:
 * **NEW** Added support for Anthropic's **Claude Fable 5.2** and MiniMax's **MiniMax-M3.1-Flash** models, which can now be selected in chatbots and pipelines. Both have a 1,000,000-token context window. Reasoning effort can't be set for MiniMax-M3.1-Flash, so it runs at MiniMax's default effort of `max`.
 
 ## Nov 5, 2026
-* **CHANGE** Archiving a chatbot now also archives its pipeline, and un-archiving the chatbot restores it. A pipeline that another live chatbot uses, or that a static trigger starts, stays live. The pipeline builder of an archived chatbot opens read-only. See [Archiving a chatbot](concepts/channels.md#archiving-a-chatbot).
+* **CHANGE** Archiving a chatbot now also archives its pipeline, and un-archiving the chatbot restores it. A pipeline that another live chatbot uses, or that a static trigger starts, stays live. The pipeline builder of an archived chatbot opens read-only. See [Archive a chatbot](how-to/archive_a_chatbot.md#archive-a-chatbot).
 * **CHANGE** The embed code for the chat widget now uses widget version 0.14.0, which adds a dark theme, lets participants download files the chatbot attaches to a message, and shows a generic send error to blocked participants instead of ending the session. Embedded-widget channels on an older version show an update badge, and teams with these channels receive an in-app notification about the release. Existing embeds keep the light theme. See the [Chat Widget changelog](chat_widget/changelog.md).
 
 ## Nov 4, 2026
@@ -83,7 +83,7 @@ hide:
 * **BUG** Fixed chatbot replies in the web app that showed sub-bullets indented by two or three spaces as separate numbered items. These sub-bullets now display as nested lists, matching the chat widget.
 
 ## Oct 21, 2026
-* **NEW** Added an **Un-archive** button to the detail page of an archived chatbot, which restores the chatbot and all its versions. Reconnecting channels is optional and off by default; channels claimed by another chatbot while it was archived, and Slack channels, must be reconnected by hand. Scheduled messages deleted at archive time cannot be restored. See [Archiving a chatbot](concepts/channels.md#archiving-a-chatbot).
+* **NEW** Added an **Un-archive** button to the detail page of an archived chatbot, which restores the chatbot and all its versions. Reconnecting channels is optional and off by default; channels claimed by another chatbot while it was archived, and Slack channels, must be reconnected by hand. Scheduled messages deleted at archive time cannot be restored. See [Un-archive a chatbot](how-to/archive_a_chatbot.md#un-archive-a-chatbot).
 
 ## Oct 16, 2026
 * **CHANGE** The **Public link** channel is now available to every team. It no longer needs a feature flag to appear in the add-channel dropdown. See [Deploy your chatbot with a public link](how-to/channels/deploy_public_link_channel.md).

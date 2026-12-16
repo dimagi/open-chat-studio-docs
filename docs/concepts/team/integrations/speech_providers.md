@@ -99,5 +99,6 @@ Saving the provider again does not create duplicate voices.
 
 ## See also
 
+- [Set up voice replies](../../../how-to/configure_chatbot_settings.md#set-up-voice-replies) — choose a provider, voice and response type for a chatbot
 - [Integrations](index.md)
 - [Channels](../../channels.md)
