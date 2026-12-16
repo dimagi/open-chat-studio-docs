@@ -9,6 +9,7 @@ Consent forms are displayed to participants before they start interacting with t
 flowchart TD
     start(["Participant starts a chat"]) --> channel{"Which channel?"}
     channel -->|"Web and chat widget"| page["The participant sees the consent form"]
+    channel -->|"Email"| begin
     channel -->|"All other channels"| chat["The chatbot sends the form in the chat<br/>(Conversational Consent enabled)"]
     page --> agree["Participant agrees"]
     chat --> agree
@@ -17,7 +18,7 @@ flowchart TD
 
 On other channels, once the participant agrees, the chatbot answers the message they sent before agreeing.
 If there is no such message, it uses the [seed message](../../how-to/configure_chatbot_settings.md#set-a-seed-message).
-The email channel does not support conversational consent.
+The email channel does not support conversational consent, so email participants don't see the form.
 
 ## The default consent form
 

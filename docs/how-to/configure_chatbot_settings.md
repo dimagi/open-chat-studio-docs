@@ -63,7 +63,7 @@ Use a [consent form](../concepts/conversations/consent.md) to tell participants 
 
 1. Open the **Settings** tab and click **Edit**.
 2. Under **Consent**, select a **Consent form**.
-3. For channels other than web chat, select **Conversational consent enabled**, and [set a seed message](#set-a-seed-message).
+3. For channels other than web chat and email, select **Conversational consent enabled**, and [set a seed message](#set-a-seed-message).
 4. Save, then publish a new version.
 
 ## Set a seed message
