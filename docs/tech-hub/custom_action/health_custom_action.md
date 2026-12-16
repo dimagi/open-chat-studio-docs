@@ -5,7 +5,7 @@ Open Chat Studio regularly checks whether each Custom Action is available so you
 ## How Custom Action health checks work
 
 Automatic checks run once every hour.
-They cover only Custom Actions that a chatbot can call.
+They cover only Custom Actions that have a health check path and that a chatbot can call.
 The action must be used in the pipeline of at least one chatbot that is not archived.
 In the chatbot's working version, at least one of the operations selected on the node must still be allowed on the Custom Action.
 Custom Actions used only by archived chatbots, or not used at all, are not checked automatically.
@@ -30,7 +30,8 @@ This is useful when:
 
 When you run a manual check, the result appears right away.
 A check also runs when you create a Custom Action.
-Manual checks and checks on creation run for any Custom Action, including unused ones, and record the resulting status.
+Manual checks and checks on creation run for any Custom Action with a health check path, including unused ones.
+They record the resulting status.
 The team is notified only when the status changes to Down for a Custom Action that a chatbot can call.
 
 ## Health status values
@@ -40,9 +41,9 @@ A Custom Action can report one of the following states:
 - **Up**: the external service is reachable and responds successfully to the health check
 - **Down**: the external service could not be reached or returned an error
 - **Unknown**: no health check has completed yet.
-  This can occur when:
-    - the health check endpoint has not been configured for the Custom Action
-    - the Custom Action was recently created and the automatic health check task has not yet run
+  For example, this can occur after you add a health check path to an existing Custom Action.
+
+A Custom Action without a health check path has no health status, and the Custom Actions table shows `-` instead.
 
 For a Custom Action that no chatbot uses, the status shown comes from the last check that ran.
 That result may be out of date.

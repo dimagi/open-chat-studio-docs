@@ -30,7 +30,7 @@ Two details matter when you configure one:
 
 - When you save a Custom Action, Open Chat Studio validates the OpenAPI schema and extracts the supported API operations.
   Each operation becomes an action you can allow.
-- When the chatbot invokes an action, Open Chat Studio sends the HTTP request to the external service and applies the configured authentication.
+- When the chatbot invokes an action, Open Chat Studio applies the configured authentication to the request.
 
 ## Prerequisites
 
@@ -98,6 +98,6 @@ See [Custom Action Tracing](./tracing.md).
 
 ## Health checks
 
-Every hour, Open Chat Studio checks each Custom Action that a chatbot uses.
+Every hour, Open Chat Studio checks each Custom Action that a chatbot uses and that has a health check path.
 You can also run a check on demand.
 See [Custom Action Health Monitoring](./health_custom_action.md) for health statuses, manual checks and troubleshooting.
