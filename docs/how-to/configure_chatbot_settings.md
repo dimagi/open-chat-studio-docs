@@ -105,10 +105,6 @@ File uploads let web chat participants attach files to their messages.
 
 See [Reading participant-uploaded files](workflow_cookbook.md#reading-participant-uploaded-files) for how to use the files in a pipeline.
 
-## Common issues
-
-- **A setting change doesn't reach participants.** Publish a new version of the chatbot.
-
 ## See also
 
 - [Archive and Un-archive a Chatbot](archive_a_chatbot.md)
