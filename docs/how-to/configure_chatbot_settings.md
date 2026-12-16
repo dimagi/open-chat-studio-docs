@@ -29,7 +29,7 @@ The chatbot sends a voice reply only when a synthetic voice is selected.
 2. Under **Speech**, select a **Speech Provider**.
 3. Select a **Synthetic voice**.
    The list fills with the voices that work with the selected provider.
-4. Set **Response Provider**:
+4. Set **Response Provider** (when to reply with voice):
     - **Always**: every reply is sent as a voice message.
     - **Reciprocal**: the chatbot replies with voice only when the participant sends a voice note.
     - **Never**: every reply is sent as text.
@@ -37,10 +37,10 @@ The chatbot sends a voice reply only when a synthetic voice is selected.
    When it is on, the chatbot sends the participant the text it transcribed from their voice note.
 6. Save, then publish a new version.
 
-A participant who sends a voice note on WhatsApp gets a voice reply in the selected voice when **Response Provider** is **Reciprocal**.
-If they type a message, they get a text reply.
-
 ## Send traces to an external service
+
+Builtin [tracing](../concepts/tracing.md) records every turn with no setup.
+Follow these steps only if you also want to send traces to an external provider.
 
 1. Open the **Settings** tab and click **Edit**.
 2. Under **Tracing**, select a **Trace provider**.
@@ -49,7 +49,6 @@ If they type a message, they get a text reply.
 4. Save, then publish a new version.
 
 See [Configure Langfuse Trace Sampling](configure_langfuse_trace_sampling.md) for how sampling works.
-Builtin [tracing](../concepts/tracing.md) records every turn without a provider.
 
 ## Ask for consent
 
@@ -69,7 +68,7 @@ For example, set it to "Introduce yourself and ask how you can help".
 2. In **Seed message**, enter the text.
 3. Save, then publish a new version.
 
-When conversational consent is on, the seed message is sent after the participant agrees.
+When [conversational consent](#ask-for-consent) is on, the seed message is sent after the participant agrees.
 If the participant had already written a message, the chatbot answers that message instead.
 
 ## Set an unavailable message
@@ -82,7 +81,7 @@ Participants then get a default error reply: "Sorry, something went wrong while 
    For example, say when to try again or give another way to get help.
 3. Save, then publish a new version.
 
-The message is sent on every channel.
+In web chat and the chat widget, some failures, such as a provider outage, show a generic error without your message.
 Errors the participant can fix, such as an unsupported file type, keep their own message.
 
 ## Accept file uploads
@@ -105,6 +104,4 @@ See [Reading participant-uploaded files](workflow_cookbook.md#reading-participan
 - [Chatbots](../concepts/chatbots/index.md)
 - [Tracing](../concepts/tracing.md)
 - [Speech Service Providers](../concepts/team/integrations/speech_providers.md)
-- [Consent Forms](../concepts/conversations/consent.md)
-- [Configure Langfuse Trace Sampling](configure_langfuse_trace_sampling.md)
 - [Versioning](../concepts/versioning.md)

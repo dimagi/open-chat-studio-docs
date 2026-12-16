@@ -7,14 +7,14 @@ Chatbots can connect to one or more [channels](../channels.md) and use [LLMs](..
 
 ```mermaid
 flowchart LR
-    participant(["Participant"]) <--> channel["Channel<br/>Web, Telegram, WhatsApp, Slack and more"]
+    participant(["Participant"]) <--> channel["Channel:<br/>Web, Telegram, WhatsApp, Slack and more"]
     channel <--> pipeline
     subgraph chatbot["Chatbot"]
         pipeline["Pipeline"]
     end
 ```
 
-A chatbot is built from a pipeline, a connected set of nodes that each do one job, such as calling an LLM or running code.
+A chatbot is built from a pipeline, a connected set of [nodes](../pipelines/nodes.md) that each do one job, such as calling an LLM or running code.
 A participant sends a message on a channel, the message passes through the pipeline, and the reply goes back through the same channel.
 
 ## Creating a Chatbot
