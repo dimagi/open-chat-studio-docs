@@ -76,12 +76,16 @@ If the participant had already written a message, the chatbot answers that messa
 Sometimes a chatbot cannot reply, for example when its LLM provider is down or rejects the configured API key.
 Participants then get a default error reply: "Sorry, something went wrong while processing your message. Please try again later".
 
+Configure a unavailable message to send your own text after this default reply.
+For example, say when to try again or give another way to get help.
+
 1. Open the **Settings** tab and click **Edit**.
-2. In **Unavailable message**, enter the text to send after the default error reply.
-   For example, say when to try again or give another way to get help.
+2. In **Unavailable message**, enter the text.
 3. Save, then publish a new version.
 
-In web chat and the chat widget, some failures, such as a provider outage, show a generic error without your message.
+Messaging channels, such as Telegram and WhatsApp, add your message when the chatbot's setup or its LLM provider fails.
+Web chat and the chat widget add it for setup problems, such as a revoked API key.
+During a temporary provider outage, they show a generic error without your message.
 Errors the participant can fix, such as an unsupported file type, keep their own message.
 
 ## Accept file uploads
