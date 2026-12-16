@@ -1,9 +1,8 @@
 # Python Node
 
-This page describes the capabilities of the Python node.
-Use the node to run custom Python code for logic, data processing, or other tasks in your chatbot.
+Use the Python node to run custom Python code for logic, data processing, or other tasks in your chatbot.  
 
-The node provides the following:
+It provides the following:
 
 - [utility functions](#utility-functions) to interact with participant data and pipeline state ([session](python_node_state_and_attachments.md#session-state) and [temporary state](python_node_state_and_attachments.md#temporary-state))
 - [attachments](python_node_state_and_attachments.md#attachments): file uploads of the [supported file types](python_node_state_and_attachments.md#supported-file-types)

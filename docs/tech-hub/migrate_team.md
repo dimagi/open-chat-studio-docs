@@ -197,15 +197,13 @@ You can rerun it later to copy new changes (see [step 8](#8-verify-and-do-a-fina
 
 !!! warning "Persist the state directory in containerized environments"
     In a containerized environment, the state directory won't survive container restarts or redeployments unless you persist it.
-    Either bind mount `--state-dir` to a durable location on the host, or copy the directory out and back in manually.
-    Copying is needed if you plan to restart or redeploy the container before running the command again.
+    Either bind mount `--state-dir` to a durable location on the host, or copy the directory out and back in manually if you plan to restart or redeploy the container before running the command again.
     If the state directory is lost, the next run starts from scratch instead of resuming.
 
 ### Run the sync continuously
 
 By default, `sync_team` makes one pass over the source and exits.
-With `--follow`, it keeps running, so you can leave it running through the channel cutover instead of doing a separate final run afterwards.
-The cutover is the switch of live traffic to the target server, in [step 7](#7-re-register-channel-webhooks-target-server).
+With `--follow`, it keeps running, so you can leave it running through the channel cutover ([step 7](#7-re-register-channel-webhooks-target-server)) instead of doing a separate final run afterwards.
 
 ```bash
 python manage.py sync_team \
@@ -231,7 +229,7 @@ You can run `sync_team` while the source is still receiving traffic:
   The command then re-reads the source to find the parent and continues.
   It still stops if the parent was deleted or belongs to a chatbot that isn't part of the sync.
 - **Rate limits:** if the source responds with a rate-limit error, the command waits and retries.
-- **Edits on the target:** a session, chat, participant or participant data row may change on the target after the sync writes it.
+- **Edits on the target:** a session, chat, participant or participant data row may change on the target after the sync last wrote it.
   The sync leaves the target version of that row in place.
   The final report lists how many rows were kept this way.
 

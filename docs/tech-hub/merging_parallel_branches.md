@@ -6,7 +6,7 @@ You can manage this with a Python node and these utility functions:
 * `require_node_outputs`: This function will abort any node run if all the requested data is not available.
 * `wait_for_next_input`: This is a lower level function that can be used when `require_node_outputs` isn't suitable.
 
-A merge node receives its data as `input` and `node_inputs`.
+The Python node's `main` function receives its data as `input` and `node_inputs`.
 For why it can run more than once and what these contain, see [Which input a node receives](../concepts/pipelines/parallel.md#which-input-a-node-receives) and [Uneven branches](../concepts/pipelines/parallel.md#uneven-branches) in Parallel Pipelines.
 
 ## Merging branches that always run
