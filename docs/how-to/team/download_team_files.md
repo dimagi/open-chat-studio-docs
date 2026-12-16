@@ -20,7 +20,8 @@ If you reopen Team Settings, it shows the export in progress instead of starting
 
 ### Example
 
-Before migrating a team to another Open Chat Studio (OCS) instance, download its files so you can upload them to the target server's storage backend.
+Before migrating a team to another Open Chat Studio (OCS) instance, download its files.
+You can then upload them to the target server's storage backend.
 See [Migrate a Team to Another OCS Instance](../../tech-hub/migrate_team.md) for the full procedure.
 
 ## Expected outcome
@@ -32,10 +33,12 @@ A file that can't be read is skipped, and the rest of the export still completes
 ## Common issues
 
 **The download link doesn't work.**
-Each download link is valid for one hour. Select **Download Export** again for a fresh link.
+Each download link is valid for one hour.
+Select **Download Export** again for a fresh link.
 
 **I can't find my export when I come back later.**
-Exports are deleted 24 hours after they're created. Select **Regenerate export** to create a new one.
+Exports are deleted 24 hours after they're created.
+Select **Regenerate export** to create a new one.
 
 ## See also
 

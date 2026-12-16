@@ -12,10 +12,10 @@ These prices apply only to your team.
 
 ## Review the models
 
-Review the models before you [choose a model](../chatbots/choose_llm_model.md), or to check the prices set for your team.
+Review the models before you [choose a model](../chatbots/choose_llm_model.md), or to check the prices that apply to your team.
 
 1. Go to your team's **LLM and Embedding Model Service Providers** settings.
-2. Edit the provider, then open the **Models** tab.
+2. Click the pencil icon on the provider, then open the **Models** tab.
 
 ![Models tab listing each model's role, price per 1M tokens, and context size](../../assets/images/LLM_models_with_pricing.png)
 

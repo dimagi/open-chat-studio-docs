@@ -5,20 +5,20 @@ Once added, your chatbots can use it.
 
 ## Prerequisites
 
-- A [configured LLM provider](../../tutorials/configure_llm_providers.md) in your team
-- The exact model name, in the format required by the provider's API (see [Model naming conventions](#model-naming-conventions))
+- A [configured LLM provider](../../tutorials/configure_llm_providers.md) in your team.
+- The exact model name, in the format required by the provider's API (see [Model naming conventions](#model-naming-conventions)).
 
 ## Steps
 
-1. Go to your team's **LLM and Embedding Model Service Providers** settings
-2. Click the pencil icon on the provider you want to add the model to
-3. On the **Models** tab, click **Add custom model**
-4. Enter the model **Name**, using the exact format from the provider's API
-5. Enter the **Max token limit**, which is the model's context size
+1. Go to your team's **LLM and Embedding Model Service Providers** settings.
+2. Click the pencil icon on the provider you want to add the model to.
+3. On the **Models** tab, click **Add custom model**.
+4. Enter the model **Name**, using the exact format from the provider's API.
+5. Enter the **Max token limit**, which is the model's context size.
 6. Optionally, enter the **Input price ($ / 1M tokens)** and **Output price ($ / 1M tokens)**.
    This form has no cached input price.
    Leave the prices blank, or add a cached input price later, to [set pricing afterwards](review_models_and_manage_pricing.md#set-or-override-pricing).
-7. Click **Save**
+7. Click **Save**.
 
 The new model is now available to chatbots and [pipelines](../../concepts/pipelines/index.md) that use this provider.
 It appears alongside the provider's built-in models on the [Models tab](../../concepts/team/integrations/llm_providers.md#llm-models), with a **custom** badge.

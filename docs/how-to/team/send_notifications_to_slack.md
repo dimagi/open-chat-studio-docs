@@ -16,11 +16,12 @@ For how notification channels and levels work, see [Team Settings: Notifications
 ## Connect a Slack workspace
 
 If your team has no Slack workspace, the **Notifications** section shows this notice above the channel table:
-"No Slack workspace is linked to this team yet. Notification channels need one to post messages."
+"No Slack workspace is linked to this team yet.
+Notification channels need one to post messages."
 The **Add channel** button is disabled until a workspace is linked.
 
 1. Click **Connect a Slack workspace** in the notice.
-   If you don't see this link, Slack may not be configured on the instance.
+   If you don't see this link, Slack may not be configured on the instance, or your account can't add messaging providers.
 2. Follow the Slack OAuth flow to add a Slack messaging provider.
    See [Configure a messaging provider](../../tutorials/configure_msg_providers.md).
 3. Return to **Team Settings → Notifications**.

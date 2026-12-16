@@ -13,7 +13,8 @@ The provider's edit page lists these references, so you don't have to search for
 1. Go to **Team Settings → [Integrations](../../concepts/team/integrations/index.md)**.
 2. Click the pencil icon on the provider you want to check.
 3. Select the **Usages** tab.
-4. Review the categories listed. What you see depends on what references the provider:
+4. Review the categories listed.
+   What you see depends on what references the provider:
     - **Chatbots** — every chatbot that uses the provider, directly or through its [pipelines](../../concepts/pipelines/index.md) or [channels](../../concepts/channels.md).
       Links go to the working version's edit page.
       References from a published version have a version badge.
