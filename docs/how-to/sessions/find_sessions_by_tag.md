@@ -1,8 +1,8 @@
 # Find Sessions by Tag
 
-This guide shows you how to find the sessions that carry a [tag](../../concepts/conversations/tags.md), and which message carries it.
+This guide shows you how to find the [sessions](../../concepts/conversations/sessions.md) that carry a [tag](../../concepts/conversations/tags.md), and which message carries it.
 
-For example, your billing LLM node tags its replies `billing`.
+For example, your billing [LLM node](../../concepts/pipelines/nodes.md#llm-node) tags its replies `billing`.
 Filtering by `billing` lists every session that included a billing reply, so you can review them together.
 
 ## Prerequisites

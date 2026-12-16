@@ -9,7 +9,7 @@ This guide covers adding a source, running [syncs](../../concepts/collections/in
 ## Prerequisites
 
 - An [indexed collection](../../concepts/collections/indexed_collections/index.md).
-  You can't add document sources to a media collection.
+  You can't add document sources to a [media collection](../../concepts/collections/media_collections.md).
 - An [authentication provider](../../concepts/team/integrations/authentication_providers.md) of the type your source needs: Bearer Token for GitHub, Basic Auth for Confluence, OAuth Authorization Code for Google Docs.
 - The details of the source content to load, such as a GitHub repository URL or a Confluence space key.
 
