@@ -1,20 +1,23 @@
 # Python Node State and Attachments
 
 This page covers how [Python node](python_node.md) code works with [pipeline state](../concepts/pipelines/state.md) and with files the participant uploads.
-Read it when you need the default and reserved keys, the functions that read and write state, or how to read the contents of an attachment.
+It lists the default and reserved keys and the functions that read and write state.
+It also explains how to read the contents of an attachment.
 For what state is and where to keep data, see [Pipeline State](../concepts/pipelines/state.md).
 
 ## Session State
 
 Python node code reads and changes [session state](../concepts/pipelines/state.md#session-state) with the [get_session_state_key](python_node.md#python_node.get_session_state_key) and [set_session_state_key](python_node.md#python_node.set_session_state_key) utility functions. <!-- markdownlint-disable-line MD051 -->
 
-To supply session state from outside the pipeline, pass the `session_data` parameter when you [start a chat session](https://www.openchatstudio.com/api/v1/docs/#tag/Chat/operation/chat_start_session) or [trigger a bot message](https://www.openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) through the API.
+You can supply session state from outside the pipeline.
+To do this, pass the `session_data` parameter when you [start a chat session](https://www.openchatstudio.com/api/v1/docs/#tag/Chat/operation/chat_start_session) or call [Trigger Bot Message](https://www.openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) through the API.
 
 ## Temporary State
 
 Python node code reads and changes [temporary state](../concepts/pipelines/state.md#temporary-state) with the [get_temp_state_key](python_node.md#python_node.get_temp_state_key) and [set_temp_state_key](python_node.md#python_node.set_temp_state_key) utility functions. <!-- markdownlint-disable-line MD051 -->
 
-Temporary state contains the following keys by default. These keys cannot be modified or deleted:
+Temporary state contains the following keys by default.
+These keys cannot be modified or deleted:
 
 | Key           | Description                                                                  |
 |---------------|------------------------------------------------------------------------------|
@@ -24,7 +27,8 @@ Temporary state contains the following keys by default. These keys cannot be mod
 
 In addition to these keys, the temporary state can also contain custom keys, each with its own data.
 Only Python node code can set them, with `set_temp_state_key`.
-Other nodes can read them. See [Where You Can Use State](../concepts/pipelines/state.md#where-you-can-use-state).
+Other nodes can read them.
+See [Where You Can Use State](../concepts/pipelines/state.md#where-you-can-use-state).
 
 Here is an example of a temporary state dictionary:
 
@@ -43,7 +47,9 @@ Here is an example of a temporary state dictionary:
 
 ## Attachments
 
-Part of the temporary state is a list of attachments. Attachments are files that the participant has uploaded to the chatbot. Each attachment has the following fields:
+Part of the temporary state is a list of attachments.
+Attachments are files that the participant has uploaded to the chatbot.
+Each attachment has the following fields:
 
 | Field                 | Description                                                           |
 |-----------------------|-----------------------------------------------------------------------|
@@ -80,4 +86,10 @@ The Python node currently only supports reading the contents of the following fi
 - Outlook
 - PPTX
 
-Other file types can still be uploaded as attachments, but the Python Node is not able to read their contents using the `read_text()` method on the attachment.
+Other file types can still be uploaded as attachments.
+However, the Python node can't read their contents using the `read_text()` method on the attachment.
+
+## See also
+
+- [Python Node](python_node.md)
+- [Pipeline State](../concepts/pipelines/state.md)

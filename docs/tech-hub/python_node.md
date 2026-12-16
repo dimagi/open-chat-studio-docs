@@ -1,5 +1,7 @@
 # Python Node
-The Python node allows the chatbot builder to execute custom Python code to perform logic, data processing, or other tasks.
+
+Use the Python node to run custom Python code for logic, data processing, or other tasks in your chatbot.  
+
 It provides the following:
 
 - [utility functions](#utility-functions) to interact with participant data and pipeline state ([session](python_node_state_and_attachments.md#session-state) and [temporary state](python_node_state_and_attachments.md#temporary-state))
@@ -9,7 +11,8 @@ It provides the following:
 ## The Code
 
 The code **must** define a `main` function which takes the node input as a string and returns a string to pass to the next node.
-The `main` function must also accept arbitrary keyword arguments to support future features. Here is an example of what the code might look like:
+The `main` function must also accept arbitrary keyword arguments to support future features.
+Here is an example of what the code might look like:
 
 ```python
 def main(input, **kwargs) -> str:
@@ -17,17 +20,21 @@ def main(input, **kwargs) -> str:
     return input
 ```
 
-The `input` parameter is a string that contains the input to the node. The return value of the function is a string that will be passed to the next node in the pipeline.
+The `input` parameter is a string that contains the input to the node.
+The return value of the function is a string that will be passed to the next node in the pipeline.
 
 ### Additional Keyword Arguments
 
 The following additional arguments are provided:
 
-* `node_inputs: list[str]` - All the inputs that have reached the node at the time of execution, oldest first, with `input` as the last entry. This will be the same as `[input]` except when the node is part of a workflow with [parallel branches](../concepts/pipelines/parallel.md#which-input-a-node-receives).
+* `node_inputs: list[str]` - All the inputs that have reached the node at the time of execution, oldest first, with `input` as the last entry.
+  This will be the same as `[input]` except when the node is part of a workflow with [parallel branches](../concepts/pipelines/parallel.md#which-input-a-node-receives).
 
 !!! warning
 
-    All code must be encapsulated in a `main` function. You can write other functions but they must be within the scope of the `main` function. For example:
+    All code must be encapsulated in a `main` function.
+    You can write other functions but they must be within the scope of the `main` function.
+    For example:
 
     ```python
     def main(input, **kwargs):
@@ -65,11 +72,15 @@ The Python node provides a set of utility functions that can be used to interact
 
 !!! tip "Merging parallel branches"
 
-    For worked examples using `require_node_outputs` and `wait_for_next_input` to merge branches that run an uneven number of times, or that only sometimes run, see [Merging Parallel Branches](merging_parallel_branches.md).
+    Parallel branches can run an uneven number of times, or only sometimes run.
+    To merge them, use `require_node_outputs` or `wait_for_next_input`.
+    For worked examples, see [Merging Parallel Branches](merging_parallel_branches.md).
 
 ## Debugging with print()
 
-You can use `print()` inside your Python Node code to capture debug or diagnostic output. Any printed text is collected and stored as `console` data in the node's trace span, making it visible in the [trace detail view](../concepts/tracing.md) and in Langfuse spans if Langfuse tracing is configured.
+You can use `print()` inside your Python Node code to capture debug or diagnostic output.
+Any printed text is collected and stored as `console` data in the node's trace span.
+You can see it in the [trace detail view](../concepts/tracing.md), and in Langfuse spans if Langfuse tracing is configured.
 
 ```python
 def main(input, **kwargs) -> str:
@@ -79,12 +90,16 @@ def main(input, **kwargs) -> str:
     return result
 ```
 
-The captured output is joined into a single string and attached to the node's trace entry. This is useful for inspecting intermediate values without affecting the node's return value.
+The captured output is joined into a single string and attached to the node's trace entry.
+This is useful for inspecting intermediate values without affecting the node's return value.
 
 ## HTTP Client
 
-The Python node provides an `http` global that enables secure HTTP requests to external APIs. See the [HTTP Client](./external-api-calls/http_client.md) page for full documentation.
+The Python node provides an `http` global that enables secure HTTP requests to external APIs.
+See the [HTTP Client](./external-api-calls/http_client.md) page for full documentation.
 
-## State and Attachments
+## See also
 
-See [Python Node State and Attachments](python_node_state_and_attachments.md).
+- [Python Node State and Attachments](python_node_state_and_attachments.md)
+- [Merging Parallel Branches](merging_parallel_branches.md)
+- [Node Types](../concepts/pipelines/nodes.md#python-node)

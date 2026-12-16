@@ -67,7 +67,8 @@ Use the syntax and variables that match the field you are editing.
 
 Remote context is data that your website or app sends to OCS along with a participant's message.
 For example, you can send the page the participant is viewing, or a product ID.
-OCS stores this data in session state under the `remote_context` key, so you can read it in a prompt as `{session_state.remote_context}`.
+OCS stores this data in session state under the `remote_context` key.
+You can read it in a prompt as `{session_state.remote_context}`.
 
 There are two ways to send remote context:
 

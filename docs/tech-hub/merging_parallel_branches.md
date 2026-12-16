@@ -1,11 +1,13 @@
 # Merging Parallel Branches
 
-You can manage a merge node running more than once, or receiving only some of its expected branches, by using a Python node with some utility functions:
+A merge node can run more than once, or receive only some of its expected branches.
+You can manage this with a Python node and these utility functions:
 
 * `require_node_outputs`: This function will abort any node run if all the requested data is not available.
 * `wait_for_next_input`: This is a lower level function that can be used when `require_node_outputs` isn't suitable.
 
-For the execution model that causes a merge node to run more than once, and the meaning of `input` and `node_inputs`, see [Which input a node receives](../concepts/pipelines/parallel.md#which-input-a-node-receives) and [Uneven branches](../concepts/pipelines/parallel.md#uneven-branches) in Parallel Pipelines.
+The Python node's `main` function receives its data as `input` and `node_inputs`.
+For why it can run more than once and what these contain, see [Which input a node receives](../concepts/pipelines/parallel.md#which-input-a-node-receives) and [Uneven branches](../concepts/pipelines/parallel.md#uneven-branches) in Parallel Pipelines.
 
 ## Merging branches that always run
 
@@ -34,7 +36,8 @@ def main(input, **kwargs):
 
 ## Merging branches that are optional
 
-This shows a use case for the `wait_for_next_input` function. This pipeline has parallel branches and a merge node, but not all the branches will execute.
+This shows a use case for the `wait_for_next_input` function.
+This pipeline has parallel branches and a merge node, but not all the branches will execute.
 
 ```mermaid
 flowchart LR
@@ -48,7 +51,9 @@ flowchart LR
     Merge --> out([Output])
 ```
 
-The `Merge` node will get outputs from `NodeA` and either `NodeB` or `NodeC`. You can't use `require_node_outputs` because not all outputs will be generated — instead, use the `wait_for_next_input` function:
+The `Merge` node will get outputs from `NodeA` and either `NodeB` or `NodeC`.
+You can't use `require_node_outputs` because not all outputs will be generated.
+Instead, use the `wait_for_next_input` function:
 
 === "Option 1"
 
@@ -64,11 +69,14 @@ The `Merge` node will get outputs from `NodeA` and either `NodeB` or `NodeC`. Yo
         return f"{a}\n{b_or_c}"
     ```
 
-    Note that you don't need to check for output from `NodeA` since it's guaranteed to be available by the time `NodeB` or `NodeC` execute, due to the execution order.
+    Note that you don't need to check for output from `NodeA` because of the execution order.
+    Its output is always available by the time `NodeB` or `NodeC` execute.
 
 === "Option 2"
 
-    This option makes use of the [`node_inputs`](python_node.md#additional-keyword-arguments) keyword argument, which contains a list of all the inputs available to the current node execution. Since you want to wait until you have inputs from `NodeA and (NodeB or NodeC)`, you can check that the inputs list has at least two values.
+    This option makes use of the [`node_inputs`](python_node.md#additional-keyword-arguments) keyword argument.
+    It contains a list of all the inputs available to the current node execution.
+    You want to wait until you have inputs from `NodeA and (NodeB or NodeC)`, so you can check that the inputs list has at least two values.
 
     ```python
     def main(input, **kwargs):
