@@ -22,11 +22,18 @@ They reach participants on the published chatbot after you [publish a new versio
 
 ## Set up voice replies
 
-Voice replies work on Telegram, and on WhatsApp and Facebook Messenger when the channel's messaging provider supports voice.
+Voice replies work on these channels:
+
+- Telegram.
+- WhatsApp, through Twilio, Turn.io or Meta Cloud API.
+- Facebook Messenger, through Twilio.
+
+Web chat and the chat widget don't send voice replies.
 The chatbot sends a voice reply only when a synthetic voice is selected.
 
 1. Open the **Settings** tab and click **Edit**.
 2. Under **Speech**, select a **Speech Provider**.
+   AWS Polly, Intron and MiniMax can't transcribe voice notes, so participants who send one get an error reply.
 3. Select a **Synthetic voice**.
    The list fills with the voices that work with the selected provider.
 4. Set **Response Provider** (when to reply with voice):
