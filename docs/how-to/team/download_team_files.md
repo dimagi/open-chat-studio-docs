@@ -8,7 +8,7 @@ Use it as a backup, or to move the team's files as part of a migration.
 1. Open **Team Settings** and go to the **Data & migration** section.
 2. In the **Download team files** card, select **Download**.
 3. Wait for the export to finish.
-   A progress bar shows its progress.
+   A progress bar shows the export's status.
 4. Select **Download ZIP** to save the archive, then **Done**.
 
 Once an export exists, the card shows two options.
