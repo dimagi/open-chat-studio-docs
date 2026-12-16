@@ -1,14 +1,13 @@
-# Create an Annotation Queue and Add Sessions
+# Create an annotation queue and add sessions
 
-This guide shows how to set up an annotation queue and fill it with the sessions you want reviewed.
-
-To understand what queues, schema fields and reviews are before you start, read the [Annotations overview](../../concepts/annotations/index.md) and [Annotation Queues](../../concepts/annotations/queues.md).
+Set up an annotation queue and fill it with the sessions you want reviewed.
+For what queues, schema fields and reviews are, see the [Annotations overview](../../concepts/annotations/index.md) and [Annotation Queues](../../concepts/annotations/queues.md).
 
 ## Prerequisites
 
 - Chatbot sessions to review, or a finished [dataset](../evaluations/create-a-dataset.md) with [dataset items](../../concepts/evaluations/dataset.md) linked to sessions.
 
-## Create the Queue
+## Create the queue
 
 1. In the left sidebar, open **Annotations** and click **Add new**.
 2. Enter a **Name** and a **Description**, then set **Num reviews required** (1 to 10), the number of reviews each session needs.
@@ -27,12 +26,12 @@ To understand what queues, schema fields and reviews are before you start, read 
     You can still change their order and whether they are **Required**.
     See [Field Order](../../concepts/annotations/queues.md#field-order).
 
-## Add Sessions to the Queue
+## Add sessions to the queue
 
 You can add sessions in three ways.
 Sessions that are already in the queue are skipped each time.
 
-### Add Sessions from Chatbots
+### Add sessions from chatbots
 
 Use this method to pick sessions by filter.
 
@@ -47,7 +46,7 @@ Use this method to pick sessions by filter.
       Set the percentage with the slider.
 4. Click **Add to Queue**.
 
-### Import Sessions from a Dataset
+### Import sessions from a dataset
 
 Use this method to review the same sessions you used in an [evaluation dataset](../../concepts/evaluations/dataset.md).
 
@@ -57,7 +56,7 @@ Use this method to review the same sessions you used in an [evaluation dataset](
 Each session linked to a dataset item becomes a queue item.
 Dataset items without a session link, such as items entered by hand or uploaded from CSV, are ignored.
 
-### Add a Session from Its Detail Page
+### Add a session from its detail page
 
 Use this method to add a single session while you are reading it.
 
@@ -66,9 +65,16 @@ Use this method to add a single session while you are reading it.
 3. Select one or more queues to add the session to.
    Only queues with the status **Active** are listed.
 
-## Expected Outcome
+## Expected outcome
 
 - The queue appears in the **Annotation Queues** list for you and for each assignee you selected.
 - The queue detail page shows the items you added, all with the status **Pending**.
-- Assignees can click **Start Annotating**. See [Annotate Queue Items](annotate-items.md).
-- To change the queue later, remove sessions or delete it, see [Manage an Annotation Queue](manage-a-queue.md).
+- Assignees can click **Start Annotating**.
+  See [Annotate queue items](annotate-items.md).
+- To change the queue later, remove sessions or delete it, see [Manage an annotation queue](manage-a-queue.md).
+
+## See also
+
+- [Annotation Queues](../../concepts/annotations/queues.md): settings, field types and assignees.
+- [Compare an LLM judge to human annotations](../evaluations/compare-judge-to-human.md): use a queue to check an evaluator.
+- [Find and Review Sessions](../sessions/find_and_review_sessions.md): filter the sessions to add.

@@ -61,7 +61,7 @@ Open the queue's form and save it to give it an explicit order.
 ## Queue Settings
 
 A queue has a name, an optional description, schema fields, and a **Num reviews required**.
-To set one up, see [Create an Annotation Queue and Add Sessions](../../how-to/annotations/create-a-queue.md).
+To set one up, see [Create an annotation queue and add sessions](../../how-to/annotations/create-a-queue.md).
 
 !!! tip "Multiple reviews"
     Set **Num reviews required** to more than 1 when you want several reviewers to annotate the same session independently.
@@ -80,7 +80,7 @@ Only **Active** queues are offered when you add a session from a session's detai
 Each session you add to a queue becomes an item in its **Items** table.
 You can add sessions from a filterable session selector, by importing the sessions of an [evaluation dataset](../evaluations/dataset.md), or from a session's detail page.
 Sessions already in the queue are skipped.
-For the steps, see [Create an Annotation Queue and Add Sessions](../../how-to/annotations/create-a-queue.md#add-sessions-to-the-queue).
+For the steps, see [Create an annotation queue and add sessions](../../how-to/annotations/create-a-queue.md#add-sessions-to-the-queue).
 
 The **All Sessions** screen shows which sessions are in a queue and can find those in none.
 See [Filter by annotation queue](../../how-to/sessions/find_and_review_sessions.md#filter-by-annotation-queue).
@@ -141,7 +141,7 @@ Aggregates are recalculated when:
 
 You can export all submitted annotations from the queue detail page as CSV or JSONL.
 Each reviewer's scores appear side by side, and flagged items are always included.
-To export, see [Export Annotations](../../how-to/annotations/export-annotations.md).
+To export, see [Export annotations](../../how-to/annotations/export-annotations.md).
 For the file contents, see [Annotation Export Format](../../tech-hub/annotations/export-format.md).
 
 ## Managing Assignees

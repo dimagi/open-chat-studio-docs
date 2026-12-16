@@ -1,12 +1,15 @@
-# Manage an Annotation Queue
+# Manage an annotation queue
 
-This guide covers what to know before you edit a queue, unflag an item, remove a session or delete a queue.
+Edit a queue, unflag an item, remove a session or delete a queue.
+Use these actions to keep a queue accurate as your review work changes.
+For what queues are, see [Annotation Queues](../../concepts/annotations/queues.md).
 
-## Prerequisites  
+## Prerequisites
 
-- An existing annotation queue. See [Create an Annotation Queue and Add Sessions](create-a-queue.md).
+- An existing annotation queue.
+  See [Create an annotation queue and add sessions](create-a-queue.md).
 
-## Edit the Queue Settings
+## Edit the queue settings
 
 In the left sidebar, open **Annotations** and click the edit icon in the queue's row.
 
@@ -17,10 +20,11 @@ See [Field Order](../../concepts/annotations/queues.md#field-order) for which ch
 
 You can change **Num reviews required** after annotation has started.
 OCS recomputes the status of every item that is not **Flagged** when you save.
-Annotations are kept, so you can change the number back. Authoritative marks that the system set automatically may be cleared, and they are set again when the item meets the requirement.
+OCS keeps annotations, so you can change the number back.
+It may clear authoritative marks that it set automatically, and sets them again when an item meets the requirement.
 If reviews have already been submitted, a confirmation dialog warns that some completed items may reopen.
 
-## Unflag an Item
+## Unflag an item
 
 In the **Items** table, hover over the **Flagged** badge to see who flagged the item and why, then click **unflag**.
 
@@ -32,7 +36,7 @@ See [Item Status Lifecycle](../../concepts/annotations/annotating.md#item-status
     The entries no longer appear in the items table or in [exports](export-annotations.md).
     To keep a record of them, export the queue before you unflag.
 
-## Remove a Session
+## Remove a session
 
 Click the trash icon in the session's row in the **Items** table.
 A dialog lists the annotations and flags that will be deleted.
@@ -41,13 +45,19 @@ Removing a session permanently deletes all its annotations.
 The session itself is not changed.
 If you add the session to the queue again, it returns as a new **Pending** item with no annotations.
 
-## Delete a Queue
+## Delete a queue
 
 Click the trash icon in the queue's row on the **Annotations** page.
 
 !!! danger "Deleting a queue is immediate"
-    Open Chat Studio does not ask you to confirm before it deletes a queue, and you can't undo it.
+    Open Chat Studio does not ask you to confirm before it deletes a queue, and you cannot undo it.
     To keep the results, [export the annotations](export-annotations.md) first.
 
 Deleting a queue permanently deletes its items, every annotation in it and its aggregate scores.
 The sessions themselves are not changed.
+
+## See also
+
+- [Annotation Queues](../../concepts/annotations/queues.md)
+- [Create an annotation queue and add sessions](create-a-queue.md)
+- [Export annotations](export-annotations.md)

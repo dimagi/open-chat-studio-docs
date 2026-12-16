@@ -5,7 +5,7 @@ Once you add a session to a queue, OCS calls it an **item**.
 The queue's **Items** table lists it, and its status shows its review progress.
 Reviewers submit an annotation, edit it, skip the item or flag it.
 This page explains how an item moves between statuses and how conflicting reviews are resolved.
-For the steps a reviewer follows, see [Annotate Queue Items](../../how-to/annotations/annotate-items.md).
+For the steps a reviewer follows, see [Annotate queue items](../../how-to/annotations/annotate-items.md).
 
 ## Item Status Lifecycle
 
@@ -43,7 +43,7 @@ It stays there until a reviewer marks one annotation as authoritative.
 Only one annotation per item can be authoritative, and choosing a different one replaces the earlier choice.
 Clearing the choice returns the item to **Awaiting resolution**.
 
-For the steps, see [Resolve an Item Awaiting Resolution](../../how-to/annotations/annotate-items.md#resolve-an-item-awaiting-resolution).
+For the steps, see [Resolve an item awaiting resolution](../../how-to/annotations/annotate-items.md#resolve-an-item-awaiting-resolution).
 
 !!! tip "Effect on aggregate scores"
     Aggregate scores use the authoritative annotation when one is set.
@@ -60,13 +60,13 @@ A **Flagged** item stays out of the annotation sequence until someone unflags it
 Its annotations stay in place and still count towards the queue's aggregate scores.
 Flagged items are always included in [exports](../../how-to/annotations/export-annotations.md), with their flag entries.
 
-For the steps, see [Flag an Item](../../how-to/annotations/annotate-items.md#flag-an-item) and [Unflag an Item](../../how-to/annotations/manage-a-queue.md#unflag-an-item).
+For the steps, see [Flag an item](../../how-to/annotations/annotate-items.md#flag-an-item) and [Unflag an item](../../how-to/annotations/manage-a-queue.md#unflag-an-item).
 
 ## Read-Only View
 
 Each reviewer can submit only one annotation per item.
 When you open an item you've already annotated, you see the item content and the annotations list without the submission form.
-To edit your annotation, see [Annotate or Edit a Single Item](../../how-to/annotations/annotate-items.md#annotate-or-edit-a-single-item).
+To edit your annotation, see [Annotate or edit a single item](../../how-to/annotations/annotate-items.md#annotate-or-edit-a-single-item).
 
 If the queue has assignees and you are not one of them, you also see the annotations list instead of the form.
 You can read the item and its annotations, but you can't submit one.

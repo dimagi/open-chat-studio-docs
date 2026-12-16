@@ -43,8 +43,8 @@ A **tag rule** can tag every response that scored 2 or lower, so you can open th
 
 ## Next steps
 
-- [Create a Dataset](../../how-to/evaluations/create-a-dataset.md) — build your first dataset by cloning sessions, importing from an [annotation queue](../annotations/queues.md), or uploading a CSV.
-- [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md) — create an evaluation, preview and run it, and read the results.
-- [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md) — score new sessions from a live chatbot automatically.
-- [Compare an LLM Judge to Human Annotations](../../how-to/evaluations/compare-judge-to-human.md) — check how often an LLM judge agrees with a human annotation queue.
+- [Create a dataset](../../how-to/evaluations/create-a-dataset.md) — build your first dataset by cloning sessions, importing from an [annotation queue](../annotations/queues.md), or uploading a CSV.
+- [Run an evaluation](../../how-to/evaluations/run-an-evaluation.md) — create an evaluation, preview and run it, and read the results.
+- [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md) — score new sessions from a live chatbot automatically.
+- [Compare an LLM judge to human annotations](../../how-to/evaluations/compare-judge-to-human.md) — check how often an LLM judge agrees with a human annotation queue.
 - [Evaluations Reference](../../tech-hub/evaluations/index.md) — how evaluation runs execute, Python evaluators and auto-population.

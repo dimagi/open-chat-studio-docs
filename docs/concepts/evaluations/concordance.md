@@ -37,4 +37,4 @@ Change the prompt to meet your target rather than lowering the target.
 
 ## Next steps
 
-- [Compare an LLM Judge to Human Annotations](../../how-to/evaluations/compare-judge-to-human.md): run the comparison and read the results.
+- [Compare an LLM judge to human annotations](../../how-to/evaluations/compare-judge-to-human.md): run the comparison and read the results.

@@ -2,7 +2,7 @@
 
 This page is a field-level reference for evaluation [dataset items](../../concepts/evaluations/dataset.md): what each field contains, how session data maps to dataset fields when [cloning](#cloning-field-mappings), and how to [format CSV uploads](#csv-format).
 
-For a conceptual overview of datasets and evaluation levels, see [Evaluation Datasets](../../concepts/evaluations/dataset.md). For step-by-step instructions on creating a dataset, see [Create a Dataset](../../how-to/evaluations/create-a-dataset.md).
+For a conceptual overview of datasets and evaluation levels, see [Evaluation Datasets](../../concepts/evaluations/dataset.md). For step-by-step instructions on creating a dataset, see [Create a dataset](../../how-to/evaluations/create-a-dataset.md).
 
 ## Dataset Fields
 
@@ -118,5 +118,5 @@ JSON and HTML exports are unchanged.
 ## See also
 
 - [Evaluation Datasets](../../concepts/evaluations/dataset.md): evaluation levels and how datasets are created.
-- [Create a Dataset](../../how-to/evaluations/create-a-dataset.md): step-by-step instructions for each creation method.
+- [Create a dataset](../../how-to/evaluations/create-a-dataset.md): step-by-step instructions for each creation method.
 - [Evaluator Reference](evaluator-reference.md): template variables that read these dataset fields.
