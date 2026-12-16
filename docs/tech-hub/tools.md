@@ -6,7 +6,8 @@ For a plain-English overview of what each tool does and when to use it, see [Too
 
 ## Quick reference
 
-To instruct the model to use a specific tool, refer to it by its tool name in your system prompt. For example:
+To instruct the model to use a specific tool, refer to it by its tool name in your system prompt.
+For example:
 
 > When the user asks to be reminded, use the `recurring-reminder` tool.
 
@@ -58,7 +59,8 @@ Allows the chatbot to schedule recurring reminders for the participant.
 - Arguments:
     - `datetime_due`: The first (or only) reminder start date in ISO 8601 format.
     - `every`: Number of 'periods' to wait between reminders.
-    - `period`: The time period used in conjunction with `every`. One of `minutes`, `hours`, `days`, `weeks`, `months`.
+    - `period`: The time period used in conjunction with `every`.
+      One of `minutes`, `hours`, `days`, `weeks`, `months`.
     - `message`: The reminder message.
     - `schedule_name`: The name for this reminder.
     - `datetime_end`: The date of the last reminder in ISO 8601 format (optional).
@@ -66,7 +68,7 @@ Allows the chatbot to schedule recurring reminders for the participant.
 
 ### One-off reminder
 
-Allows the chatbot to schedule a once-off reminder for the participant.
+Allows the chatbot to schedule a one-off reminder for the participant.
 
 - Name: `one-off-reminder`
 - Arguments:
@@ -76,7 +78,7 @@ Allows the chatbot to schedule a once-off reminder for the participant.
 
 ### Delete reminder
 
-Allows the chatbot to delete an existing reminder (either once-off or recurring).
+Allows the chatbot to delete an existing reminder (either one-off or recurring).
 
 - Name: `delete-reminder`
 - Arguments:
@@ -105,7 +107,8 @@ Allows the chatbot to write a value to [participant data](../concepts/conversati
 
 ### Append to participant data
 
-Appends a value to [participant data](../concepts/conversations/participant_data.md) at a specific key. Converts any existing value to a list and appends the new value to the end.
+Appends a value to [participant data](../concepts/conversations/participant_data.md) at a specific key.
+Converts any existing value to a list and appends the new value to the end.
 
 - Name: `append-to-participant-data`
 - Arguments:
@@ -114,7 +117,8 @@ Appends a value to [participant data](../concepts/conversations/participant_data
 
 ### Increment counter
 
-Increments a numeric counter stored in [participant data](../concepts/conversations/participant_data.md). The counter is stored under the key `_counter_{counter_name}`.
+Increments a numeric counter stored in [participant data](../concepts/conversations/participant_data.md).
+The counter is stored under the key `_counter_{counter_name}`.
 
 - Name: `increment-counter`
 - Arguments:
@@ -141,7 +145,8 @@ Allows the chatbot to retrieve a value from the [session state](../concepts/pipe
 
 ### Append to session state
 
-Appends a value to [session state](../concepts/pipelines/state.md#session-state) at a specific key. Converts any existing value to a list and appends the new value to the end.
+Appends a value to [session state](../concepts/pipelines/state.md#session-state) at a specific key.
+Converts any existing value to a list and appends the new value to the end.
 
 - Name: `append-to-session-state`
 - Arguments:
@@ -150,7 +155,8 @@ Appends a value to [session state](../concepts/pipelines/state.md#session-state)
 
 ### Increment session state counter
 
-Increments a numeric counter stored in [session state](../concepts/pipelines/state.md#session-state). The counter is stored under the key `_counter_{counter_name}`.
+Increments a numeric counter stored in [session state](../concepts/pipelines/state.md#session-state).
+The counter is stored under the key `_counter_{counter_name}`.
 
 - Name: `increment-session-state-counter`
 - Arguments:
@@ -159,14 +165,19 @@ Increments a numeric counter stored in [session state](../concepts/pipelines/sta
 
 ### End session
 
-Ends the current chat [session](../concepts/conversations/sessions.md). The session is marked as completed. New messages will start a fresh session. See [Session Status](../concepts/conversations/session_status.md) for how statuses transition after ending a session.
+Ends the current chat [session](../concepts/conversations/sessions.md).
+The session is marked as completed.
+New messages will start a fresh session.
+See [Session Status](../concepts/conversations/session_status.md) for how statuses transition after ending a session.
 
 - Name: `end-session`
 - Arguments: (none)
 
 ### Attach card
 
-Allows the chatbot to attach a card to its reply: one self-contained HTML page that the CommCare Connect app shows inline in the chat, with the reply text as the caption.
+Allows the chatbot to attach a card to its reply.
+A card is one self-contained HTML page that the CommCare Connect app shows inline in the chat.
+The reply text is the caption.
 On other channels the card is sent as an ordinary file attachment named `index.html`.
 See [CommCare Connect cards](../concepts/channels.md#commcare-connect-cards).
 In the tool list this tool is labelled **Attach Card (CommCare Connect)**.
@@ -175,11 +186,14 @@ In the tool list this tool is labelled **Attach Card (CommCare Connect)**.
 - Arguments:
     - `html`: The complete, self-contained HTML document of the card.
 
-The tool attaches at most one card per reply. It rejects HTML that:
+The tool attaches at most one card per reply.
+It rejects HTML that:
 
 - Is 2.5 MB or larger.
-- Loads anything from the network, through an `http://`, `https://` or protocol-relative (`//`) URL. XML namespace URIs, such as the SVG namespace `http://www.w3.org/2000/svg`, are allowed.
-- Uses `vh` units or `position: fixed`. The card's height is measured from its content.
+- Loads anything from the network, through an `http://`, `https://` or protocol-relative (`//`) URL.
+  XML namespace URIs, such as the SVG namespace `http://www.w3.org/2000/svg`, are allowed.
+- Uses `vh` units or `position: fixed`.
+  The card's height is measured from its content.
 
 The tool returns each problem to the LLM so that it can fix the HTML and try again.
 These checks cannot detect a script that never finishes, so ask for small, finite scripts.
@@ -187,7 +201,8 @@ These checks cannot detect a script that never finishes, so ask for small, finit
 #### How a card is detected
 
 The CommCare Connect channel sends a reply as a card when the reply has an attachment named exactly `index.html`.
-Detection uses only the file name, so a card attached another way, such as from a [media collection](../concepts/collections/media_collections.md) or from a [Python node](../concepts/pipelines/nodes.md#python-node) that calls [`add_file_attachment`](python_node.md#python_node.add_file_attachment), is sent the same way.
+Detection uses only the file name, so a card attached another way is sent the same way.
+Examples are a card from a [media collection](../concepts/collections/media_collections.md), or from a [Python node](../concepts/pipelines/nodes.md#python-node) that calls [`add_file_attachment`](python_node.md#python_node.add_file_attachment).
 
 Other attachments in the reply are sent with the card when their extension is one of:
 `html`, `css`, `js`, `mjs`, `json`, `txt`, `svg`, `png`, `jpg`, `jpeg`, `gif`, `webp`, `mp3`, `m4a`, `ogg`, `wav`, `mp4`, `webm`, `woff`, `woff2`, `ttf`.
@@ -195,7 +210,9 @@ Attachments with any other extension are sent in a second, ordinary message.
 
 ## Internal tools
 
-The following tools are managed automatically by Open Chat Studio. You do not enable or configure them directly — OCS enables them when your chatbot's configuration requires them.
+The following tools are managed automatically by Open Chat Studio.
+You do not enable or configure them directly.
+OCS enables them when your chatbot's configuration requires them.
 
 ### Attach media
 
@@ -260,3 +277,7 @@ Some LLM providers offer their own built-in tools that run inside the provider's
 - Execute code to analyse data, generate graphs, and more.
 - See [Gemini Code Execution documentation](https://ai.google.dev/gemini-api/docs/code-execution)
 - :octicons-x-circle-24:{ .red } Not supported by OCS
+
+## See also
+
+- [Tools](../concepts/tools.md)

@@ -1,6 +1,7 @@
 # Legacy Web Chat Retirement
 
-Operator reference for the retirement of the legacy web chat: the public `/start/` link, email invitations, the chat page those links open, and the full-page chat for logged-in users.
+Operator reference for the retirement of the legacy web chat.
+The legacy web chat covers the public `/start/` link, email invitations, the chat page those links open, and the full-page chat for logged-in users.
 The removal date was 7 December 2026 (00:00 UTC).
 The date alone doesn't close any route, so the legacy entry points keep working until you turn on the enforcement flag.
 For what changes for chatbot builders and how to move a chatbot to the public link, see [Moving off the legacy web chat](../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat).
