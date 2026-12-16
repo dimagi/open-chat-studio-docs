@@ -52,7 +52,7 @@ hide:
 * **NEW** Added support for Anthropic's **Claude Fable 5.2** and MiniMax's **MiniMax-M3.1-Flash** models, which can now be selected in chatbots and pipelines. Both have a 1,000,000-token context window. Reasoning effort can't be set for MiniMax-M3.1-Flash, so it runs at MiniMax's default effort of `max`.
 
 ## Nov 5, 2026
-* **CHANGE** Archiving a chatbot now also archives its pipeline, and un-archiving the chatbot restores it. A pipeline that another live chatbot uses, or that a static trigger starts, stays live. The pipeline builder of an archived chatbot opens read-only. See [Archive a chatbot](how-to/archive_a_chatbot.md#archive-a-chatbot).
+* **CHANGE** Archiving a chatbot now also archives its pipeline, and un-archiving the chatbot restores it. A pipeline that another live chatbot uses, or that a static trigger starts, stays live. The pipeline builder of an archived chatbot opens read-only. See [Archive a chatbot](how-to/chatbots/archive_a_chatbot.md#archive-a-chatbot).
 * **CHANGE** The embed code for the chat widget now uses widget version 0.14.0, which adds a dark theme, lets participants download files the chatbot attaches to a message, and shows a generic send error to blocked participants instead of ending the session. Embedded-widget channels on an older version show an update badge, and teams with these channels receive an in-app notification about the release. Existing embeds keep the light theme. See the [Chat Widget changelog](chat_widget/changelog.md).
 
 ## Nov 4, 2026
@@ -83,7 +83,7 @@ hide:
 * **BUG** Fixed chatbot replies in the web app that showed sub-bullets indented by two or three spaces as separate numbered items. These sub-bullets now display as nested lists, matching the chat widget.
 
 ## Oct 21, 2026
-* **NEW** Added an **Un-archive** button to the detail page of an archived chatbot, which restores the chatbot and all its versions. Reconnecting channels is optional and off by default; channels claimed by another chatbot while it was archived, and Slack channels, must be reconnected by hand. Scheduled messages deleted at archive time cannot be restored. See [Un-archive a chatbot](how-to/archive_a_chatbot.md#un-archive-a-chatbot).
+* **NEW** Added an **Un-archive** button to the detail page of an archived chatbot, which restores the chatbot and all its versions. Reconnecting channels is optional and off by default; channels claimed by another chatbot while it was archived, and Slack channels, must be reconnected by hand. Scheduled messages deleted at archive time cannot be restored. See [Un-archive a chatbot](how-to/chatbots/archive_a_chatbot.md#un-archive-a-chatbot).
 
 ## Oct 16, 2026
 * **CHANGE** The **Public link** channel is now available to every team. It no longer needs a feature flag to appear in the add-channel dropdown. See [Deploy your chatbot with a public link](how-to/channels/deploy_public_link_channel.md).
@@ -99,7 +99,7 @@ hide:
 
 ## Oct 13, 2026
 * **MIGRATION** Removed the OpenAI models `o4-mini`, `o3-mini`, `gpt-4`, `gpt-4.1-nano` and `gpt-3.5-turbo` ahead of OpenAI's shutdown on Oct 23, 2026. Chatbots, pipelines, assistants and evaluators using them now use `gpt-5.6-sol` (replacing `o4-mini`, `o3-mini` and `gpt-4`) or `gpt-5.6-terra` (replacing `gpt-4.1-nano` and `gpt-3.5-turbo`), and affected teams receive an in-app notification. Azure OpenAI versions of these models are not affected. See [Model Lifecycle and Deprecation](concepts/team/integrations/llm_providers.md#model-lifecycle-and-deprecation).
-* **NEW** The pipeline builder has three additions: a find button (or Ctrl/Cmd+F) that searches the text on every node and opens the matching node, tool-name autocomplete in LLM node prompts for the tools enabled on that node, and a **Help** button in LLM and Router prompt editors that asks an AI assistant to suggest a revised prompt you can edit, accept or reject. See [Search and get prompt help in the pipeline editor](how-to/pipeline_editor_search_and_prompt_help.md).
+* **NEW** The pipeline builder has three additions: a find button (or Ctrl/Cmd+F) that searches the text on every node and opens the matching node, tool-name autocomplete in LLM node prompts for the tools enabled on that node, and a **Help** button in LLM and Router prompt editors that asks an AI assistant to suggest a revised prompt you can edit, accept or reject. See [Search and get prompt help in the pipeline editor](how-to/chatbots/pipeline_editor_search_and_prompt_help.md).
 
 ## Oct 12, 2026
 * **NEW** `sync_team` has a new `--follow` flag for the cutover: the command keeps running after the first pass and pulls new rows from the source on a configurable interval (default 10 seconds, set with `--interval`) until you stop it with Ctrl+C. `sync_team` also now finds the parent of a row the source created during the sync instead of stopping, unless the parent was deleted or belongs to a chatbot that isn't part of the sync. It also retries after rate-limit responses from the source, and keeps edits made on the target to sessions, chats, participants and participant data. See [team migration](tech-hub/migrate_team.md).

@@ -8,7 +8,7 @@ They help you find the conversations and replies that matter without reading eve
 - **Review the replies on one topic.**
   Set the [node](../pipelines/nodes.md) that writes your clinic referrals to tag its replies `clinic-referral`.
   Then read the tagged replies together to check the advice is safe and clear.
-  See [Tag a Node's Output Messages](../../how-to/tag_node_output.md).
+  See [Tag a Node's Output Messages](../../how-to/chatbots/tag_node_output.md).
 - **See which path a router chose.**
   Tag each route of a [router](../pipelines/router_nodes.md), then find the messages that fell back to the default route.
   See [Tag a Router's Route](../../how-to/routers/tag_router_routes.md).

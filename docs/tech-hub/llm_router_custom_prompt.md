@@ -6,7 +6,7 @@ Use it when **Additional Context** in **Standard** mode cannot meet your require
 ## Write a custom prompt
 
 Write your prompt as a classifier that chooses exactly one keyword, with a clear category and example messages for each route.
-Select **Help** in the prompt editor to have an AI assistant [review it](../how-to/pipeline_editor_search_and_prompt_help.md#ask-for-prompt-help).
+Select **Help** in the prompt editor to have an AI assistant [review it](../how-to/chatbots/pipeline_editor_search_and_prompt_help.md#ask-for-prompt-help).
 
 OCS adds the name of the Default Output after your prompt, so you don't need to name it yourself.
 For example, if the Default Output is `GENERAL`, the model receives this line at the end:

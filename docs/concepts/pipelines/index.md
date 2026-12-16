@@ -72,7 +72,7 @@ Common node types include:
 
 - **[Update Participant Data Node](nodes.md#update-participant-data-node)** — Saves information about the participant for later use in the conversation.
 
-For worked examples combining these node types, see the [Workflow Cookbook](../../how-to/workflow_cookbook.md).
+For worked examples combining these node types, see the [Workflow Cookbook](../../how-to/chatbots/workflow_cookbook.md).
 
 ## How a Pipeline Runs
 

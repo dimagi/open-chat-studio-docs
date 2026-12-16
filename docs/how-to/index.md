@@ -13,13 +13,13 @@ Here you’ll find answers to “How do I...?” types of questions. These guide
 
     ---
 
-    [:octicons-arrow-right-24: Choose an LLM model for your Chatbot](./choose_llm_model.md)
+    [:octicons-arrow-right-24: Choose an LLM model for your Chatbot](chatbots/choose_llm_model.md)
 
-    [:octicons-arrow-right-24: Adjust LLM Node model parameters](./adjust_llm_node_model_parameters.md)
+    [:octicons-arrow-right-24: Adjust LLM Node model parameters](chatbots/adjust_llm_node_model_parameters.md)
 
-    [:octicons-arrow-right-24: Chatbot Workflow Cookbook](./workflow_cookbook.md)  
+    [:octicons-arrow-right-24: Chatbot Workflow Cookbook](chatbots/workflow_cookbook.md)  
 
-    [:octicons-arrow-right-24: Add a knowledge base](./add_a_knowledge_base.md)
+    [:octicons-arrow-right-24: Add a knowledge base](chatbots/add_a_knowledge_base.md)
 
     [:octicons-arrow-right-24: Add a message provider as a channel](./channels/deploy_to_different_channels.md)  
 

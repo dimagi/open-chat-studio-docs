@@ -4,7 +4,7 @@ This guide explains how to call external APIs from inside a Pipeline. You use a 
 
 !!! note Examples
 
-    See [chatbot workflow cookbook](../../how-to/workflow_cookbook.md) for examples of using Python Nodes in a Pipeline
+    See [chatbot workflow cookbook](../../how-to/chatbots/workflow_cookbook.md) for examples of using Python Nodes in a Pipeline
 
 ## Example workflow
 

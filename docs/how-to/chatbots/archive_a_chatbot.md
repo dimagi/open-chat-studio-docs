@@ -34,14 +34,14 @@ Scheduled messages deleted at archive time are not restored.
 
 When you reconnect channels, OCS skips any channel whose identifier another chatbot now uses, and names each skipped channel in a warning.
 It always skips Slack channels.
-To reconnect a skipped channel, free its identifier on the other chatbot if needed, then [add the channel again](channels/deploy_to_different_channels.md).
+To reconnect a skipped channel, free its identifier on the other chatbot if needed, then [add the channel again](../channels/deploy_to_different_channels.md).
 
 ## Common issues
 
-- **A channel is still disconnected after un-archiving.** [Add the channel again](channels/deploy_to_different_channels.md).
+- **A channel is still disconnected after un-archiving.** [Add the channel again](../channels/deploy_to_different_channels.md).
   If another chatbot uses its identifier, free it on that chatbot first.
 
 ## See also
 
 - [Configure Chatbot Settings](configure_chatbot_settings.md)
-- [Deploy your chatbot to different channels](channels/deploy_to_different_channels.md)
+- [Deploy your chatbot to different channels](../channels/deploy_to_different_channels.md)

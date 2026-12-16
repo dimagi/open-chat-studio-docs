@@ -38,6 +38,6 @@ Use the resources below to learn how to create a chatbot and how its pipeline wo
 
 ## See also
 
-- [Configure Chatbot Settings](../../how-to/configure_chatbot_settings.md)
+- [Configure Chatbot Settings](../../how-to/chatbots/configure_chatbot_settings.md)
 - [LLMs](../llm.md)
 - [Channels](../channels.md)

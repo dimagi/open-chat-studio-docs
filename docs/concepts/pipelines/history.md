@@ -60,7 +60,7 @@ Each node using the same shared history contributes its `input` and LLM output t
     This will result in multiple new history entries for every processed participant message.
 
 The most common use case for this will be when you have multiple parallel nodes after an [LLM Router](./router_nodes.md#llm-router-node).
-In the [Workflow Cookbook](../../how-to/workflow_cookbook.md#split-a-chatbot-into-multiple-smaller-chatbots), the general, quiz, and roleplay LLM nodes would likely share one history.
+In the [Workflow Cookbook](../../how-to/chatbots/workflow_cookbook.md#split-a-chatbot-into-multiple-smaller-chatbots), the general, quiz, and roleplay LLM nodes would likely share one history.
 This gives each node visibility into the larger conversation.
 
 Note that for this particular example, each of the nodes could use a `Global` history to achieve the same thing.

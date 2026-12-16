@@ -34,7 +34,7 @@ To write the whole prompt yourself, see [Choose a prompt mode](#choose-a-prompt-
 
 ## Choose a model
 
-If your routes are easy to tell apart, a cheaper model with low [model parameters](../adjust_llm_node_model_parameters.md) is often enough.
+If your routes are easy to tell apart, a cheaper model with low [model parameters](../chatbots/adjust_llm_node_model_parameters.md) is often enough.
 For example, lower the reasoning effort, verbosity or temperature, where the model offers them.
 
 ## Choose the history type

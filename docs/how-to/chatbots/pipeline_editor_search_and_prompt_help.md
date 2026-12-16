@@ -5,7 +5,7 @@ This guide shows you how to find text across nodes, refer to enabled tools by na
 
 ## Prerequisites
 
-- A [pipeline](../concepts/pipelines/index.md) with at least one [node](../concepts/pipelines/nodes.md).
+- A [pipeline](../../concepts/pipelines/index.md) with at least one [node](../../concepts/pipelines/nodes.md).
 - For prompt help: your server administrator has configured the system agent models (`SYSTEM_AGENT_MODELS_HIGH`, `SYSTEM_AGENT_MODELS_LOW`, and `SYSTEM_AGENT_API_KEYS`).
 
 ## Find text in a pipeline
@@ -29,7 +29,7 @@ Find in pipeline also works when you view a published version.
 
 ## Refer to tools by name in an LLM prompt
 
-While you write the prompt of an LLM node, the editor suggests the names of the [tools](../concepts/tools.md) enabled on that node.
+While you write the prompt of an LLM node, the editor suggests the names of the [tools](../../concepts/tools.md) enabled on that node.
 These include agent tools, custom actions, MCP tools, file search, and attach-media.
 
 1. Enable the tool on the LLM node.
@@ -46,7 +46,7 @@ File search is suggested only for local collection indexes, not remote ones.
 
 ## Ask for prompt help
 
-The LLM node and the [LLM Router](routers/llm_router.md) prompt editors have a **Help** button.
+The LLM node and the [LLM Router](../routers/llm_router.md) prompt editors have a **Help** button.
 It asks an AI assistant to review the prompt and suggest a revision.
 On a router, it is available when **Prompt Mode** is **Custom (Advanced)**, not for **Additional Context**.
 
@@ -56,10 +56,10 @@ On a router, it is available when **Prompt Mode** is **Custom (Advanced)**, not 
 4. Review the revised prompt, shown as a diff with short notes on each change.
 5. Edit the revision if needed, then accept or reject it.
 
-The revision keeps exactly the same [prompt variables](../concepts/prompt_variables.md) as the original and uses only variables allowed for that node type.
+The revision keeps exactly the same [prompt variables](../../concepts/prompt_variables.md) as the original and uses only variables allowed for that node type.
 If the assistant cannot produce a valid revision, it returns the original prompt with a note that explains why.
 
 ## See also
 
-- [Node Types](../concepts/pipelines/nodes.md)
-- [Prompt](../concepts/llm.md#prompt)
+- [Node Types](../../concepts/pipelines/nodes.md)
+- [Prompt](../../concepts/llm.md#prompt)

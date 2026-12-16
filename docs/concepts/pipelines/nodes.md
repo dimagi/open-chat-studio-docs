@@ -13,7 +13,7 @@ graph LR
 For examples, see:
 
 1. A [simple example](./index.md#a-simple-example) of a pipeline with one node.
-2. The [chatbot workflow cookbook](../../how-to/workflow_cookbook.md), which has pipelines using different combinations of these node types.
+2. The [chatbot workflow cookbook](../../how-to/chatbots/workflow_cookbook.md), which has pipelines using different combinations of these node types.
 
 ## Node Warnings and Errors
 
@@ -43,16 +43,16 @@ You can configure:
 - A [prompt](../llm.md#prompt) for instructions on how to respond
 - [Prompt variables](../prompt_variables.md) to insert dynamic content
 - A [history setting](history.md) for conversation memory
-- [Temperature and effort parameters](../../how-to/adjust_llm_node_model_parameters.md) to control output style and depth
+- [Temperature and effort parameters](../../how-to/chatbots/adjust_llm_node_model_parameters.md) to control output style and depth
 - [Tools](../tools.md) for additional actions
 - [Collections](../collections/index.md) for indexed collections to base responses on your documents (RAG), or media collections to send files to participants.
   For indexed collections, the **Generate Citations** setting controls whether answers [show source links](../collections/indexed_collections/citations.md).
-- A **Message Tag** to [tag every reply from the node](../../how-to/tag_node_output.md)
+- A **Message Tag** to [tag every reply from the node](../../how-to/chatbots/tag_node_output.md)
 - [Metadata filters](../../how-to/collections/filter_collection_search_by_metadata.md) to limit an indexed collection search to rows with matching metadata
 - [Custom Actions](../llm_custom_action.md) to connect to external systems and retrieve information or complete tasks
 
 See [Configure an LLM Node](../../tutorials/configure_llm_node.md) for a step-by-step tutorial on setting one up.
-To name enabled tools in the prompt or get AI help reviewing it, see [Search and Get Prompt Help in the Pipeline Editor](../../how-to/pipeline_editor_search_and_prompt_help.md).
+To name enabled tools in the prompt or get AI help reviewing it, see [Search and Get Prompt Help in the Pipeline Editor](../../how-to/chatbots/pipeline_editor_search_and_prompt_help.md).
 
 ## Routing Nodes
 
@@ -67,7 +67,7 @@ You write a template that mixes fixed text with placeholders.
 At runtime, the node fills in the placeholders using information about the current message, the participant, and the pipeline state.
 
 Use this node to reformat a previous node's output, build a prompt for a downstream LLM node, or compose a personalized message.
-It has a **Message Tag** field to [tag the messages it produces](../../how-to/tag_node_output.md).
+It has a **Message Tag** field to [tag the messages it produces](../../how-to/chatbots/tag_node_output.md).
 
 See the [Render a Template and Send an Email Node](../../tech-hub/template_and_email_nodes.md#render-a-template-node) reference for the full variable list and template syntax.
 
@@ -77,7 +77,7 @@ The Send an Email node sends an email as part of a pipeline run.
 The node acts as a passthrough: its output is identical to its input.
 Inserting it into a pipeline does not change what the next node receives.
 
-See the [Send an Email How-to Guide](../../how-to/send_email_node.md) for steps and example use cases.
+See the [Send an Email How-to Guide](../../how-to/chatbots/send_email_node.md) for steps and example use cases.
 
 See the [Render a Template and Send an Email Node](../../tech-hub/template_and_email_nodes.md#send-an-email-node) reference for recipient field syntax, template variables, and prompt examples.
 
@@ -114,7 +114,7 @@ Execute custom Python code for logic, data processing, or external API calls.
 - **[Attachments](../../tech-hub/python_node_state_and_attachments.md#attachments)** — access files uploaded by the participant and read their contents (text, PDF, DOCX, XLSX, and others — see [supported file types](../../tech-hub/python_node_state_and_attachments.md#supported-file-types)).
 - **[HTTP client](../../tech-hub/external-api-calls/http_client.md)** — make secure HTTP requests to external APIs using the built-in `http` global.
 - **[Debugging](../../tech-hub/python_node.md#debugging-with-print)** — use `print()` to capture diagnostic output, visible in the trace detail view.
-- **[Message Tag](../../how-to/tag_node_output.md)** — a field that tags every message the node produces.
+- **[Message Tag](../../how-to/chatbots/tag_node_output.md)** — a field that tags every message the node produces.
 
 See the [Python Node](../../tech-hub/python_node.md) page for full documentation.
 
@@ -132,4 +132,4 @@ See [OpenAI Assistants (Removed)](../assistants.md) for background and the [migr
 - [Router Nodes](router_nodes.md)
 - [Conversation History](history.md)
 - [Parallel Pipelines](parallel.md)
-- [Workflow Cookbook](../../how-to/workflow_cookbook.md)
+- [Workflow Cookbook](../../how-to/chatbots/workflow_cookbook.md)

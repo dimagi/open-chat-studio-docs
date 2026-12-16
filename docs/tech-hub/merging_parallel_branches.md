@@ -83,4 +83,4 @@ The `Merge` node will get outputs from `NodeA` and either `NodeB` or `NodeC`. Yo
 
 - [Parallel Pipelines](../concepts/pipelines/parallel.md) — the execution model behind uneven and optional branches
 - [Python Node](python_node.md) — full reference for `require_node_outputs`, `wait_for_next_input`, `get_node_output`, and the other Python node utility functions
-- [Workflow Cookbook](../how-to/workflow_cookbook.md) — worked examples combining routers, Python nodes, and other node types
+- [Workflow Cookbook](../how-to/chatbots/workflow_cookbook.md) — worked examples combining routers, Python nodes, and other node types

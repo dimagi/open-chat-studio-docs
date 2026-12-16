@@ -4,12 +4,12 @@ title: Adjust LLM Node Model Parameters
 
 # Adjust LLM Node Model Parameters
 
-This guide walks you through adjusting the LLM model parameters on an [LLM node](../concepts/pipelines/nodes.md#llm-node) in your chatbot [pipeline](../concepts/pipelines/index.md). It assumes you already have a chatbot or pipeline open for editing.
+This guide walks you through adjusting the LLM model parameters on an [LLM node](../../concepts/pipelines/nodes.md#llm-node) in your chatbot [pipeline](../../concepts/pipelines/index.md). It assumes you already have a chatbot or pipeline open for editing.
 
 !!! note "Before you start"
     Choose your LLM model first — see [Choose an LLM Model](choose_llm_model.md). The parameters available in the settings panel depend on the model you select.
 
-    If you don't have an LLM node set up yet, see [Configure an LLM Node](../tutorials/configure_llm_node.md) for a full walkthrough for the basic setup.
+    If you don't have an LLM node set up yet, see [Configure an LLM Node](../../tutorials/configure_llm_node.md) for a full walkthrough for the basic setup.
 
 ## Step 1 — Open the node settings
 
@@ -60,7 +60,7 @@ See [Adaptive thinking](#adaptive-thinking) in the parameter reference below for
 ## Troubleshooting
 
 **The model I want does not appear in the list.**
-Your team may not have that provider configured. Ask your team administrator or see [LLM Providers](../concepts/team/integrations/llm_providers.md).
+Your team may not have that provider configured. Ask your team administrator or see [LLM Providers](../../concepts/team/integrations/llm_providers.md).
 
 **Responses are being cut off.**
 The max output token limit may be too low. Raise it in the node settings. If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference below.
@@ -68,8 +68,8 @@ The max output token limit may be too low. Raise it in the node settings. If you
 ## See also
 
 - [Choose an LLM Model](choose_llm_model.md) — guidance on picking the right model for your use case
-- [Large Language Models](../concepts/llm.md) — conceptual overview of temperature and effort
-- [LLM Providers](../concepts/team/integrations/llm_providers.md) — configuring provider credentials
+- [Large Language Models](../../concepts/llm.md) — conceptual overview of temperature and effort
+- [LLM Providers](../../concepts/team/integrations/llm_providers.md) — configuring provider credentials
 
 ---
 
@@ -104,7 +104,7 @@ Set the effort level to guide how much the model reasons; set Max output tokens 
 ### Max output tokens
 
 !!! note "Distinct from the max token limit"
-    This is a different limit from the model's [max token limit](../concepts/llm.md#max-token-limit). Both limits apply simultaneously.
+    This is a different limit from the model's [max token limit](../../concepts/llm.md#max-token-limit). Both limits apply simultaneously.
 
 This is a hard cap on generated **output** tokens only — it does not affect input consumption. If reached, the output is truncated mid-sentence and OCS may not display an explicit error.
 
