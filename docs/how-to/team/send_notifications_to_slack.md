@@ -1,6 +1,6 @@
 # Send Notifications to Slack
 
-This guide shows how to post your team's [notifications](../../concepts/notifications.md) to a Slack channel.
+This guide shows how to post your team's [notifications](../../concepts/notifications.md) to a Slack channel, so your team sees them in Slack.
 For how notification channels and levels work, see [Team Settings: Notifications](../../concepts/team/notifications.md).
 
 ## Prerequisites
@@ -20,8 +20,7 @@ If your team has no Slack workspace, the **Notifications** section shows this no
 The **Add channel** button is disabled until a workspace is linked.
 
 1. Click **Connect a Slack workspace** in the notice.
-   This link appears only if you have permission to add messaging providers and Slack is configured on the instance.
-   If you don't see it, your [User Group](../../concepts/team/groups.md) may not include that permission, or Slack may not be configured on the instance.
+   If you don't see this link, Slack may not be configured on the instance.
 2. Follow the Slack OAuth flow to add a Slack messaging provider.
    See [Configure a messaging provider](../../tutorials/configure_msg_providers.md).
 3. Return to **Team Settings → Notifications**.
@@ -37,7 +36,7 @@ The **Add channel** button is disabled until a workspace is linked.
 5. In **Level**, choose **Info**, **Warning** or **Error**.
    OCS posts only notifications at or above this level.
 6. Leave **Enabled** selected to start posting, or clear it to save the channel without posting.
-7. Save the channel.
+7. Click **Create**.
 
 When you save, OCS checks the channel name with Slack.
 If Slack can't find the channel, OCS still saves the name as you entered it.
@@ -49,22 +48,22 @@ See [Notification channels](../../concepts/team/notifications.md#notification-ch
 
 Use the actions in the channel table:
 
-- To change the workspace, channel name or level, edit the channel.
-- To stop posting but keep the channel, edit it and clear **Enabled**.
-- To remove the channel, delete it.
+- To change the workspace, channel name or level, click the pencil icon, make your changes, and click **Update**.
+- To stop posting but keep the channel, click the pencil icon, clear **Enabled**, and click **Update**.
+- To remove the channel, click the trash icon.
 
-## Troubleshooting
+## Common issues
 
 - **"This Slack workspace already has a notification channel at this level."**
   A team can have only one channel for each workspace and level.
   Edit the existing channel, or choose a different level.
 - **Nothing appears in Slack.**
-  Check that **Enabled** is selected, the channel name is correct, and the Open Chat Studio Slack app is installed in the workspace.
+  Check that **Enabled** is selected and the channel name is correct.
+  Check that the Open Chat Studio Slack app is installed in the workspace.
   Check that the notification's level is at or above the channel's level.
 - **The Add channel button is disabled.**
-  Your team has no Slack workspace linked. See [Connect a Slack workspace](#connect-a-slack-workspace).
-- **The Notifications section is missing.**
-  Your [User Group](../../concepts/team/groups.md) needs permission to view notification channels.
+  Your team has no Slack workspace linked.
+  See [Connect a Slack workspace](#connect-a-slack-workspace).
 
 ## See also
 
