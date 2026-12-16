@@ -5,16 +5,16 @@ Open Chat Studio regularly checks whether each Custom Action is available so you
 ## How Custom Action health checks work
 
 Automatic checks run once every hour.
-They cover only Custom Actions that a chatbot can call: the action must be used in the pipeline of at least one chatbot that is not archived.
+They cover only Custom Actions that a chatbot can call.
+The action must be used in the pipeline of at least one chatbot that is not archived.
 In the chatbot's working version, at least one of the operations selected on the node must still be allowed on the Custom Action.
 Custom Actions used only by archived chatbots, or not used at all, are not checked automatically.
 
-If a check finds that a previously working Custom Action has gone down,
-a [notification](../../concepts/notifications.md) is sent to team members who can manage Custom Actions.
+If a check finds that a previously working Custom Action has gone down, a [notification](../../concepts/notifications.md) is sent to team members who can manage Custom Actions.
 
 ## Viewing health status
 
-You can view the health status of your Custom Actions in two places in the [Developers](../../concepts/team/developer.md) section of Team Settings:
+You can view the health status of your Custom Actions in two places in the [Developers](../../concepts/team/developer.md) section of **Team Settings**:
 
 1. **Custom Actions table**: The list of Custom Actions gives you a quick view of which services are available, along with a status indicator.
 2. **Custom Action page**: When you open a Custom Action for your team, you can check its status while updating the configuration.
@@ -39,14 +39,17 @@ A Custom Action can report one of the following states:
 
 - **Up**: the external service is reachable and responds successfully to the health check
 - **Down**: the external service could not be reached or returned an error
-- **Unknown**: no health check has completed yet. This can occur when:
+- **Unknown**: no health check has completed yet.
+  This can occur when:
     - the health check endpoint has not been configured for the Custom Action
     - the Custom Action was recently created and the automatic health check task has not yet run
 
-For a Custom Action that no chatbot uses, the status shown is the result of the last check that ran, which may be out of date. Run a manual check to refresh it.
+For a Custom Action that no chatbot uses, the status shown comes from the last check that ran.
+That result may be out of date.
+Run a manual check to refresh it.
 
 !!! tip "Troubleshooting"
-    If a Custom Action shows as "Down" or is not behaving as expected, verify that:
+    If a Custom Action shows as **Down** or is not behaving as expected, verify that:
 
     - the base URL is correct and accessible
     - your Authentication Provider credentials are valid

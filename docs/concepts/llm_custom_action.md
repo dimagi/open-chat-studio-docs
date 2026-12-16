@@ -27,7 +27,7 @@ To check whether it suits your service, see [When to use a Custom Action](../tec
 
 ## Keeping track of problems
 
-Open Chat Studio checks each Custom Action regularly and shows whether the service is available.
+Open Chat Studio regularly checks each Custom Action that a chatbot uses and shows whether the service is available.
 It also sends a [notification](notifications.md) when the service goes down or when a call fails during a conversation.
 
 ## Next steps

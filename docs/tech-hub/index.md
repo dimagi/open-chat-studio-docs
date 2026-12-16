@@ -14,7 +14,7 @@ You need the Super Admin, Chatbot Admin, or Team Admin role to access most of th
 
 - **[Collections](collections/index.md)** — Reference for advanced [indexed collection](../concepts/collections/indexed_collections/index.md) features: embedding model and chunking settings, and syncing from GitHub or Confluence with document sources.
 - **[Custom Actions](custom_action/index.md)** — Integrate external services into chatbots via OpenAPI schemas.
-  Covers configuration, health monitoring, and testing of Custom Actions.
+  Covers configuration, health monitoring, testing, and tracing of Custom Actions.
 - **[Calling External APIs](external-api-calls/index.md)** — Use the built-in HTTP client inside Python nodes to securely call third-party APIs from a Pipeline workflow.
 - **[Python Node](python_node.md)** — Write custom Python code inside a Pipeline to perform logic, process data, manage session state, and make HTTP requests to external services.
 - **[Merging Parallel Branches](merging_parallel_branches.md)** — Python node patterns for merging pipeline branches predictably, including branches that run an uneven number of times or run conditionally.
