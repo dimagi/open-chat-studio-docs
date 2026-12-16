@@ -54,8 +54,6 @@ Use the **Annotation Queue** filter to find sessions by queue membership:
 Saved filters keep working after you rename a queue.
 The same filter is in the dataset session pickers and the queue's **Add Sessions** picker.
 
-The column and filter appear only if you have permission to view annotation queues.
-
 ## See also
 
 - [Sessions](../../concepts/conversations/sessions.md)

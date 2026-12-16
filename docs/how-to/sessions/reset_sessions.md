@@ -41,7 +41,7 @@ This command is available on all channels except **Web** and **Slack**.
 
 ### User reset manually from the OCS Admin UI
 
-When viewing the session detail on the Chatbot Review page, an OCS user with permission to manage sessions has two options:
+When viewing the session detail on the Chatbot Review page, an OCS user has two options:
 
 - **End Session** — ends the current session.
   This does not start a new one.

@@ -40,7 +40,7 @@ The chatbot's search returns only rows whose `district` metadata is `Khayelitsha
 - Matching is exact and case-sensitive.
   `Khayelitsha` does not match `khayelitsha`.
 - If no row matches, the search tool tells the model which filters it applied.
-  The model can then tell the participant that nothing matched instead of guessing.
+  The model can then tell the [participant](../../concepts/conversations/sessions.md#session-scope) that nothing matched instead of guessing.
 
 ## Common issues
 

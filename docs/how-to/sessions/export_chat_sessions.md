@@ -9,8 +9,6 @@ For example, export last month's sessions to review the conversation details in 
 ## Prerequisites
 
 - A chatbot with at least one session.
-- A role that can export chat transcripts.
-  See [Groups](../../concepts/team/groups.md).
 
 ## Export the sessions
 
@@ -35,7 +33,7 @@ The **Message Type** column shows who sent each message:
 
 A session created through the API can also have `system` messages, if the request to create it included them.
 
-Session columns, such as **Session [Tags](../../concepts/conversations/tags.md)**, repeat on every row of the session.
+Session columns, such as **Session Tags**, repeat on every row of the session.
 
 !!! note "No export on the All Sessions screen"
     The **All Sessions** screen has no export.
@@ -55,7 +53,6 @@ Session columns, such as **Session [Tags](../../concepts/conversations/tags.md)*
   For example, `Safety review (Completed), Tone review (Pending)` means the session is in two queues.
   Its review in the Safety review queue is complete, and its review in the Tone review queue has not started.
   The column comes after **Session Tags**.
-  It is available only if you have permission to view annotation queues.
 - **Session Comments**: the comments your team added to the session.
   Each comment shows the username and the text, for example `<amina>: "Follow up next week"`.
   Several comments are separated by ` | `.
@@ -74,7 +71,7 @@ Session columns, such as **Session [Tags](../../concepts/conversations/tags.md)*
     - `flagged`: the check flagged the message.
     - `skipped`: the check did not run, for example because the moderation provider returned an error.
 
-Column positions change with the columns you select and your permissions.
+Column positions change with the columns you select.
 If you process the export with a script, refer to columns by header name rather than by position.
 
 ## See also
