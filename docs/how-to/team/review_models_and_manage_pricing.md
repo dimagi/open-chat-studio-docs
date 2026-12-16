@@ -1,38 +1,37 @@
 # Review Models and Manage Pricing
 
-Use the **Models** tab on an [LLM provider's edit page](../concepts/team/integrations/llm_providers.md#provider-edit-page-tabs) to compare the pricing and context size of the models the provider can run.
+Use the **Models** tab on an [LLM provider's edit page](../../concepts/team/integrations/llm_providers.md#provider-edit-page-tabs) to compare the pricing and context size of the provider's models.
 Global pricing is the default price OCS sets for each model.
 If your team pays different prices, or a model has no pricing, you can set your own.
 These prices apply only to your team.
 
 ## Prerequisites
 
-- A [configured LLM provider](../tutorials/configure_llm_providers.md) in your team, already saved.
+- A [configured LLM provider](../../tutorials/configure_llm_providers.md) in your team, already saved.
   The **Models** tab appears only once the provider exists.
 
 ## Review the models
 
-Review the models to compare pricing and context sizes before you [choose a model](chatbots/choose_llm_model.md), or to check what your team is charged for.
+Review the models before you [choose a model](../chatbots/choose_llm_model.md), or to check the prices that apply to your team.
 
 1. Go to your team's **LLM and Embedding Model Service Providers** settings.
-2. Edit the provider, then open the **Models** tab.
+2. Click the pencil icon on the provider, then open the **Models** tab.
 
-![Models tab listing each model's role, price per 1M tokens, and context size](../assets/images/LLM_models_with_pricing.png)
+![Models tab listing each model's role, price per 1M tokens, and context size](../../assets/images/LLM_models_with_pricing.png)
 
 - The **Role** column shows whether a model is a chat or an embedding model.
   The filter pills (**All**, **Chat**, **Embedding**, and **Custom**) narrow the list.
-- **Pricing per 1M** shows prices in US dollars per 1M [tokens](../concepts/llm.md#tokens).
+- **Pricing per 1M** shows prices in US dollars per 1M [tokens](../../concepts/llm.md#tokens).
   Each price the model has is labeled **in**, **out**, **cached**, or **cache-write**.
   A chat model with no pricing shows **No pricing configured**, so [set pricing](#set-or-override-pricing) to add it.
   Embedding models show a dash instead of prices.
-  A **manual** badge next to the prices means they were entered by hand, which includes prices your team set with [Set or override pricing](#set-or-override-pricing).
+  A **manual** badge means the prices were entered by hand, including [prices your team set](#set-or-override-pricing).
   A row that shows prices but no badge uses the standard global pricing.
-  A row showing **No pricing configured** has no prices yet, so it needs [pricing set](#set-or-override-pricing).
-- **Context** is the model's [max token limit](../concepts/llm.md#max-token-limit).
+- **Context** is the model's [max token limit](../../concepts/llm.md#max-token-limit).
 
 ## Set or override pricing
 
-Override pricing when your team pays different prices from the global pricing, for example under a discounted contract with Anthropic.
+Override pricing when your team's prices differ from global pricing, for example under a discounted Anthropic contract.
 Set pricing when a model shows **No pricing configured**.
 
 1. On the model's row, click the pencil icon (**Override pricing for this team**).
@@ -57,7 +56,6 @@ A [custom model](#work-with-custom-models) has no global pricing, so it has no r
 
 ## Work with custom models
 
-Custom models behave differently from pre-configured ones in the ways listed below.
 A **custom** badge marks a model your team added.
 It appears under both the **Chat** and **Custom** filters.
 To add one, see [Add a Custom LLM Model](add_custom_llm_model.md).
@@ -69,10 +67,10 @@ To add one, see [Add a Custom LLM Model](add_custom_llm_model.md).
 
 ## Find deprecated models
 
-Deprecated models are hidden by default, so a model you expect may seem to be missing from the list.
-They stay hidden until you select the **Show deprecated** checkbox.
+Deprecated models are hidden by default.
+Select the **Show deprecated** checkbox to see them.
 
-For why models are deprecated, see [Model Lifecycle and Deprecation](../concepts/team/integrations/llm_providers.md#model-lifecycle-and-deprecation).
+For why models are deprecated, see [Model Lifecycle and Deprecation](../../concepts/team/integrations/llm_providers.md#model-lifecycle-and-deprecation).
 
 ## Common issues
 
@@ -89,7 +87,7 @@ For why models are deprecated, see [Model Lifecycle and Deprecation](../concepts
 
 ## See also
 
-- [Choose an LLM Model for Your Chatbot](chatbots/choose_llm_model.md) — pick a model once you've compared pricing and context sizes
+- [Choose an LLM Model for Your Chatbot](../chatbots/choose_llm_model.md) — pick a model once you've compared pricing and context sizes
 - [Add a Custom LLM Model](add_custom_llm_model.md) — add a model that isn't pre-configured, including naming conventions per provider
-- [LLM Service Providers](../concepts/team/integrations/llm_providers.md) — what providers and models are, and how model deprecation works
-- [Large Language Models (LLMs)](../concepts/llm.md) — tokens and the context window
+- [LLM Service Providers](../../concepts/team/integrations/llm_providers.md) — what providers and models are, and how model deprecation works
+- [Large Language Models (LLMs)](../../concepts/llm.md) — tokens and the context window

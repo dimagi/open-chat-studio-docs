@@ -68,7 +68,7 @@ A team's files live in a storage backend (such as an S3-compatible bucket), so y
 1. On the source server, go to **Team Settings** and open the **Data** section, headed **Data & migration**.
    This section is only visible to Team Admins.
 2. In the **Download team files** card, select **Download** to export all of the team's files as a zip.
-   See [Download Team Files](../how-to/download_team_files.md) for what the export contains and how long it stays available.
+   See [Download Team Files](../how-to/team/download_team_files.md) for what the export contains and how long it stays available.
 3. Unzip the archive and upload its contents to the target server's storage backend (for example, an S3-compatible bucket).
 
 !!! note "Preserve the folder layout"

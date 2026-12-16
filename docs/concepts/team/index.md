@@ -37,7 +37,7 @@ It lists every external service provider your team has connected, as rows in a s
 A single **Add integration** button connects a new provider in any category.
 
 Every provider's edit page also has a **Usages** tab that shows where your team references that provider.
-See [Find Where a Provider Is Used](../../how-to/find_provider_usages.md).
+See [Find Where a Provider Is Used](../../how-to/team/find_provider_usages.md).
 
 ## Notifications
 

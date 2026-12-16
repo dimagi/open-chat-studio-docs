@@ -90,6 +90,11 @@ plugins:
       how-to/send_email_node.md: how-to/chatbots/send_email_node.md
       how-to/tag_node_output.md: how-to/chatbots/tag_node_output.md
       how-to/workflow_cookbook.md: how-to/chatbots/workflow_cookbook.md
+      how-to/add_custom_llm_model.md: how-to/team/add_custom_llm_model.md
+      how-to/download_team_files.md: how-to/team/download_team_files.md
+      how-to/find_provider_usages.md: how-to/team/find_provider_usages.md
+      how-to/review_models_and_manage_pricing.md: how-to/team/review_models_and_manage_pricing.md
+      how-to/send_notifications_to_slack.md: how-to/team/send_notifications_to_slack.md
       concepts/sessions.md: concepts/conversations/sessions.md
       concepts/session_status.md: concepts/conversations/session_status.md
       concepts/participant_data.md: concepts/conversations/participant_data.md
@@ -183,11 +188,11 @@ nav:
       - Real-Time LLM-as-a-Judge: how-to/evaluations/realtime_llm_judge.md
       - Compare a Judge to Human Annotations: how-to/evaluations/compare-judge-to-human.md
     - Team Settings:
-      - Add a Custom LLM Model: how-to/add_custom_llm_model.md
-      - Review Models and Manage Pricing: how-to/review_models_and_manage_pricing.md
-      - Find Where a Provider Is Used: how-to/find_provider_usages.md
-      - Send Notifications to Slack: how-to/send_notifications_to_slack.md
-      - Download Team Files: how-to/download_team_files.md
+      - Add a Custom LLM Model: how-to/team/add_custom_llm_model.md
+      - Review Models and Manage Pricing: how-to/team/review_models_and_manage_pricing.md
+      - Find Where a Provider Is Used: how-to/team/find_provider_usages.md
+      - Send Notifications to Slack: how-to/team/send_notifications_to_slack.md
+      - Download Team Files: how-to/team/download_team_files.md
     - Migration & Deprecated:
       - how-to/assistants_migration.md
       - Surveys (Removed): how-to/setting_up_a_survey.md

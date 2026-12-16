@@ -31,7 +31,7 @@ You must:
 After saving, the provider page shows a **Models** tab listing the models it supports.
 Each model shows its price per million tokens and its context size, which is the model's [max token limit](../concepts/llm.md#max-token-limit).  
 See [LLM Models](../concepts/team/integrations/llm_providers.md#llm-models) for how to filter the list.
-If your provider, such as LiteLLM, has no pre-configured models, [add a custom model](../how-to/add_custom_llm_model.md).
+If your provider, such as LiteLLM, has no pre-configured models, [add a custom model](../how-to/team/add_custom_llm_model.md).
 
 ## Verifying Your Credentials
 
@@ -55,5 +55,5 @@ Configure the basics for your [LLM Node](configure_llm_node.md).
 
 ## See also
 
-- [Add a Custom LLM Model](../how-to/add_custom_llm_model.md) if you need a model that isn't pre-configured in OCS.
+- [Add a Custom LLM Model](../how-to/team/add_custom_llm_model.md) if you need a model that isn't pre-configured in OCS.
 - [Choose an LLM Model](../how-to/chatbots/choose_llm_model.md)

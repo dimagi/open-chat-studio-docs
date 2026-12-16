@@ -17,13 +17,13 @@ Your team needs a Slack messaging provider before you can add a channel.
 You can use several channels at different levels to send notifications to the right audience.
 For example, Error notifications can go to `#alerts` for the people who fix problems, and Info notifications to `#updates` for everyone else.
 
-See [Send Notifications to Slack](../../how-to/send_notifications_to_slack.md) to connect a workspace and add a channel.
+See [Send Notifications to Slack](../../how-to/team/send_notifications_to_slack.md) to connect a workspace and add a channel.
 
 ## See also
 
 - [Team Settings](index.md)
 - [Notifications](../notifications.md)
-- [Send Notifications to Slack](../../how-to/send_notifications_to_slack.md)
+- [Send Notifications to Slack](../../how-to/team/send_notifications_to_slack.md)
 - [Manage Notifications](../../how-to/manage_notifications.md)
 - [Messaging Providers](integrations/messaging_providers.md)
 - [User Groups](groups.md)
