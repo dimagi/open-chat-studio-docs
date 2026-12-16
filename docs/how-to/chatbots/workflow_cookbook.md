@@ -1,6 +1,8 @@
 # Chatbot Workflow Cookbook
 
-This cookbook collects common pipeline-building patterns, showing how nodes combine to solve real chatbot problems. It assumes you are already familiar with [Pipelines](../../concepts/pipelines/index.md) and the available [Node Types](../../concepts/pipelines/nodes.md). The recipes below focus on the LLM, router, and Python nodes.
+This cookbook collects common pipeline-building patterns, showing how nodes combine to solve real chatbot problems.
+Use these patterns as a starting point for your own chatbot.
+It assumes you are already familiar with [Pipelines](../../concepts/pipelines/index.md) and the available [Node Types](../../concepts/pipelines/nodes.md). The recipes below focus on the LLM, router, and Python nodes.
 
 ## Split a chatbot into multiple smaller chatbots
 
@@ -74,7 +76,7 @@ def main(input, **kwargs):
     return input
 ```
 
-Then in the LLM node prompt you can use the [**temp_state**][prompt_vars] to inject the category:
+Then in the LLM node prompt you can use the [**temporary state**][temp_state] [prompt variable][prompt_vars] to inject the category:
 
 ```text
 The current category is {temp_state.category}
@@ -173,6 +175,14 @@ Instructions:
 ## Making external API calls
 
 Pipelines can call external APIs directly from a [Python node][python] using the built-in `http` client. See [How to call external APIs](../../tech-hub/external-api-calls/index.md) for worked examples that fetch external data, submit data to an external service, and enrich user data with details looked up from a third-party API. For authentication, file upload/download, and error handling, see the [HTTP Client reference](../../tech-hub/external-api-calls/http_client.md).
+
+## See also
+
+- [Pipelines](../../concepts/pipelines/index.md)
+- [Router Nodes](../../concepts/pipelines/router_nodes.md)
+- [Parallel Pipelines](../../concepts/pipelines/parallel.md)
+- [Send an Email from a Pipeline](send_email_node.md)
+- [Tag a Node's Output Messages](tag_node_output.md)
 
 [abort]: ../../tech-hub/python_node.md#python_node.abort_with_message
 [python]: ../../tech-hub/python_node.md

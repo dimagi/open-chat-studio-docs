@@ -1,6 +1,6 @@
 # Tag a Node's Output Messages
 
-Many nodes have a **Message Tag** field.
+Many [pipeline](../../concepts/pipelines/index.md) [nodes](../../concepts/pipelines/nodes.md) have a **Message Tag** field.
 This guide shows you how to use it to make a node automatically tag every message it produces with a [message tag](../../concepts/conversations/tags.md#message-tags-and-session-tags).
 
 Use it when you want to find the messages a node produces, without tagging each by hand.
@@ -13,7 +13,7 @@ To tag a single message yourself, see [Create and Manage Tags](../manage_tags.md
 ## Prerequisites
 
 - A chatbot with an [LLM node](../../concepts/pipelines/nodes.md#llm-node), a [Render a Template node](../../concepts/pipelines/nodes.md#render-a-template-node) or a [Python node](../../concepts/pipelines/nodes.md#python-node).
-- A published version of the chatbot and a channel to chat through, such as a [public link](../channels/deploy_public_link_channel.md#add-a-public-link).
+- A published [version](../../concepts/versioning.md) of the chatbot and a [channel](../../concepts/channels.md) to chat through, such as a [public link](../channels/deploy_public_link_channel.md#add-a-public-link).
 
 ## How do I add a tag to a node's output?
 

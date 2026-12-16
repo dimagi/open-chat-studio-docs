@@ -1,16 +1,17 @@
 # Search and Get Prompt Help in the Pipeline Editor
 
 The pipeline editor helps you work with large pipelines and long prompts.
+It helps you edit node content and improve prompts faster.
 This guide shows you how to find text across nodes, refer to enabled tools by name in an LLM prompt, and get AI suggestions for a prompt.
 
 ## Prerequisites
 
 - A [pipeline](../../concepts/pipelines/index.md) with at least one [node](../../concepts/pipelines/nodes.md).
-- For prompt help: your server administrator has configured the system agent models (`SYSTEM_AGENT_MODELS_HIGH`, `SYSTEM_AGENT_MODELS_LOW`, and `SYSTEM_AGENT_API_KEYS`).
+- For prompt help: your server administrator has configured the system agent models, which power the AI assistant (`SYSTEM_AGENT_MODELS_HIGH`, `SYSTEM_AGENT_MODELS_LOW`, and `SYSTEM_AGENT_API_KEYS`).
 
 ## Find text in a pipeline
 
-Find in pipeline searches the text written on every node: prompts, code, templates, router keywords, node names, and node IDs.
+Find in pipeline searches the text written on every node: prompts, code, templates, [router](../../concepts/pipelines/router_nodes.md) keywords, node names, and node IDs.
 Hidden fields, select fields and router route descriptions are not searched.
 
 1. Select the magnifying glass button next to the add and test buttons on the canvas, or press **Ctrl+F** (**Cmd+F** on macOS).
@@ -20,7 +21,7 @@ Hidden fields, select fields and router route descriptions are not searched.
 The editor selects the node, brings it into view, opens its editor, and briefly highlights the matching field.
 Results are ordered by canvas position, from left to right and then top to bottom.
 
-Find in pipeline also works when you view a published version.
+Find in pipeline also works when you view a published [version](../../concepts/versioning.md).
 
 !!! note
 
@@ -30,7 +31,7 @@ Find in pipeline also works when you view a published version.
 ## Refer to tools by name in an LLM prompt
 
 While you write the prompt of an LLM node, the editor suggests the names of the [tools](../../concepts/tools.md) enabled on that node.
-These include agent tools, custom actions, MCP tools, file search, and attach-media.
+These include agent tools, [custom actions](../../concepts/llm_custom_action.md), Model Context Protocol (MCP) tools, file search, and attach-media.
 
 1. Enable the tool on the LLM node.
 2. In the prompt, start typing the tool name.
@@ -42,7 +43,7 @@ It also appears when it matches the start of any part of the name separated by `
 For example, with One-off Reminder enabled, typing `one` or `remind` suggests `one-off-reminder`.
 
 Built-in provider tools, such as web search and code execution, are not suggested because they have no name the model can refer to.
-File search is suggested only for local collection indexes, not remote ones.
+File search is suggested only for local [collection indexes](../../concepts/collections/indexed_collections/index.md), not remote ones.
 
 ## Ask for prompt help
 
@@ -63,3 +64,5 @@ If the assistant cannot produce a valid revision, it returns the original prompt
 
 - [Node Types](../../concepts/pipelines/nodes.md)
 - [Prompt](../../concepts/llm.md#prompt)
+- [Prompt Variables](../../concepts/prompt_variables.md)
+- [Tools](../../concepts/tools.md)

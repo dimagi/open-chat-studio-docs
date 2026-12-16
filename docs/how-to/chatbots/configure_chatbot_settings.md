@@ -2,6 +2,7 @@
 
 This guide covers the settings on a chatbot's **Settings** tab: voice replies, tracing, consent, the seed message, the unavailable message, and file uploads.
 These settings apply to the whole chatbot, not to a single [pipeline node](../../concepts/pipelines/nodes.md).
+Use them to control what participants experience and how you monitor conversations.
 
 The **Settings** tab is on the chatbot's page, next to **Sessions**, **Versions** and **Events**.
 
@@ -22,13 +23,13 @@ They reach participants on the published chatbot after you [publish a new versio
 
 ## Set up voice replies
 
-Voice replies work on these channels:
+Voice replies work on these [channels](../../concepts/channels.md):
 
 - Telegram.
 - WhatsApp, through Twilio, Turn.io or Meta Cloud API.
 - Facebook Messenger, through Twilio.
 
-Web chat and the chat widget don't send voice replies.
+Web chat and the [chat widget](../../chat_widget/index.md) don't send voice replies.
 The chatbot sends a voice reply only when a synthetic voice is selected.
 
 1. Open the **Settings** tab and click **Edit**.
@@ -109,6 +110,8 @@ See [Reading participant-uploaded files](workflow_cookbook.md#reading-participan
 
 - [Archive and Un-archive a Chatbot](archive_a_chatbot.md)
 - [Chatbots](../../concepts/chatbots/index.md)
+- [Channels](../../concepts/channels.md)
+- [Consent](../../concepts/conversations/consent.md)
 - [Tracing](../../concepts/tracing.md)
 - [Speech Service Providers](../../concepts/team/integrations/speech_providers.md)
 - [Versioning](../../concepts/versioning.md)

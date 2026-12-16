@@ -4,7 +4,9 @@ title: Choose an LLM Model
 
 # Choose an LLM Model
 
-Open Chat Studio supports a range of AI models from providers such as OpenAI, Anthropic, Google, and others. Each model has different strengths. This guide helps you pick the right one for your chatbot without needing a deep technical background.
+Open Chat Studio supports a range of [large language models (LLMs)](../../concepts/llm.md) from providers such as OpenAI, Anthropic, Google, and others. Each model has different strengths.
+The model affects the quality, speed and cost of your chatbot's replies.
+This guide helps you pick the right one without needing a deep technical background.
 
 ## Two model types
 
@@ -36,11 +38,14 @@ The model you choose determines which AI provider is used. For the full list of 
 
 Your team must have credentials configured for a provider before you can use its models. If the model you want is not listed, check with your team administrator or see the guide for [configuring LLM providers](../../tutorials/configure_llm_providers.md).
 
-Different providers may offer the same underlying model type but with different pricing, speed, and availability. To compare prices and context sizes, see [Review Models and Manage Pricing](../review_models_and_manage_pricing.md). If your preferred model is unavailable or too slow, try the equivalent model from another provider.
+Different providers may offer the same underlying model type but with different pricing, speed, and availability. To compare prices and [context sizes](../../concepts/llm.md#max-token-limit), see [Review Models and Manage Pricing](../review_models_and_manage_pricing.md). If your preferred model is unavailable or too slow, try the equivalent model from another provider.
+
+## Next steps
+
+- [Adjust LLM Node Model Parameters](adjust_llm_node_model_parameters.md) — once you have chosen a model, learn how to fine-tune its settings
 
 ## See also
 
 - [Configure an LLM Node](../../tutorials/configure_llm_node.md) — if you haven't set up an LLM node yet, start with this tutorial
-- [Adjust LLM Node Model Parameters](adjust_llm_node_model_parameters.md) — once you have chosen a model, learn how to fine-tune its settings
 - [LLM Providers](../../concepts/team/integrations/llm_providers.md) — understand how providers are configured in your team
 - [Large Language Models](../../concepts/llm.md) — a conceptual overview of how LLMs work

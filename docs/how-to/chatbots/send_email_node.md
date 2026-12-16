@@ -1,6 +1,6 @@
 # Send an Email from a Pipeline
 
-The [Send an Email node](../../concepts/pipelines/nodes.md#send-an-email-node) lets your chatbot trigger an email at any point in a pipeline — without stopping or altering the conversation. Use it to notify an administrator, send a summary to a participant, or alert your team when something important happens.
+The [Send an Email node](../../concepts/pipelines/nodes.md#send-an-email-node) lets your chatbot trigger an email at any point in a [pipeline](../../concepts/pipelines/index.md) — without stopping or altering the conversation. Use it to notify an administrator, send a summary to a participant, or alert your team when something important happens.
 
 !!! note
 
@@ -60,3 +60,9 @@ After a chatbot collects structured information from a participant (such as a su
 ### Alert your team when a threshold is reached
 
 After an [Increment counter](../../tech-hub/tools.md#increment-counter) tool updates a counter in participant data, use a router to check the value. When the threshold is met, route to the Send an Email node to trigger an alert.
+
+## See also
+
+- [Template and Email Nodes](../../tech-hub/template_and_email_nodes.md)
+- [Node Types](../../concepts/pipelines/nodes.md)
+- [LLM Router Configuration](../routers/llm_router.md)

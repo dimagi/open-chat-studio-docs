@@ -4,7 +4,9 @@ title: Adjust LLM Node Model Parameters
 
 # Adjust LLM Node Model Parameters
 
-This guide walks you through adjusting the LLM model parameters on an [LLM node](../../concepts/pipelines/nodes.md#llm-node) in your chatbot [pipeline](../../concepts/pipelines/index.md). It assumes you already have a chatbot or pipeline open for editing.
+This guide walks you through adjusting the LLM model parameters on an [LLM node](../../concepts/pipelines/nodes.md#llm-node) in your chatbot [pipeline](../../concepts/pipelines/index.md).
+These parameters affect how varied the responses are, how long they can be and what they cost.
+This guide assumes you already have a chatbot or pipeline open for editing.
 
 !!! note "Before you start"
     Choose your LLM model first — see [Choose an LLM Model](choose_llm_model.md). The parameters available in the settings panel depend on the model you select.
@@ -42,7 +44,7 @@ Effort (or Reasoning Effort) controls how much internal reasoning the model does
 - For a description of each level, see [Effort](#effort-reasoning-effort) in the parameter reference below.
 
 !!! tip
-    Start with `medium` and only raise it if answers are not thorough enough. Higher effort levels cost more tokens and take longer to respond.
+    Start with `medium` and only raise it if answers are not thorough enough. Higher effort levels cost more [tokens](../../concepts/llm.md#tokens) and take longer to respond.
 
 ## Step 4 — Adjust max output tokens (if shown)
 
@@ -64,12 +66,6 @@ Your team may not have that provider configured. Ask your team administrator or 
 
 **Responses are being cut off.**
 The max output token limit may be too low. Raise it in the node settings. If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference below.
-
-## See also
-
-- [Choose an LLM Model](choose_llm_model.md) — guidance on picking the right model for your use case
-- [Large Language Models](../../concepts/llm.md) — conceptual overview of temperature and effort
-- [LLM Providers](../../concepts/team/integrations/llm_providers.md) — configuring provider credentials
 
 ---
 
@@ -123,3 +119,10 @@ Simple requests tend to finish quickly, and complex ones tend to use more thinki
 A short message such as "yes" can still need substantial reasoning when it continues a complex task from the conversation history.
 
 Refer to [Claude documentation for more on adaptive thinking and what models support it](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking).
+
+## See also
+
+- [Choose an LLM Model](choose_llm_model.md) — guidance on picking the right model for your use case
+- [Large Language Models](../../concepts/llm.md) — conceptual overview of temperature and effort
+- [LLM Providers](../../concepts/team/integrations/llm_providers.md) — configuring provider credentials
+- [Search and Get Prompt Help in the Pipeline Editor](pipeline_editor_search_and_prompt_help.md) — improve the node's prompt
