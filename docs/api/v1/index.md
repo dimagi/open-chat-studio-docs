@@ -10,11 +10,11 @@ Simplified per-tag references for LLM consumption:
 
 * [Channels](./channels.txt){:target="_blank"} — Trigger bot messages or deliver messages directly to users on a channel.
 * [Chat](./chat.txt){:target="_blank"} — The Chat API is designed to be used for integrating chatbots into external systems.
-* [Experiment Sessions](./experiment_sessions.txt){:target="_blank"} — Manage chatbot sessions including session state, and session tags.
 * [Experiments](./experiments.txt){:target="_blank"} — List and retrieve chatbots (formerly 'experiments').
 * [Files](./files.txt){:target="_blank"} — Download the content of files associated with chat messages.
 * [OpenAI](./openai.txt){:target="_blank"} — OpenAI-compatible endpoints for interacting with chatbots.
 * [Participants](./participants.txt){:target="_blank"} — Manage participants, their data, and their schedules.
+* [Sessions](./sessions.txt){:target="_blank"} — Read and manage chatbot sessions, their state, tags and messages.
 
 ## Endpoints
 
@@ -38,18 +38,6 @@ Simplified per-tag references for LLM consumption:
 | POST | `/api/chat/{session_id}/token/` | Renew a chat session's token |
 | POST | `/api/chat/{session_id}/upload/` | Upload files for a chat message |
 | POST | `/api/chat/start/` | Start a new chat session for a widget |
-
-### Experiment Sessions
-
-| Method | Path | Summary |
-| --- | --- | --- |
-| GET | `/api/sessions/` | List Chatbot Sessions |
-| POST | `/api/sessions/` | Create Chatbot Session |
-| GET | `/api/sessions/{id}/` | Retrieve Chatbot Session |
-| POST | `/api/sessions/{id}/end_experiment_session/` | End Chatbot Session |
-| POST | `/api/sessions/{id}/tags/` | Add Tags to Session |
-| DELETE | `/api/sessions/{id}/tags/` | Remove Tags from Session |
-| PATCH | `/api/sessions/{id}/update_state/` | Update Chatbot Session State |
 
 ### Experiments
 
@@ -77,3 +65,15 @@ Simplified per-tag references for LLM consumption:
 | --- | --- | --- |
 | GET | `/api/participants` | List Participants |
 | POST | `/api/participants` | Update Participant Data |
+
+### Sessions
+
+| Method | Path | Summary |
+| --- | --- | --- |
+| GET | `/api/sessions/` | List Chatbot Sessions |
+| POST | `/api/sessions/` | Create Chatbot Session |
+| GET | `/api/sessions/{id}/` | Retrieve Chatbot Session |
+| POST | `/api/sessions/{id}/end_experiment_session/` | End Chatbot Session |
+| POST | `/api/sessions/{id}/tags/` | Add Tags to Session |
+| DELETE | `/api/sessions/{id}/tags/` | Remove Tags from Session |
+| PATCH | `/api/sessions/{id}/update_state/` | Update Chatbot Session State |

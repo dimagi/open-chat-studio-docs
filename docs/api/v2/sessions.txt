@@ -2,9 +2,28 @@ API: Open Chat Studio v2
 Description: Build, deploy and monitor chatbots.
 
 TAG: Sessions
-Description: Pull a team's sessions and messages incrementally, so an external system can keep a copy in sync without re-reading everything.
+Description: Read and manage chatbot sessions, their state, tags and messages.
 
 ENDPOINTS:
+
+GET /api/v2/messages/
+  Summary: List messages changed since a cursor
+  Description: Messages across the team's sessions, in the order they last changed. Store `cursor` from each response and send it on the next pull to receive only messages created or changed since. Rows changed in the last minute are returned on a later pull.
+  Parameters:
+    - chatbot (query, string (optional)): A chatbot's public ID.
+    - cursor (query, string (optional)): The `cursor` from the previous response. Omit it on the first pull.
+    - limit (query, integer (optional)): No description
+    - participant (query, string (optional)): A participant's public ID.
+    - session (query, string (optional)): A session's ID.
+  Responses:
+    200:
+      Content: application/json
+      Schema: MessagePage
+  Security:
+    OAuth2
+      - Required scopes: sessions:read
+    apiKeyAuth
+    tokenAuth
 
 GET /api/v2/sessions/
   Summary: List sessions changed since a cursor
@@ -38,6 +57,28 @@ GET /api/v2/sessions/
     tokenAuth
 
 SCHEMAS:
+
+File:
+  - name: string (required)
+  - content_type: string
+  - size: integer (required)
+  - content_url: string (required)
+
+Message:
+  - id: integer (required)
+  - session_id: string (required)
+  - role: string (required)
+  - content: string (required)
+  - metadata: object (required)
+  - tags: array of string (required)
+  - attachments: array of File (required)
+  - created_at: string (required)
+  - updated_at: string (required)
+
+MessagePage:
+  - cursor: string (required)
+  - has_more: boolean (required)
+  - results: array of Message (required)
 
 Session:
   - id: string (required)
