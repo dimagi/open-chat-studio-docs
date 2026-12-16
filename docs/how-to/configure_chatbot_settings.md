@@ -83,7 +83,7 @@ If the participant had already written a message, the chatbot answers that messa
 Sometimes a chatbot cannot reply, for example when its LLM provider is down or rejects the configured API key.
 Participants then get a default error reply: "Sorry, something went wrong while processing your message. Please try again later".
 
-Configure a unavailable message to send your own text after this default reply.
+Configure an unavailable message to send your own text after this default reply.
 For example, say when to try again or give another way to get help.
 
 1. Open the **Settings** tab and click **Edit**.
