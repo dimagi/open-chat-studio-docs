@@ -152,5 +152,5 @@ Wait for the run to finish, then try again.
 
 - [Create a dataset](create-a-dataset.md)
 - [Add tag rules](add-tag-rules.md)
-- [Compare a judge to human reviewers](compare-judge-to-human.md)
+- [Compare an LLM judge to human annotations](compare-judge-to-human.md)
 - [Evaluations concepts](../../concepts/evaluations/index.md)

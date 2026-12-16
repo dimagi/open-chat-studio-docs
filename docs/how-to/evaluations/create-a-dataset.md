@@ -22,7 +22,7 @@ Before you start, read [Evaluation Datasets](../../concepts/evaluations/dataset.
 
 ## Dataset creation modes
 
-The modes you can choose depend on the evaluation level you picked in step 3:
+The modes you can choose depend on the evaluation level you picked:
 
 - [Clone from sessions](#clone-from-sessions)
 - [Import from annotation queue](#import-from-annotation-queue)
