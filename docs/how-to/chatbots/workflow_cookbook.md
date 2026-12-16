@@ -86,7 +86,7 @@ def main(input, **kwargs):
     return input
 ```
 
-Then in the LLM node prompt you can use the [**temporary state**][temp_state] [prompt variable][prompt_vars] to inject the category:
+Then in the LLM node prompt you can use the `{temp_state}` [prompt variable][prompt_vars] to inject the category:
 
 ```text
 The current category is {temp_state.category}
@@ -191,7 +191,7 @@ Instructions:
 
 Pipelines can call external APIs directly from a [Python node][python] using the built-in `http` client.
 See [How to call external APIs](../../tech-hub/external-api-calls/index.md) for worked examples.
-They fetch external data, submit data to a service, and add details from a third-party API to the conversation.
+The examples fetch external data, submit data to a service, and enrich user data with details from a third-party API.
 For authentication, file upload/download, and error handling, see the [HTTP Client reference](../../tech-hub/external-api-calls/http_client.md).
 
 ## See also
