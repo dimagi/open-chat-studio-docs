@@ -65,6 +65,8 @@ Use the actions in the channel table:
 - **The Add channel button is disabled.**
   Your team has no Slack workspace linked.
   See [Connect a Slack workspace](#connect-a-slack-workspace).
+- **The Notifications section is missing.**
+  Your account can't view notification channels.
 
 ## See also
 
