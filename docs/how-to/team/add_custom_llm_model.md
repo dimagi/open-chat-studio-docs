@@ -50,7 +50,7 @@ Find current model names in [Google's Gemini model documentation](https://ai.goo
 
 An [OpenRouter](../../concepts/team/integrations/llm_providers.md) provider ships with no pre-configured models, so you must add every model you want to use.
 Use the namespaced `vendor/model` name OpenRouter assigns, for example `openai/gpt-4.1-mini` or `anthropic/claude-sonnet-4.6`.
-Most other providers use plain model names, so copy the name exactly as OpenRouter lists it.
+This format differs from the plain names most other providers use, so copy the name exactly as OpenRouter lists it.
 
 Find current model names in [OpenRouter's model list](https://openrouter.ai/models).
 
