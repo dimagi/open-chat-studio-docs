@@ -1,11 +1,11 @@
 # Send Notifications to Slack
 
-This guide shows how to post your team's [notifications](../concepts/notifications.md) to a Slack channel.
-For how notification channels and levels work, see [Team Settings: Notifications](../concepts/team/notifications.md).
+This guide shows how to post your team's [notifications](../../concepts/notifications.md) to a Slack channel.
+For how notification channels and levels work, see [Team Settings: Notifications](../../concepts/team/notifications.md).
 
 ## Prerequisites
 
-- A Slack [messaging provider](../concepts/team/integrations/messaging_providers.md) connected to your team through Slack OAuth.
+- A Slack [messaging provider](../../concepts/team/integrations/messaging_providers.md) connected to your team through Slack OAuth.
   See [Connect a Slack workspace](#connect-a-slack-workspace) if your team doesn't have one.
 - The Open Chat Studio Slack app installed in that Slack workspace.
 
@@ -21,9 +21,9 @@ The **Add channel** button is disabled until a workspace is linked.
 
 1. Click **Connect a Slack workspace** in the notice.
    This link appears only if you have permission to add messaging providers and Slack is configured on the instance.
-   If you don't see it, your [User Group](../concepts/team/groups.md) may not include that permission, or Slack may not be configured on the instance.
+   If you don't see it, your [User Group](../../concepts/team/groups.md) may not include that permission, or Slack may not be configured on the instance.
 2. Follow the Slack OAuth flow to add a Slack messaging provider.
-   See [Configure a messaging provider](../tutorials/configure_msg_providers.md).
+   See [Configure a messaging provider](../../tutorials/configure_msg_providers.md).
 3. Return to **Team Settings → Notifications**.
    The **Add channel** button is now available.
 
@@ -43,7 +43,7 @@ When you save, OCS checks the channel name with Slack.
 If Slack can't find the channel, OCS still saves the name as you entered it.
 
 To send different levels to different audiences, add one channel for each level.
-See [Notification channels](../concepts/team/notifications.md#notification-channels) for an example.
+See [Notification channels](../../concepts/team/notifications.md#notification-channels) for an example.
 
 ## Edit, disable or delete a channel
 
@@ -64,11 +64,11 @@ Use the actions in the channel table:
 - **The Add channel button is disabled.**
   Your team has no Slack workspace linked. See [Connect a Slack workspace](#connect-a-slack-workspace).
 - **The Notifications section is missing.**
-  Your [User Group](../concepts/team/groups.md) needs permission to view notification channels.
+  Your [User Group](../../concepts/team/groups.md) needs permission to view notification channels.
 
 ## See also
 
-- [Team Settings: Notifications](../concepts/team/notifications.md)
-- [Manage Notifications](manage_notifications.md): your personal notification settings
-- [Notifications](../concepts/notifications.md)
-- [Messaging Providers](../concepts/team/integrations/messaging_providers.md)
+- [Team Settings: Notifications](../../concepts/team/notifications.md)
+- [Manage Notifications](../manage_notifications.md): your personal notification settings
+- [Notifications](../../concepts/notifications.md)
+- [Messaging Providers](../../concepts/team/integrations/messaging_providers.md)

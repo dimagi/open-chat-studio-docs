@@ -65,7 +65,7 @@ To try notifications yourself, see the [Manage Notifications](../how-to/manage_n
 
 - [Manage Notifications](../how-to/manage_notifications.md)
 - [Team Settings: Notifications](team/notifications.md)
-- [Send Notifications to Slack](../how-to/send_notifications_to_slack.md)
+- [Send Notifications to Slack](../how-to/team/send_notifications_to_slack.md)
 - [Custom Actions](llm_custom_action.md)
 - [Tools](tools.md)
 - [LLM Providers](team/integrations/llm_providers.md)

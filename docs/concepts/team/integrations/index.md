@@ -46,4 +46,4 @@ For provider-specific setup steps, supported services, models, and credential ve
 ## See also
 
 - [Team Settings](../index.md)
-- [Find Where a Provider Is Used](../../../how-to/find_provider_usages.md)
+- [Find Where a Provider Is Used](../../../how-to/team/find_provider_usages.md)

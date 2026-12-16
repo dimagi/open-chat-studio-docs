@@ -57,4 +57,4 @@ See [Team Settings: Notifications](../notifications.md).
 - [Configure a messaging provider](../../../tutorials/configure_msg_providers.md)
 - [Set up WhatsApp with Turn.io](../../../how-to/channels/turnio_whatsapp.md)
 - [Deploy to WhatsApp via Meta Cloud API](../../../how-to/channels/whatsapp_meta_cloud_api.md)
-- [Send Notifications to Slack](../../../how-to/send_notifications_to_slack.md)
+- [Send Notifications to Slack](../../../how-to/team/send_notifications_to_slack.md)

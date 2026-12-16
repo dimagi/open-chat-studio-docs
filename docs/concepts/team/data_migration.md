@@ -6,7 +6,7 @@ In the **Data & migration** section of Team Settings, Team Admins [export the te
 
 Use this feature to back up the team's files into a single zip archive.
 You can also use it before moving them to another OCS instance as part of a migration.
-See [Download Team Files](../../how-to/download_team_files.md) for how to start an export and what it contains.
+See [Download Team Files](../../how-to/team/download_team_files.md) for how to start an export and what it contains.
 
 ## Migrating to another instance
 
@@ -52,5 +52,5 @@ OCS restores the team as it was before deletion was scheduled.
 ## See also
 
 - [Team Settings](index.md)
-- [Download Team Files](../../how-to/download_team_files.md)
+- [Download Team Files](../../how-to/team/download_team_files.md)
 - [Migrate a Team to Another OCS Instance](../../tech-hub/migrate_team.md)

@@ -23,7 +23,7 @@ Reopening Team Settings picks up an export that's still in progress, instead of 
 ### Example
 
 Before migrating a team to another OCS instance, download its files so you can upload them to the target server's storage backend.
-See [Migrate a Team to Another OCS Instance](../tech-hub/migrate_team.md) for the full procedure.
+See [Migrate a Team to Another OCS Instance](../../tech-hub/migrate_team.md) for the full procedure.
 
 ## Expected outcome
 
@@ -41,5 +41,5 @@ Exports are deleted 24 hours after they're created. Select **Regenerate export**
 
 ## See also
 
-- [Data & Migration](../concepts/team/data_migration.md)
-- [Migrate a Team to Another OCS Instance](../tech-hub/migrate_team.md)
+- [Data & Migration](../../concepts/team/data_migration.md)
+- [Migrate a Team to Another OCS Instance](../../tech-hub/migrate_team.md)

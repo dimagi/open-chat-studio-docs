@@ -5,18 +5,18 @@ Open Chat Studio surfaces this on the provider's own edit page, so you don't hav
 
 ## Prerequisites
 
-- An existing [integration](../concepts/team/integrations/index.md) — an LLM, Speech, Messaging, Authentication, or Tracing provider — to look up.
+- An existing [integration](../../concepts/team/integrations/index.md) — an LLM, Speech, Messaging, Authentication, or Tracing provider — to look up.
 - Access to view that provider's edit page in Team Settings.
 
 ## Steps
 
-1. Go to **Team Settings → [Integrations](../concepts/team/integrations/index.md)**.
+1. Go to **Team Settings → [Integrations](../../concepts/team/integrations/index.md)**.
 2. Select **Edit** on the provider you want to check.
 3. Select the **Usages** tab.
 4. Review the categories listed. What you see depends on what references the provider:
     - **Chatbots** — every chatbot that uses the provider, whether directly or through one of its pipelines or channels. Links go to the working version's edit page; references belonging to a published version are tagged with a version badge.
     - **Unlinked Pipelines** / **Unlinked Channels** — pipelines or channels that reference the provider but aren't attached to any chatbot, including archived pipelines. They can't be grouped under a chatbot row, so they get their own category instead.
-    - **Collections** — collections whose [document sources](../concepts/collections/indexed_collections/document_sources.md) reference the provider, rolled up to the owning collection.
+    - **Collections** — collections whose [document sources](../../concepts/collections/indexed_collections/document_sources.md) reference the provider, rolled up to the owning collection.
     - **Evaluators** — LLM evaluators that use the provider (LLM service providers only).
 
     Other object types that reference a provider can also appear, each as its own category named after that object type.
@@ -39,5 +39,5 @@ Say a teammate accidentally commits an OpenAI API key to a public repository. Be
 
 ## See also
 
-- [Team Settings](../concepts/team/index.md)
-- [Integrations](../concepts/team/integrations/index.md)
+- [Team Settings](../../concepts/team/index.md)
+- [Integrations](../../concepts/team/integrations/index.md)

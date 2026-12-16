@@ -25,8 +25,8 @@ It has built-in support for the following providers, each offering a range of mo
 Once a provider is saved, its edit page splits into tabs:
 
 - **Configuration** — where credentials live, along with their [verification state](#credential-verification).
-- **Models** — every model available for this provider, with its price and context size (see [Review Models and Manage Pricing](../../../how-to/review_models_and_manage_pricing.md)).
-- **Usages** — everywhere in your team that references this provider (see [Find Where a Provider Is Used](../../../how-to/find_provider_usages.md)).
+- **Models** — every model available for this provider, with its price and context size (see [Review Models and Manage Pricing](../../../how-to/team/review_models_and_manage_pricing.md)).
+- **Usages** — everywhere in your team that references this provider (see [Find Where a Provider Is Used](../../../how-to/team/find_provider_usages.md)).
 
 ## LLM Models
 
@@ -35,16 +35,16 @@ These include models that power chatbot conversations and embedding models used 
 
 The **Models** tab shows each model's price and context size, so you can compare cost before choosing a model.
 Prices start from OCS's global rates, and your team can override them for its own negotiated rates without affecting other teams.
-See [Review Models and Manage Pricing](../../../how-to/review_models_and_manage_pricing.md) to filter the list, read prices, and set your own.
+See [Review Models and Manage Pricing](../../../how-to/team/review_models_and_manage_pricing.md) to filter the list, read prices, and set your own.
 
-If a model you need isn't pre-configured, see [Add a Custom LLM Model](../../../how-to/add_custom_llm_model.md) for how to add one.
+If a model you need isn't pre-configured, see [Add a Custom LLM Model](../../../how-to/team/add_custom_llm_model.md) for how to add one.
 
 !!! note "LiteLLM and OpenRouter have no pre-configured models"
 
     LiteLLM connects to a model gateway you run yourself, so Open Chat Studio can't know in advance which models it serves.
     OpenRouter gives access to hundreds of models from many vendors, and Open Chat Studio doesn't pre-configure any of them.
-    After adding either provider, add every model you want to use as a [custom model](../../../how-to/add_custom_llm_model.md).
-    For OpenRouter naming, see [OpenRouter models](../../../how-to/add_custom_llm_model.md#openrouter-models).
+    After adding either provider, add every model you want to use as a [custom model](../../../how-to/team/add_custom_llm_model.md).
+    For OpenRouter naming, see [OpenRouter models](../../../how-to/team/add_custom_llm_model.md#openrouter-models).
 
 ## Credential Verification
 
@@ -131,6 +131,6 @@ Deprecation and removal notifications do not list archived chatbots or their pip
 ## See also
 
 - [Configure LLM Service Providers](../../../tutorials/configure_llm_providers.md) — set up a provider to use in your chatbots
-- [Find Where a Provider Is Used](../../../how-to/find_provider_usages.md) — in your chatbots
-- [Add a Custom LLM Model](../../../how-to/add_custom_llm_model.md) — add a model that isn't pre-configured, including naming conventions per provider
+- [Find Where a Provider Is Used](../../../how-to/team/find_provider_usages.md) — in your chatbots
+- [Add a Custom LLM Model](../../../how-to/team/add_custom_llm_model.md) — add a model that isn't pre-configured, including naming conventions per provider
 - [Large Language Models (LLMs)](../../llm.md) — key LLM concepts such as tokens and context window
