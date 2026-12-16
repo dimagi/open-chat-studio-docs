@@ -5,13 +5,16 @@ You can bring it back later.
 
 ## Archive a chatbot
 
+!!! warning
+    Archiving deletes the chatbot's scheduled messages.
+    Un-archiving does not restore them.
+
 1. Open the chatbot and select the **Settings** tab.
 2. Click **Archive** and confirm.
 
 Archiving does the following:
 
 - It releases the chatbot's channel identifiers, such as a Telegram bot token, so another chatbot can use them.
-- It deletes the chatbot's scheduled messages.
 - It archives the chatbot's pipeline, unless another live chatbot uses it or a static trigger starts it.
 - The pipeline builder of an archived chatbot opens read-only.
 
@@ -35,7 +38,8 @@ To reconnect a skipped channel, free its identifier on the other chatbot if need
 
 ## Common issues
 
-- **A channel is still disconnected after un-archiving.** You did not select the checkbox, another chatbot uses the identifier, or it is a Slack channel.
+- **A channel is still disconnected after un-archiving.** [Add the channel again](channels/deploy_to_different_channels.md).
+  If another chatbot uses its identifier, free it on that chatbot first.
 
 ## See also
 
