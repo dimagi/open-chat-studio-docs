@@ -26,7 +26,7 @@ It appears alongside the provider's built-in models on the [Models tab](../../co
 ## Model naming conventions
 
 Model names must match the exact format used by the provider's API.
-Use lowercase with hyphens as specified by the provider.
+Copy the capitalization and punctuation exactly, including any hyphens, dots and slashes.
 
 ### OpenAI models
 
