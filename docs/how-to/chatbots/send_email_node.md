@@ -23,7 +23,7 @@ The email is sent, and the pipeline continues as normal.
 
 ### Subject
 
-Accepts a plain string or use [template variables](../../tech-hub/template_and_email_nodes.md#shared-template-variable-context) to personalize the subject line.
+Accepts a plain string, which can include [template variables](../../tech-hub/template_and_email_nodes.md#shared-template-variable-context) to personalize the subject line.
 
 **Examples:**
 
@@ -42,14 +42,14 @@ See the [Recipient Field Syntax](../../tech-hub/template_and_email_nodes.md#reci
 
 Optional.
 Accepts a plain string or a Jinja2 template.
-See [Body Field Behavior](../../tech-hub/template_and_email_nodes.md#body-field-behavior) reference for details and an example.
+See the [Body Field Behavior](../../tech-hub/template_and_email_nodes.md#body-field-behavior) reference for details and an example.
 
 When left blank, the node's input is used as the email body.
 This is useful when the previous node in the pipeline has already produced the text you want to send.
 
 ## Template variables
 
-The variables available for the Subject, Recipient, and Body fields are [listed here.](../../tech-hub/template_and_email_nodes.md#shared-template-variable-context)
+See the [shared template variables](../../tech-hub/template_and_email_nodes.md#shared-template-variable-context) for the values available in the Subject, Recipient, and Body fields.
 
 ## Example use cases
 

@@ -13,7 +13,7 @@ For example, a chatbot that is expected to perform multiple functions such as Ro
 In such cases, it can be better to create smaller, narrowly focused prompts.
 Then use a [router][router_nodes] to select which 'mode' the chatbot is currently in.
 
-Here is an example that uses an [LLM Router Node](../../concepts/pipelines/router_nodes.md#llm-router-node)to route the input to one of three linked downstream nodes.
+Here is an example that uses an [LLM Router Node](../../concepts/pipelines/router_nodes.md#llm-router-node) to route the input to one of three linked downstream nodes.
 See [LLM Router Configuration](../routers/llm_router.md) for the step-by-step configuration used here.
 
 ```mermaid
@@ -191,7 +191,7 @@ Instructions:
 
 Pipelines can call external APIs directly from a [Python node][python] using the built-in `http` client.
 See [How to call external APIs](../../tech-hub/external-api-calls/index.md) for worked examples.
-They fetch external data, submit data to a service, and enrich participant data with details from a third-party API.
+They fetch external data, submit data to a service, and add details from a third-party API to the conversation.
 For authentication, file upload/download, and error handling, see the [HTTP Client reference](../../tech-hub/external-api-calls/http_client.md).
 
 ## See also

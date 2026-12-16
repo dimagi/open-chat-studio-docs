@@ -1,7 +1,6 @@
 # Search and Get Prompt Help in the Pipeline Editor
 
-The pipeline editor helps you work with large pipelines and long prompts.
-It helps you edit node content and improve prompts faster.
+The pipeline editor helps you work with large pipelines and long prompts, so you can edit node content and improve prompts faster.
 This guide shows you how to find text across nodes.
 It also covers referring to enabled tools by name in an LLM prompt and getting AI suggestions for a prompt.
 

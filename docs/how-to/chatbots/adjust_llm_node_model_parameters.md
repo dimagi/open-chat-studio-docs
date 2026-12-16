@@ -6,7 +6,6 @@ title: Adjust LLM Node Model Parameters
 
 This guide walks you through adjusting the LLM model parameters on an [LLM node](../../concepts/pipelines/nodes.md#llm-node) in your chatbot [pipeline](../../concepts/pipelines/index.md).
 These parameters affect how varied the responses are, how long they can be and what they cost.
-This guide assumes you already have a chatbot or pipeline open for editing.
 
 ## Prerequisites
 

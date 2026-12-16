@@ -30,8 +30,8 @@ Use this table as a starting point when choosing a model type.
 | Answer general questions and have conversations          | General-purpose           |
 | Provide friendly support or onboarding                   | General-purpose           |
 | Classify or route incoming messages                      | General-purpose           |
-| Summarise documents or rewrite content                   | General-purpose           |
-| Analyse data, reason through a problem, or write code    | Reasoning                 |
+| Summarize documents or rewrite content                   | General-purpose           |
+| Analyze data, reason through a problem, or write code    | Reasoning                 |
 | Handle multi-step workflows requiring careful logic      | Reasoning                 |
 | Produce highly accurate factual answers                  | Reasoning (with effort raised) |
 
