@@ -1,6 +1,6 @@
 # Annotation Export Format
 
-Reference for the CSV and JSONL files exported from an annotation queue. To run an export, see [Export Annotations](../../how-to/annotations/export-annotations.md).
+Reference for the CSV and JSONL files exported from an annotation queue. To run an export, see [Export annotations](../../how-to/annotations/export-annotations.md).
 
 Both formats show each reviewer's scores side by side and list fields in the queue's [field order](../../concepts/annotations/queues.md#field-order).
 For why and when to export, see [Exporting Results](../../concepts/annotations/queues.md#exporting-results).
@@ -23,7 +23,7 @@ Each exported item carries these fields:
 | `item_type` | Always `session`. The format also allows `message`, but OCS doesn't currently create message items. |
 | `session_id` | External UUID of the item's session |
 | `flagged` | Whether the item is flagged |
-| `flags` | List of flag entries recorded on the item (empty when not flagged). Each entry has `user`, `user_id`, `reason` (an empty string when none was given) and `timestamp`. See [Flag an Item](../../how-to/annotations/annotate-items.md#flag-an-item). |
+| `flags` | List of flag entries recorded on the item (empty when not flagged). Each entry has `user`, `user_id`, `reason` (an empty string when none was given) and `timestamp`. See [Flag an item](../../how-to/annotations/annotate-items.md#flag-an-item). |
 | `authoritative_annotator` | Email of the reviewer whose annotation was picked as authoritative for the item; blank if none has been picked. Auto-set on single-reviewer queues; chosen during resolution on multi-reviewer queues. See [Resolving Multi-Reviewer Conflicts](../../concepts/annotations/annotating.md#resolving-multi-reviewer-conflicts). |
 | `annotated_at` | ISO 8601 creation timestamp of the item's most recent annotation. For a flagged item with no annotations, this is an empty string in both CSV and JSONL. |
 

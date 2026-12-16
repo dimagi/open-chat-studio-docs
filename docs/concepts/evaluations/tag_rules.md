@@ -40,5 +40,5 @@ See [Tag reconciliation on rerun](../../tech-hub/evaluations/evaluator-reference
 
 ## See also
 
-- [Add Tag Rules](../../how-to/evaluations/add-tag-rules.md): add rules to an evaluator and check the results.
-- [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md#step-4-optional-add-tag-rules-to-flag-results-automatically): use tag rules to flag sessions from a live chatbot.
+- [Add tag rules](../../how-to/evaluations/add-tag-rules.md): add rules to an evaluator and check the results.
+- [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md#step-4-optional-add-tag-rules-to-flag-results-automatically): use tag rules to flag sessions from a live chatbot.

@@ -1,4 +1,4 @@
-# Run an Evaluation
+# Run an evaluation
 
 Create an evaluation, run it, and read the results.
 An evaluation combines a [dataset](../../concepts/evaluations/dataset.md) with one or more [evaluators](../../concepts/evaluations/evaluators.md).
@@ -19,7 +19,7 @@ flowchart LR
 ## Prerequisites
 
 - A dataset with at least one [dataset item](../../concepts/evaluations/dataset.md).
-  See [Create a Dataset](create-a-dataset.md).
+  See [Create a dataset](create-a-dataset.md).
 - At least one evaluator whose **[Evaluation mode](../../concepts/evaluations/evaluators.md)** matches the dataset's **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**.
 
 ## Create an evaluation
@@ -33,7 +33,7 @@ Under **Evaluations**, click **Add new** and choose:
   This scores a response your chatbot generates, instead of the one stored in the dataset item.
   Generation is available for message-level datasets only.
 - Optional: **Auto-run when new rows are auto-populated**.
-  See [Set Up a Real-Time LLM-as-a-Judge](realtime_llm_judge.md) for how this works and what it costs.
+  See [Set up a real-time LLM-as-a-judge](realtime_llm_judge.md) for how this works and what it costs.
 
 Use **Edit** on the evaluation to change these later.
 

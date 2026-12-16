@@ -1,4 +1,4 @@
-# Annotate Queue Items
+# Annotate queue items
 
 Work through an annotation queue as a reviewer: submit and edit annotations, skip or flag items, and resolve items that reviewers disagree on.
 For the bigger picture, see the [Annotations overview](../../concepts/annotations/index.md).
@@ -6,23 +6,23 @@ For the bigger picture, see the [Annotations overview](../../concepts/annotation
 ## Prerequisites
 
 - An annotation queue that contains sessions.
-  See [Create an Annotation Queue and Add Sessions](create-a-queue.md).
+  See [Create an annotation queue and add sessions](create-a-queue.md).
 
-## Open Your Queue
+## Open your queue
 
 1. In the left sidebar, open **Annotations**.
 2. Click the queue you want to work on.
 
 The queue detail page has two ways to start annotating.
 
-## Choose How to Annotate
+## Choose how to annotate
 
 | Option | Where | What it does |
 |--------|-------|--------------|
 | **[Start Annotating](#start-annotating-a-queue)** | Button at the top of the page | Takes you through the queue in order, one session at a time. It serves only **Pending** and **In Progress** items that you haven't annotated yet, and continues until none are left. |
 | **[Annotate](#annotate-or-edit-a-single-item)** | Button in a row of the **Items** table | Opens that one item, whatever its status. Use it to annotate a specific session, to [edit your annotation](#annotate-or-edit-a-single-item) or to [resolve an item](#resolve-an-item-awaiting-resolution). |
 
-## Start Annotating a Queue
+## Start annotating a queue
 
 1. On the queue detail page, click **Start Annotating**.
    The oldest **Pending** or **In Progress** item that you haven't annotated opens.
@@ -38,7 +38,7 @@ The queue detail page has two ways to start annotating.
 The badge at the top of the page shows how many items you have reviewed, out of all items in the queue.
 The total includes items that are flagged or completed, so the count may not reach the total when you finish.
 
-## Annotate or Edit a Single Item
+## Annotate or edit a single item
 
 Use this to annotate a specific session outside the **Start Annotating** sequence, or to change an annotation you already submitted.
 
@@ -53,13 +53,13 @@ Use this to annotate a specific session outside the **Start Annotating** sequenc
 Saving an edit updates your annotation and recalculates the queue's [aggregate scores](../../concepts/annotations/queues.md#aggregate-scores).
 You can edit only your own annotations.
 
-## Skip an Item
+## Skip an item
 
 Click **Skip** to move to the next item without annotating this one.
 The skipped item stays in the queue.
 Because items are served oldest first, it opens again after you submit the next item.
 
-## Flag an Item
+## Flag an item
 
 Flag an item when something prevents you from annotating it.
 Examples are missing content, a corrupted session, or content that needs a team member's review.
@@ -73,9 +73,9 @@ The item's status changes to **Flagged**.
 See [Flagging Items](../../concepts/annotations/annotating.md#flagging-items) for what a flag records and how flagged items are treated.
 
 The **Flag** button is on the annotation form, so you can only flag an item you haven't annotated yet.
-To return a flagged item to the review workflow, see [Unflag an Item](manage-a-queue.md#unflag-an-item).
+To return a flagged item to the review workflow, see [Unflag an item](manage-a-queue.md#unflag-an-item).
 
-## Resolve an Item Awaiting Resolution
+## Resolve an item awaiting resolution
 
 Use this when an item shows the status **Awaiting resolution**.
 See [Resolving Multi-Reviewer Conflicts](../../concepts/annotations/annotating.md#resolving-multi-reviewer-conflicts) for why and when.
@@ -91,13 +91,13 @@ The item becomes **Completed**, and the chosen annotation shows an **Authoritati
 To choose a different annotation, click **Mark authoritative** on it.
 To undo the choice, click **Clear authoritative**.
 
-## Expected Outcome
+## Expected outcome
 
 - Annotation items move through the statuses described in [Item Status Lifecycle](../../concepts/annotations/annotating.md#item-status-lifecycle).
 - The queue's [progress](../../concepts/annotations/queues.md#monitoring-progress) and [aggregate scores](../../concepts/annotations/queues.md#aggregate-scores) on its detail page update after each submission, edit and authoritative choice.
 
 ## See also
 
-- To analyse the results outside OCS, see [Export Annotations](export-annotations.md).
-- To compare reviewers with an LLM judge, see [Compare an LLM Judge to Human Annotations](../evaluations/compare-judge-to-human.md).
-- To unflag items, change reviewers or edit the queue, see [Manage an Annotation Queue](manage-a-queue.md).
+- To analyse the results outside OCS, see [Export annotations](export-annotations.md).
+- To compare reviewers with an LLM judge, see [Compare an LLM judge to human annotations](../evaluations/compare-judge-to-human.md).
+- To unflag items, change reviewers or edit the queue, see [Manage an annotation queue](manage-a-queue.md).

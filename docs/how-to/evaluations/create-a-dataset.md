@@ -1,4 +1,4 @@
-# Create a Dataset
+# Create a dataset
 
 A dataset is a collection of test cases that an evaluation scores, so the cases you choose decide what it checks.
 Each test case is called a **[dataset item](../../concepts/evaluations/dataset.md)**.
@@ -9,16 +9,16 @@ Before you start, read [Evaluation Datasets](../../concepts/evaluations/dataset.
 ## Prerequisites
 
 - A team with at least one chatbot.
-- Datasets are created from **Evaluations** > **Datasets** in the left navigation.
 
 ## Create a dataset
 
-1. Click the **Add new** button to open the create dataset form.
-2. Enter a name for the dataset.
-3. Choose the **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**: **Message level** or **Session level**.
+1. Go to **Evaluations** > **Datasets** in the left navigation.
+2. Click the **Add new** button to open the create dataset form.
+3. Enter a name for the dataset.
+4. Choose the **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**: **Message level** or **Session level**.
    You cannot change this later, and it decides which creation modes you can use.
-4. Choose a **Dataset creation mode** and follow the steps for that mode below.
-5. Click **Create Dataset**.
+5. Choose a **Dataset creation mode** and follow the steps for that mode below.
+6. Click **Create Dataset**.
 
 ## Dataset creation modes
 
@@ -158,5 +158,5 @@ See [Formula characters in exports and uploads](../../tech-hub/evaluations/datas
 ## Next steps
 
 - Pair the dataset with evaluators and score it.
-  See [Run an Evaluation](run-an-evaluation.md).
-- To keep a session-level dataset up to date from a live chatbot, see [Set Up a Real-Time LLM-as-a-Judge](realtime_llm_judge.md).
+  See [Run an evaluation](run-an-evaluation.md).
+- To keep a session-level dataset up to date from a live chatbot, see [Set up a real-time LLM-as-a-judge](realtime_llm_judge.md).

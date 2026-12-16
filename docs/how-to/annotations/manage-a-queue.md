@@ -1,4 +1,4 @@
-# Manage an Annotation Queue
+# Manage an annotation queue
 
 Edit a queue, unflag an item, remove a session or delete a queue.
 Use these actions to keep a queue accurate as your review work changes.
@@ -7,9 +7,9 @@ For what queues are, see [Annotation Queues](../../concepts/annotations/queues.m
 ## Prerequisites
 
 - An existing annotation queue.
-  See [Create an Annotation Queue and Add Sessions](create-a-queue.md).
+  See [Create an annotation queue and add sessions](create-a-queue.md).
 
-## Edit the Queue Settings
+## Edit the queue settings
 
 In the left sidebar, open **Annotations** and click the edit icon in the queue's row.
 
@@ -24,7 +24,7 @@ OCS keeps annotations, so you can change the number back.
 It may clear authoritative marks that it set automatically, and sets them again when an item meets the requirement.
 If reviews have already been submitted, a confirmation dialog warns that some completed items may reopen.
 
-## Unflag an Item
+## Unflag an item
 
 In the **Items** table, hover over the **Flagged** badge to see who flagged the item and why, then click **unflag**.
 
@@ -36,7 +36,7 @@ See [Item Status Lifecycle](../../concepts/annotations/annotating.md#item-status
     The entries no longer appear in the items table or in [exports](export-annotations.md).
     To keep a record of them, export the queue before you unflag.
 
-## Remove a Session
+## Remove a session
 
 Click the trash icon in the session's row in the **Items** table.
 A dialog lists the annotations and flags that will be deleted.
@@ -45,7 +45,7 @@ Removing a session permanently deletes all its annotations.
 The session itself is not changed.
 If you add the session to the queue again, it returns as a new **Pending** item with no annotations.
 
-## Delete a Queue
+## Delete a queue
 
 Click the trash icon in the queue's row on the **Annotations** page.
 
@@ -59,5 +59,5 @@ The sessions themselves are not changed.
 ## See also
 
 - [Annotation Queues](../../concepts/annotations/queues.md)
-- [Create an Annotation Queue and Add Sessions](create-a-queue.md)
-- [Export Annotations](export-annotations.md)
+- [Create an annotation queue and add sessions](create-a-queue.md)
+- [Export annotations](export-annotations.md)

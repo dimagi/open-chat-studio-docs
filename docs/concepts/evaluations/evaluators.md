@@ -18,7 +18,7 @@ The LLM evaluator uses a language model to evaluate responses against criteria y
 This technique is known as LLM-as-a-judge.
 It can also assess the properties of both the participant's and the chatbot's messages.
 
-For the how-to guide, see [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md).
+For the how-to guide, see [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md).
 
 **Example prompt:**
 
@@ -182,4 +182,4 @@ The **Unarchive** action is only shown to users who have delete permission for e
 - [Evaluator Reference](../../tech-hub/evaluations/evaluator-reference.md): template variables, output validation and tag reconciliation.
 - [Tag Rules](tag_rules.md): tag results that meet a condition.
 - [Evaluation Datasets](dataset.md): the dataset items that evaluators score.
-- [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md): pair evaluators with a dataset and run them.
+- [Run an evaluation](../../how-to/evaluations/run-an-evaluation.md): pair evaluators with a dataset and run them.

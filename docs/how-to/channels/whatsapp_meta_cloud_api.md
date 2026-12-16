@@ -1,7 +1,7 @@
 # Set up WhatsApp with Meta Cloud API
 
 Connect a WhatsApp number to Open Chat Studio (OCS) with the **Meta Cloud API**.
-This is an alternative to [Twilio or Turn.io](turnio_whatsapp.md) as your WhatsApp provider.
+This is an alternative to Twilio or [Turn.io](turnio_whatsapp.md) as your WhatsApp provider.
 Choose it to connect directly to the WhatsApp Business Platform, with no third-party intermediary.
 A webhook is the URL where WhatsApp sends participants' messages to OCS.
 
@@ -346,9 +346,8 @@ This is almost always caused by the system user's access token not having permis
 
 If the chatbot is not reaching participants after the 24-hour service window expires:
 
-- Confirm that the template named `new_bot_message` exists in your Meta Business account under **WhatsApp Manager** > **Account tools** > **Message templates**.
-- Confirm the template status is **Approved**.
-  Templates that are pending review or that have been rejected cannot be sent.
+- Confirm that the template named `ocs_out_of_service_window` exists in your Meta Business account under **WhatsApp Manager** > **Account tools** > **Message templates**.
+- Confirm the template status is **Approved**. Templates that are pending review or that have been rejected cannot be sent.
 - Confirm that the **Template Language Code** in your OCS provider settings matches the language of the approved template exactly (for example, `en` vs `en_US`).
 - Confirm that the template body variable is named `{{1}}` and that the static text surrounding it does not exceed 100 characters.
 - If the template was recently approved, wait a few minutes and try again — there may be a short propagation delay.

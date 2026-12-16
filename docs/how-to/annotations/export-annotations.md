@@ -1,4 +1,4 @@
-# Export Annotations
+# Export annotations
 
 Export a queue's submitted annotations as a CSV or JSONL file.
 Use the export to analyse reviewers' scores outside Open Chat Studio.
@@ -12,16 +12,16 @@ For how exports fit into the review process, see [Exporting Results](../../conce
 ## Prerequisites
 
 - A queue with at least one submitted annotation.
-  See [Annotate Queue Items](annotate-items.md).
+  See [Annotate queue items](annotate-items.md).
 
-## Export a Queue
+## Export a queue
 
 1. In the left sidebar, open **Annotations** and click the queue you want to export.
 2. On the queue detail page, click **Export CSV** or **Export JSONL**.
    - Use **CSV** to open the results in a spreadsheet.
    - Use **JSONL** to process the results programmatically.
 
-## Expected Outcome
+## Expected outcome
 
 Your browser downloads a file named after the queue, ending in `_annotations.csv` or `_annotations.jsonl`.
 It contains every submitted annotation, with each reviewer's scores side by side.
@@ -31,5 +31,5 @@ Items with no annotations are left out, unless they are [flagged](annotate-items
 ## See also
 
 - [Annotation Export Format](../../tech-hub/annotations/export-format.md)
-- [Annotate Queue Items](annotate-items.md)
-- [Manage an Annotation Queue](manage-a-queue.md)
+- [Annotate queue items](annotate-items.md)
+- [Manage an annotation queue](manage-a-queue.md)

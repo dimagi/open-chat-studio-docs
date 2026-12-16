@@ -6,7 +6,7 @@ For a non-technical overview of datasets, evaluators, and how evaluation runs wo
 
 ## Evaluation execution
 
-For the steps to create and start a run, see [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md).
+For the steps to create and start a run, see [Run an evaluation](../../how-to/evaluations/run-an-evaluation.md).
 
 When an evaluation is run, each [dataset item](../../concepts/evaluations/dataset.md) is first passed into the defined chatbot (if applicable).
 The result, with the added generation output, is then passed into each evaluator in parallel.
@@ -37,7 +37,7 @@ When evaluations are run with chatbot generation enabled, temporary sessions are
 
 ### Failed messages
 
-For what a failed dataset item is and how to find and fix them, see [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md#failed-messages).
+For what a failed dataset item is and how to find and fix them, see [Run an evaluation](../../how-to/evaluations/run-an-evaluation.md#failed-messages).
 
 - Failed dataset items show a badge in the results table.
 - Failed results are left out of the aggregates, tags, trends and scores.
@@ -53,4 +53,4 @@ For what a failed dataset item is and how to find and fix them, see [Run an Eval
 - **[Python Evaluator](./python_evaluator.md)** — write custom Python code to score dataset items, for deterministic rules or logic an LLM prompt can't reliably express.
   See [Evaluators](../../concepts/evaluations/evaluators.md#python-evaluator) for when to choose it over the LLM Evaluator.
 - **[Auto-Population Rules](./auto_population.md)** — continuously ingest new sessions from a live chatbot into a session-level dataset, and run delta evaluations on the new dataset items.
-  See [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md) for a worked setup.
+  See [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md) for a worked setup.

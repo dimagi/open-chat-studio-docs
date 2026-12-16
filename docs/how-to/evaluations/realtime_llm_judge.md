@@ -1,4 +1,4 @@
-# Set Up a Real-Time LLM-as-a-Judge
+# Set up a real-time LLM-as-a-judge
 
 Set up an LLM-as-a-judge: an [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) that scores each new chatbot session as it arrives.
 Use it to monitor the quality of a live chatbot without starting evaluation runs by hand.
@@ -75,7 +75,7 @@ See [Output schema](../../concepts/evaluations/evaluators.md#output-schema) for 
 [Tag rules](../../concepts/evaluations/tag_rules.md) apply a tag to a session automatically when an evaluator output field meets a condition.
 Use them to find the sessions you need to review without checking every dataset item.
 Add them in the **Tag Rules** section of the evaluator form.
-See [Add Tag Rules](add-tag-rules.md) for the steps and the [condition types](add-tag-rules.md#conditions-by-field-type).
+See [Add tag rules](add-tag-rules.md) for the steps and the [condition types](add-tag-rules.md#conditions-by-field-type).
 
 Example rules using the output schema from Step 3:
 
@@ -122,7 +122,7 @@ If sessions are not appearing, verify that the [auto-population rule](../../tech
 ## See also
 
 - [Auto-Population Rules](../../tech-hub/evaluations/auto_population.md): how ingestion, the lookback window and automatic delta runs work.
-- [Add Tag Rules](add-tag-rules.md): the steps and condition types for adding a rule.
+- [Add tag rules](add-tag-rules.md): the steps and condition types for adding a rule.
 - [Tag Rules](../../concepts/evaluations/tag_rules.md): why and when to use tag rules.
-- [Run an Evaluation](run-an-evaluation.md): create, preview and run an evaluation by hand.
-- [Compare an LLM Judge to Human Annotations](compare-judge-to-human.md): check the judge against reviewers.
+- [Run an evaluation](run-an-evaluation.md): create, preview and run an evaluation by hand.
+- [Compare an LLM judge to human annotations](compare-judge-to-human.md): check the judge against reviewers.

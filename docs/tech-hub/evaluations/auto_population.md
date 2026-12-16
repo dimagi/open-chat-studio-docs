@@ -10,7 +10,7 @@ Auto-population keeps a [session-level dataset](../../concepts/evaluations/datas
 
     See [Evaluation Datasets](../../concepts/evaluations/dataset.md#evaluation-levels) for an overview of session-level vs. message-level datasets.
 
-For a step-by-step setup that combines auto-population with an evaluator, see [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md).
+For a step-by-step setup that combines auto-population with an evaluator, see [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md).
 
 ## How ingestion works
 
@@ -35,5 +35,5 @@ An automatic run is skipped if the evaluation has no evaluators, or if every eva
 
 ## See also
 
-- [Set Up a Real-Time LLM-as-a-Judge](../../how-to/evaluations/realtime_llm_judge.md): a worked setup that uses auto-population.
-- [Run an Evaluation](../../how-to/evaluations/run-an-evaluation.md): how full and delta runs appear in the runs list.
+- [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md): a worked setup that uses auto-population.
+- [Run an evaluation](../../how-to/evaluations/run-an-evaluation.md): how full and delta runs appear in the runs list.

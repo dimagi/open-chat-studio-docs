@@ -1,4 +1,4 @@
-# Add Tag Rules
+# Add tag rules
 
 Add [tag rules](../../concepts/evaluations/tag_rules.md) to an LLM evaluator.
 A tag rule tags a message or session automatically when an evaluator output meets a condition.
@@ -97,5 +97,5 @@ See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 ## See also
 
 - [Tag Rules](../../concepts/evaluations/tag_rules.md): why and when to use tag rules.
-- [Run an Evaluation](run-an-evaluation.md): run the evaluation and read the results.
-- [Set Up a Real-Time LLM-as-a-Judge](realtime_llm_judge.md): use tag rules to flag sessions from a live chatbot.
+- [Run an evaluation](run-an-evaluation.md): run the evaluation and read the results.
+- [Set up a real-time LLM-as-a-judge](realtime_llm_judge.md): use tag rules to flag sessions from a live chatbot.
