@@ -2,7 +2,8 @@
 
 The pipeline editor helps you work with large pipelines and long prompts.
 It helps you edit node content and improve prompts faster.
-This guide shows you how to find text across nodes, refer to enabled tools by name in an LLM prompt, and get AI suggestions for a prompt.
+This guide shows you how to find text across nodes.
+It also covers referring to enabled tools by name in an LLM prompt and getting AI suggestions for a prompt.
 
 ## Prerequisites
 
@@ -24,7 +25,6 @@ Results are ordered by canvas position, from left to right and then top to botto
 Find in pipeline also works when you view a published [version](../../concepts/versioning.md).
 
 !!! note
-
     When your cursor is inside an input or code editor, **Ctrl+F** opens that editor's own search instead.
     Click the canvas first to open Find in pipeline.
 
@@ -55,7 +55,7 @@ On a router, it is available when **Prompt Mode** is **Custom (Advanced)**, not 
 2. Optionally, enter an instruction, such as "make it formal".
 3. Select **Improve**.
 4. Review the revised prompt, shown as a diff with short notes on each change.
-5. Edit the revision if needed, then accept or reject it.
+5. Edit the revision if needed, then click **Accept** or **Reject**.
 
 The revision keeps exactly the same [prompt variables](../../concepts/prompt_variables.md) as the original and uses only variables allowed for that node type.
 If the assistant cannot produce a valid revision, it returns the original prompt with a note that explains why.
