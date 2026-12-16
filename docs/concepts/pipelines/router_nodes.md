@@ -14,7 +14,7 @@ For example, a health chatbot can:
 
 - Send HIV and TB questions to separate nodes, each with a short, focused prompt.
   Anything else goes to a general node.
-- Send a request for a quiz or a role-play to a node built for that activity, as in the pipeline [Workflow Cookbook](../../how-to/workflow_cookbook.md#split-a-chatbot-into-multiple-smaller-chatbots).
+- Send a request for a quiz or a role-play to a node built for that activity, as in the pipeline [Workflow Cookbook](../../how-to/chatbots/workflow_cookbook.md#split-a-chatbot-into-multiple-smaller-chatbots).
 
 If a participant writes "I have a bad cough", the router chooses `TB`, so the message goes to the TB node.
 
@@ -59,4 +59,4 @@ flowchart LR
 - [Node Types](nodes.md)
 - [Conversation History](history.md)
 - [Router Nodes how-to guides](../../how-to/routers/index.md)
-- [Workflow Cookbook](../../how-to/workflow_cookbook.md)
+- [Workflow Cookbook](../../how-to/chatbots/workflow_cookbook.md)

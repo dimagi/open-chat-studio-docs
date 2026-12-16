@@ -13,7 +13,7 @@ OCS supports these variables:
   See [participant data](./conversations/participant_data.md).
 - `{current_datetime}` - The date and time when the response is generated.
 - `{collection_index_summaries}` - The name and summary of each [indexed collection](./collections/indexed_collections/index.md) linked to your chatbot.
-- `{source_material}` - The [source material](../how-to/add_a_knowledge_base.md) linked to your chatbot.
+- `{source_material}` - The [source material](../how-to/chatbots/add_a_knowledge_base.md) linked to your chatbot.
 - `{media}` - The files in the linked [media collection](./collections/media_collections.md).
 - `{temp_state}` - Data kept only for the current pipeline run.
   See [Temporary State](pipelines/state.md#temporary-state).

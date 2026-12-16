@@ -81,6 +81,15 @@ plugins:
       how-to/filter_collection_search_by_metadata.md: how-to/collections/filter_collection_search_by_metadata.md
       how-to/import_csv_tsv_rows.md: how-to/collections/import_csv_tsv_rows.md
       how-to/reset_sessions.md: how-to/sessions/reset_sessions.md
+      how-to/add_a_knowledge_base.md: how-to/chatbots/add_a_knowledge_base.md
+      how-to/adjust_llm_node_model_parameters.md: how-to/chatbots/adjust_llm_node_model_parameters.md
+      how-to/archive_a_chatbot.md: how-to/chatbots/archive_a_chatbot.md
+      how-to/choose_llm_model.md: how-to/chatbots/choose_llm_model.md
+      how-to/configure_chatbot_settings.md: how-to/chatbots/configure_chatbot_settings.md
+      how-to/pipeline_editor_search_and_prompt_help.md: how-to/chatbots/pipeline_editor_search_and_prompt_help.md
+      how-to/send_email_node.md: how-to/chatbots/send_email_node.md
+      how-to/tag_node_output.md: how-to/chatbots/tag_node_output.md
+      how-to/workflow_cookbook.md: how-to/chatbots/workflow_cookbook.md
       concepts/sessions.md: concepts/conversations/sessions.md
       concepts/session_status.md: concepts/conversations/session_status.md
       concepts/participant_data.md: concepts/conversations/participant_data.md
@@ -122,21 +131,21 @@ nav:
     - how-to/index.md
     - FAQ: how-to/faq.md
     - Building Chatbots:
-      - Configure Chatbot Settings: how-to/configure_chatbot_settings.md
-      - Archive and Un-archive a Chatbot: how-to/archive_a_chatbot.md
-      - Choose an LLM Model: how-to/choose_llm_model.md
-      - Adjust LLM Node Model Parameters: how-to/adjust_llm_node_model_parameters.md
-      - Search and Get Prompt Help in the Pipeline Editor: how-to/pipeline_editor_search_and_prompt_help.md
-      - how-to/workflow_cookbook.md
-      - how-to/add_a_knowledge_base.md
+      - Choose an LLM Model: how-to/chatbots/choose_llm_model.md
+      - Adjust LLM Node Model Parameters: how-to/chatbots/adjust_llm_node_model_parameters.md
+      - Configure Chatbot Settings: how-to/chatbots/configure_chatbot_settings.md
+      - how-to/chatbots/add_a_knowledge_base.md
+      - Search and Get Prompt Help in the Pipeline Editor: how-to/chatbots/pipeline_editor_search_and_prompt_help.md
       - Router Nodes:
         - how-to/routers/index.md
         - Configure LLM Router: how-to/routers/llm_router.md
         - Configure Static Router: how-to/routers/static_router.md
         - Tag a Router's Route: how-to/routers/tag_router_routes.md
-      - Send an Email: how-to/send_email_node.md
-      - Tag a Node's Output Messages: how-to/tag_node_output.md
+      - Send an Email: how-to/chatbots/send_email_node.md
+      - Tag a Node's Output Messages: how-to/chatbots/tag_node_output.md
       - Schedule Reminders: how-to/reminders.md
+      - how-to/chatbots/workflow_cookbook.md
+      - Archive and Un-archive a Chatbot: how-to/chatbots/archive_a_chatbot.md
     - Channels & Deployment:
       - how-to/channels/deploy_to_different_channels.md
       - how-to/channels/disable_a_channel.md

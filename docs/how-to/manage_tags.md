@@ -49,5 +49,5 @@ See [Tags in a session](../concepts/conversations/tags.md#tags-in-a-session).
 ## See also
 
 - [Tags](../concepts/conversations/tags.md)
-- [Tag a Node's Output Messages](tag_node_output.md)
+- [Tag a Node's Output Messages](chatbots/tag_node_output.md)
 - [Find Sessions by Tag](sessions/find_sessions_by_tag.md)

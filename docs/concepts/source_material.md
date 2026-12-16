@@ -3,7 +3,7 @@
 Source Material lets you give your chatbot specific content, information, or data to use as a reference or knowledge base.
 This is particularly useful for [LLM](llm.md)-based chatbots, because it helps tailor their responses to your needs or the chatbot's theme.
 
-To add source material to a chatbot, see [Add a knowledge base](../how-to/add_a_knowledge_base.md).
+To add source material to a chatbot, see [Add a knowledge base](../how-to/chatbots/add_a_knowledge_base.md).
 
 ## How to use source material
 
@@ -33,6 +33,6 @@ To delete it, first clear the Source Material from each referencing [node](./pip
 ## See also
 
 - [Prompt variables](./prompt_variables.md)
-- [Add a knowledge base](../how-to/add_a_knowledge_base.md)
+- [Add a knowledge base](../how-to/chatbots/add_a_knowledge_base.md)
 - [Collections](./collections/index.md)
 - [Versioning](versioning.md)

@@ -28,7 +28,7 @@ flowchart LR
     PythonNode
 ```
 
-See this pattern used in the Workflow Cookbook: [Safety check in parallel](../../how-to/workflow_cookbook.md#safety-check-in-parallel), where an unconnected **safe** output lets compliant messages pass through unchanged.
+See this pattern used in the Workflow Cookbook: [Safety check in parallel](../../how-to/chatbots/workflow_cookbook.md#safety-check-in-parallel), where an unconnected **safe** output lets compliant messages pass through unchanged.
 
 ## Multiple outputs
 
@@ -55,7 +55,7 @@ flowchart LR
     LLM --> out([Output])
 ```
 
-See this pattern used in the Workflow Cookbook: [Router for classification](../../how-to/workflow_cookbook.md#router-for-classification), where multiple category outputs feed into the same [Python node](nodes.md#python-node).
+See this pattern used in the Workflow Cookbook: [Router for classification](../../how-to/chatbots/workflow_cookbook.md#router-for-classification), where multiple category outputs feed into the same [Python node](nodes.md#python-node).
 
 ## Which input a node receives
 
@@ -109,5 +109,5 @@ See [Merging Parallel Branches](../../tech-hub/merging_parallel_branches.md) for
 ## See also
 
 - [Node Types](nodes.md)
-- [Workflow Cookbook](../../how-to/workflow_cookbook.md)
+- [Workflow Cookbook](../../how-to/chatbots/workflow_cookbook.md)
 - [Merging Parallel Branches](../../tech-hub/merging_parallel_branches.md)

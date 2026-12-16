@@ -56,4 +56,4 @@ Configure the basics for your [LLM Node](configure_llm_node.md).
 ## See also
 
 - [Add a Custom LLM Model](../how-to/add_custom_llm_model.md) if you need a model that isn't pre-configured in OCS.
-- [Choose an LLM Model](../how-to/choose_llm_model.md)
+- [Choose an LLM Model](../how-to/chatbots/choose_llm_model.md)

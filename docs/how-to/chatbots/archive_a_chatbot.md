@@ -14,8 +14,8 @@ You can bring it back later.
 
 Archiving does the following:
 
-- It releases the chatbot's channel identifiers, such as a Telegram bot token, so another chatbot can use them.
-- It archives the chatbot's pipeline, unless another live chatbot uses it or a static trigger starts it.
+- It releases the chatbot's [channel](../../concepts/channels.md) identifiers, such as a Telegram bot token, so another chatbot can use them.
+- It archives the chatbot's [pipeline](../../concepts/pipelines/index.md), unless another live chatbot uses it or a [static trigger](../../concepts/events.md#static-events) starts it.
 - The pipeline builder of an archived chatbot opens read-only.
 
 ## Un-archive a chatbot
@@ -29,19 +29,21 @@ To bring the chatbot back:
    The checkbox is off by default.
 4. Confirm.
 
-The chatbot, all its versions and its pipeline are restored.
+The chatbot, all its [versions](../../concepts/versioning.md) and its pipeline are restored.
 Scheduled messages deleted at archive time are not restored.
 
 When you reconnect channels, OCS skips any channel whose identifier another chatbot now uses, and names each skipped channel in a warning.
 It always skips Slack channels.
-To reconnect a skipped channel, free its identifier on the other chatbot if needed, then [add the channel again](channels/deploy_to_different_channels.md).
+To reconnect a skipped channel, free its identifier on the other chatbot if needed, then [add the channel again](../channels/deploy_to_different_channels.md).
 
 ## Common issues
 
-- **A channel is still disconnected after un-archiving.** [Add the channel again](channels/deploy_to_different_channels.md).
+- **A channel is still disconnected after un-archiving.** [Add the channel again](../channels/deploy_to_different_channels.md).
   If another chatbot uses its identifier, free it on that chatbot first.
 
 ## See also
 
 - [Configure Chatbot Settings](configure_chatbot_settings.md)
-- [Deploy your chatbot to different channels](channels/deploy_to_different_channels.md)
+- [Deploy your chatbot to different channels](../channels/deploy_to_different_channels.md)
+- [Channels](../../concepts/channels.md)
+- [Events](../../concepts/events.md)

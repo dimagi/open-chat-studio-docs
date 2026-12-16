@@ -55,7 +55,7 @@ A low temperature produces consistent, predictable answers.
 A high temperature produces more varied and imaginative ones.
 
 **Effort** controls how much internal reasoning the model does before answering.
-It is used by [reasoning models](../how-to/choose_llm_model.md) that work through problems step-by-step.
+It is used by [reasoning models](../how-to/chatbots/choose_llm_model.md) that work through problems step-by-step.
 You set it as a level: `low`, `medium`, `high`, or `max`.
 
 These two parameters serve different purposes.
@@ -65,7 +65,7 @@ Effort changes how much reasoning goes into the answer.
 ## See also
 
 - [Configure an LLM Provider](../tutorials/configure_llm_providers.md) — set up a provider so your chatbot can use its models
-- [Choose an LLM Model](../how-to/choose_llm_model.md) — helps you pick the right model for your use case
-- [Adjust LLM Node Model Parameters](../how-to/adjust_llm_node_model_parameters.md) — step-by-step instructions for changing these settings
+- [Choose an LLM Model](../how-to/chatbots/choose_llm_model.md) — helps you pick the right model for your use case
+- [Adjust LLM Node Model Parameters](../how-to/chatbots/adjust_llm_node_model_parameters.md) — step-by-step instructions for changing these settings
 - [Conversation History](pipelines/history.md) — how nodes control the history sent to the model
 - [Prompt Variables](prompt_variables.md) — insert dynamic values into prompts

@@ -17,7 +17,7 @@ flowchart TD
 ```
 
 On other channels, once the participant agrees, the chatbot answers the message they sent before agreeing.
-If there is no such message, it uses the [seed message](../../how-to/configure_chatbot_settings.md#set-a-seed-message).
+If there is no such message, it uses the [seed message](../../how-to/chatbots/configure_chatbot_settings.md#set-a-seed-message).
 The email channel does not support conversational consent, so email participants don't see the form.
 
 ## The default consent form

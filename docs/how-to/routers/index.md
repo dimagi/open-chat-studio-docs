@@ -37,7 +37,7 @@ The router uses the Default Output when:
 
 A router output doesn't have to be connected to a node.
 Use this when one path needs no further processing, such as a safety check that only acts on unsafe messages.
-The [Safety check in parallel](../workflow_cookbook.md#safety-check-in-parallel) pipeline recipe shows a router with an unconnected output, running alongside the node that writes the reply.
+The [Safety check in parallel](../chatbots/workflow_cookbook.md#safety-check-in-parallel) pipeline recipe shows a router with an unconnected output, running alongside the node that writes the reply.
 
 You can also connect several outputs to the same node, or one output to several nodes.
 See the [multiple outputs examples](../../concepts/pipelines/parallel.md#multiple-outputs).
@@ -51,7 +51,7 @@ They are different from the tags you add to other nodes:
 
 - **Router nodes:** turn on the **Tag Output Message** toggle.
   OCS builds the tag name as `<node_name>:<route_name>`, so it tells you which route was chosen.
-- **[Other nodes](../tag_node_output.md):** enter your own text in the **Message Tag** field.
+- **[Other nodes](../chatbots/tag_node_output.md):** enter your own text in the **Message Tag** field.
   The tag tells you which node produced the message.
 
 To turn on route tags, see [Tag a Router's Route](tag_router_routes.md).
@@ -65,6 +65,6 @@ To see the detail of an LLM Router's model call, use [Langfuse Tracing](../../co
 ## See also
 
 - [Router Nodes in Pipelines](../../concepts/pipelines/router_nodes.md)
-- [Workflow Cookbook](../workflow_cookbook.md)
+- [Workflow Cookbook](../chatbots/workflow_cookbook.md)
 - [Parallel Pipelines](../../concepts/pipelines/parallel.md)
 - [Tags](../../concepts/conversations/tags.md)

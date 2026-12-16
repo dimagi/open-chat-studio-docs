@@ -38,7 +38,7 @@ The model is the AI that generates the replies.
 3. If you're unsure which to choose, start with a general-purpose model and the defaults.
 
 !!! tip "Not sure which model to pick?"
-    See [Choose an LLM Model](../how-to/choose_llm_model.md) for help deciding between general-purpose and reasoning models.
+    See [Choose an LLM Model](../how-to/chatbots/choose_llm_model.md) for help deciding between general-purpose and reasoning models.
     Only models from a [provider your team has configured](configure_llm_providers.md) will appear here.
 
 ## Step 3: Write a prompt
@@ -104,7 +104,7 @@ The defaults work well for most chatbots, so you can safely skip this at first.
 - **Temperature** — lower for consistent, predictable answers; higher for more varied, creative ones.
 - **Effort** — how much a reasoning model "thinks" before answering.
 
-For step-by-step guidance, see [Adjust LLM Node Model Parameters](../how-to/adjust_llm_node_model_parameters.md).
+For step-by-step guidance, see [Adjust LLM Node Model Parameters](../how-to/chatbots/adjust_llm_node_model_parameters.md).
 
 ## Step 8: Save and test
 
@@ -123,4 +123,4 @@ When you're ready to do more, an LLM node can also:
 - Use [Tools](../concepts/tools.md) to take actions like scheduling reminders.
 - Ground answers in your own documents with [Collections](../concepts/collections/index.md) (retrieval-augmented generation, or RAG).
 - Connect to external systems with [Custom Actions](../concepts/llm_custom_action.md).
-- Combine with other [node types](../concepts/pipelines/nodes.md) to build richer workflows — see the [Workflow Cookbook](../how-to/workflow_cookbook.md) for examples.
+- Combine with other [node types](../concepts/pipelines/nodes.md) to build richer workflows — see the [Workflow Cookbook](../how-to/chatbots/workflow_cookbook.md) for examples.

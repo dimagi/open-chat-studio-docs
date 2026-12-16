@@ -4,12 +4,15 @@ title: Adjust LLM Node Model Parameters
 
 # Adjust LLM Node Model Parameters
 
-This guide walks you through adjusting the LLM model parameters on an [LLM node](../concepts/pipelines/nodes.md#llm-node) in your chatbot [pipeline](../concepts/pipelines/index.md). It assumes you already have a chatbot or pipeline open for editing.
+This guide walks you through adjusting the LLM model parameters on an [LLM node](../../concepts/pipelines/nodes.md#llm-node) in your chatbot [pipeline](../../concepts/pipelines/index.md).
+These parameters affect how varied the responses are, how long they can be and what they cost.
 
-!!! note "Before you start"
-    Choose your LLM model first — see [Choose an LLM Model](choose_llm_model.md). The parameters available in the settings panel depend on the model you select.
+## Prerequisites
 
-    If you don't have an LLM node set up yet, see [Configure an LLM Node](../tutorials/configure_llm_node.md) for a full walkthrough for the basic setup.
+- A chosen LLM model, because the available parameters depend on it.
+  See [Choose an LLM Model](choose_llm_model.md).
+- An LLM node in your pipeline.
+  To set one up, see [Configure an LLM Node](../../tutorials/configure_llm_node.md).
 
 ## Step 1 — Open the node settings
 
@@ -24,7 +27,8 @@ This guide walks you through adjusting the LLM model parameters on an [LLM node]
 
 ## Step 3 — Adjust temperature or effort
 
-Once you select an LLM model, Open Chat Studio shows only the parameter settings that apply to it. There may be one or more settings.
+Once you select an LLM model, Open Chat Studio shows only the parameter settings that apply to it.
+There may be one or more settings.
 
 ### If the model shows a Temperature setting
 
@@ -36,17 +40,21 @@ Temperature controls how creative or varied the responses are.
 
 ### If the model shows an Effort setting
 
-Effort (or Reasoning Effort) controls how much internal reasoning the model does before answering. It is available on [reasoning models](choose_llm_model.md#two-model-types).
+Effort (or Reasoning Effort) controls how much internal reasoning the model does before answering.
+It is available on [reasoning models](choose_llm_model.md#two-model-types).
 
 - Select a level from the dropdown — `low`, `medium`, `high`, or `max`.
 - For a description of each level, see [Effort](#effort-reasoning-effort) in the parameter reference below.
 
 !!! tip
-    Start with `medium` and only raise it if answers are not thorough enough. Higher effort levels cost more tokens and take longer to respond.
+    Start with `medium` and only raise it if answers are not thorough enough.
+    Higher effort levels cost more [tokens](../../concepts/llm.md#tokens) and take longer to respond.
 
 ## Step 4 — Adjust max output tokens (if shown)
 
-The **Max output tokens** field caps how long the model's response can be. Leave it at the default unless you have a specific reason to limit response length. If you are using a reasoning model, see [Max output tokens](#max-output-tokens) in the parameter reference below.
+The **Max output tokens** field caps how long the model's response can be.
+Leave it at the default unless you have a specific reason to limit response length.
+If you are using a reasoning model, see [Max output tokens](#max-output-tokens) in the parameter reference below.
 
 ## Step 5 — Configure adaptive thinking (if shown)
 
@@ -60,22 +68,20 @@ See [Adaptive thinking](#adaptive-thinking) in the parameter reference below for
 ## Troubleshooting
 
 **The model I want does not appear in the list.**
-Your team may not have that provider configured. Ask your team administrator or see [LLM Providers](../concepts/team/integrations/llm_providers.md).
+Your team may not have that provider configured.
+Ask your team administrator or see [LLM Providers](../../concepts/team/integrations/llm_providers.md).
 
 **Responses are being cut off.**
-The max output token limit may be too low. Raise it in the node settings. If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference below.
-
-## See also
-
-- [Choose an LLM Model](choose_llm_model.md) — guidance on picking the right model for your use case
-- [Large Language Models](../concepts/llm.md) — conceptual overview of temperature and effort
-- [LLM Providers](../concepts/team/integrations/llm_providers.md) — configuring provider credentials
+The max output token limit may be too low.
+Raise it in the node settings.
+If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference below.
 
 ---
 
 ## Parameter reference
 
-This section covers the precise behaviour of each parameter. It is intended for advanced users.
+This section covers the precise behaviour of each parameter.
+It is intended for advanced users.
 
 ### Temperature
 
@@ -97,21 +103,24 @@ This section covers the precise behaviour of each parameter. It is intended for 
 | `high`   | More thorough reasoning — useful for complex analysis or multi-step problems.                       |
 | `max`    | Maximum reasoning budget. Slowest and most expensive.                                               |
 
-Set the effort level to guide how much the model reasons; set Max output tokens to enforce a hard token cap.
+Set the effort level to guide how much the model reasons; set **Max output tokens** to enforce a hard token cap.
 
 **Provider notes:** Different providers expose this slightly differently for each of their model versions, so visit the provider websites for details.
 
 ### Max output tokens
 
 !!! note "Distinct from the max token limit"
-    This is a different limit from the model's [max token limit](../concepts/llm.md#max-token-limit). Both limits apply simultaneously.
+    This is a different limit from the model's [max token limit](../../concepts/llm.md#max-token-limit).
+    Both limits apply simultaneously.
 
-This is a hard cap on generated **output** tokens only — it does not affect input consumption. If reached, the output is truncated mid-sentence and OCS may not display an explicit error.
+This is a hard cap on generated **output** tokens only — it does not affect input consumption.
+If reached, the output is truncated mid-sentence and OCS may not display an explicit error.
 
 OCS provides a default based on the LLM provider default (this varies by model and may be conservative).
 
 !!! warning "Reasoning models — shared budget"
-    On reasoning models, thinking tokens and visible-reply tokens draw from the same max output tokens budget. If the thinking phase exhausts the budget, the model silently produces no visible output.
+    On reasoning models, thinking tokens and visible-reply tokens draw from the same max output tokens budget.
+    If the thinking phase exhausts the budget, the model silently produces no visible output.
 
     For `high` or `max` effort level, a safe starting point is 2–4× your expected reply length.
 
@@ -123,3 +132,10 @@ Simple requests tend to finish quickly, and complex ones tend to use more thinki
 A short message such as "yes" can still need substantial reasoning when it continues a complex task from the conversation history.
 
 Refer to [Claude documentation for more on adaptive thinking and what models support it](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking).
+
+## See also
+
+- [Choose an LLM Model](choose_llm_model.md) — guidance on picking the right model for your use case
+- [Large Language Models](../../concepts/llm.md) — conceptual overview of temperature and effort
+- [LLM Providers](../../concepts/team/integrations/llm_providers.md) — configuring provider credentials
+- [Search and Get Prompt Help in the Pipeline Editor](pipeline_editor_search_and_prompt_help.md) — improve the node's prompt
