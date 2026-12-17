@@ -9,10 +9,17 @@ Before testing, make sure the Custom Action is enabled for your chatbot — see 
 
 ## How to test
 
-To test the Custom Action, open a chat with your chatbot and type a message that triggers the action.
-The chatbot will make a request to the external service and return the response to you.
+1. Open your chatbot in the pipeline editor.
+2. Open the chat and type a message that triggers the action.
+3. Check that the response is what you expect.
 
-To see more detail about the request and response, open the [trace](./tracing.md) for the chatbot's reply.
+The chatbot sends a request to the external service and returns the response.
+
+## See the request and response
+
+Builtin [tracing](../../concepts/tracing.md#builtin-tracing) records every turn with no setup.
+Open the [trace](../../concepts/tracing.md#traces-list) for the chatbot's reply to see what each node did, including each HTTP request the Custom Action made.
+For details, see [Custom Action Tracing](./tracing.md).
 
 ## See also
 

@@ -55,8 +55,9 @@ Use the following fields to configure the integration.
 **Health Check Path** is an optional path appended to the Base URL when Open Chat Studio runs a health check.
 
 - If you configure a path, the external service should respond successfully at that endpoint.
-- If you leave it blank, Open Chat Studio looks in the API schema for a `GET` operation at `/health`, `/healthz`, `/healthcheck`, `/api/health`, `/status` or `/_health`.
-  It uses the first one it finds.
+- If you leave it blank, Open Chat Studio looks in the API schema when you save the Custom Action.
+  It searches for a `GET` operation at `/health`, `/healthz`, `/healthcheck`, `/api/health`, `/status` or `/_health`.
+  It uses the first one it finds as the health check path.
 - If the schema has none of these, no health checks run for the Custom Action and no health status is shown.
 
 **API Schema** is a JSON or YAML [OpenAPI Schema](https://swagger.io/specification/) document.
@@ -98,6 +99,6 @@ See [Custom Action Tracing](./tracing.md).
 
 ## Health checks
 
-Every hour, Open Chat Studio checks each Custom Action that a chatbot uses and that has a health check path.
+Open Chat Studio automatically checks each Custom Action that a chatbot uses and that has a health check path.
 You can also run a check on demand.
 See [Custom Action Health Monitoring](./health_custom_action.md) for health statuses, manual checks and troubleshooting.

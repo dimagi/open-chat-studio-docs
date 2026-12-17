@@ -4,10 +4,13 @@ Open Chat Studio regularly checks whether each Custom Action is available so you
 
 ## How Custom Action health checks work
 
-Automatic checks run once every hour.
-They cover only Custom Actions that have a health check path and that a chatbot can call.
-The action must be used in the pipeline of at least one chatbot that is not archived.
-In the chatbot's working version, at least one of the operations selected on the node must still be allowed on the Custom Action.
+Open Chat Studio runs automatic checks.
+These checks cover only Custom Actions that have a [health check path](index.md#team-settings-fields) and that a chatbot can call.
+A chatbot can call a Custom Action when:
+
+- the action is used in the pipeline of at least one chatbot that is not archived
+- in the chatbot's working version, at least one of the operations selected on the node is still allowed on the Custom Action
+
 Custom Actions used only by archived chatbots, or not used at all, are not checked automatically.
 
 If a check finds that a previously working Custom Action has gone down, a [notification](../../concepts/notifications.md) is sent to team members who can manage Custom Actions.
@@ -40,10 +43,9 @@ A Custom Action can report one of the following states:
 
 - **Up**: the external service is reachable and responds successfully to the health check
 - **Down**: the external service could not be reached or returned an error
-- **Unknown**: no health check has completed yet.
-  For example, this can occur after you add a health check path to an existing Custom Action.
-
-A Custom Action without a health check path has no health status, and the Custom Actions table shows `-` instead.
+- **Unknown**: no health check has completed yet. This can occur when:
+    - the health check endpoint has not been configured for the Custom Action
+    - the Custom Action was recently created and the automatic health check task has not yet run
 
 For a Custom Action that no chatbot uses, the status shown comes from the last check that ran.
 That result may be out of date.
