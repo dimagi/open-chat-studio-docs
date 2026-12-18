@@ -56,6 +56,21 @@ GET /api/v2/sessions/
     apiKeyAuth
     tokenAuth
 
+GET /api/v2/sessions/{id}/
+  Summary: Retrieve a session with its messages
+  Description: One session and all of its messages, oldest first.
+  Parameters:
+    - id (path, string (required)): No description
+  Responses:
+    200:
+      Content: application/json
+      Schema: SessionDetail
+  Security:
+    OAuth2
+      - Required scopes: sessions:read
+    apiKeyAuth
+    tokenAuth
+
 SCHEMAS:
 
 File:
@@ -91,6 +106,21 @@ Session:
   - created_at: string (required)
   - updated_at: string (required)
   - ended_at: string (required)
+  - url: string (required)
+
+SessionDetail:
+  - id: string (required)
+  - chatbot_id: string (required)
+  - participant_id: string (required)
+  - platform: string (required)
+  - status: Unknown (required)
+  - state: Unknown (required)
+  - tags: array of string (required)
+  - created_at: string (required)
+  - updated_at: string (required)
+  - ended_at: string (required)
+  - url: string (required)
+  - messages: array of Message (required)
 
 SessionPage:
   - cursor: string (required)
