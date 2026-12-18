@@ -1,15 +1,14 @@
 # Export Chat Sessions
 
 This guide shows you how to download a chatbot's [sessions](../../concepts/conversations/sessions.md) as a CSV file.
-The export is a CSV file only. There is no PDF export.
+The export is a CSV file only.
+There is no PDF export.
 
 For example, export last month's sessions to review the conversation details in a spreadsheet.
 
 ## Prerequisites
 
 - A chatbot with at least one session.
-- A role that can export chat transcripts.
-  See [Groups](../../concepts/team/groups.md).
 
 ## Export the sessions
 
@@ -29,7 +28,7 @@ Rows are in the order the messages were sent, so messages from different session
 To read one conversation at a time, sort by **Session ID** and then by **Message Date**.
 The **Message Type** column shows who sent each message:
 
-- `human`: a message from the participant.
+- `human`: a message from the [participant](../../concepts/conversations/sessions.md#session-scope).
 - `ai`: a reply from the chatbot.
 
 A session created through the API can also have `system` messages, if the request to create it included them.
@@ -51,9 +50,9 @@ Session columns, such as **Session Tags**, repeat on every row of the session.
     - `API`: a session started through the API, or a test chat on the chatbot home page.
     - `Evaluations`: a session created by an [evaluation](../../concepts/evaluations/index.md) run.
 - **Annotation Queues**: each [annotation queue](../../concepts/annotations/queues.md) the session is in, followed by the session's status in that queue.
-  For example, `Safety review (Completed), Tone review (Pending)` means the session is in two queues: its review in the Safety review queue is complete, and its review in the Tone review queue has not started.
+  For example, `Safety review (Completed), Tone review (Pending)` means the session is in two queues.
+  Its review in the Safety review queue is complete, and its review in the Tone review queue has not started.
   The column comes after **Session Tags**.
-  It is available only if you have permission to view annotation queues.
 - **Session Comments**: the comments your team added to the session.
   Each comment shows the username and the text, for example `<amina>: "Follow up next week"`.
   Several comments are separated by ` | `.
@@ -72,12 +71,13 @@ Session columns, such as **Session Tags**, repeat on every row of the session.
     - `flagged`: the check flagged the message.
     - `skipped`: the check did not run, for example because the moderation provider returned an error.
 
-Column positions change with the columns you select and your permissions.
+Column positions change with the columns you select.
 If you process the export with a script, refer to columns by header name rather than by position.
 
 ## See also
 
 - [Find and Review Sessions](find_and_review_sessions.md)
+- [Tags](../../concepts/conversations/tags.md)
 - [Session Status](../../concepts/conversations/session_status.md)
 - [Annotation Queues](../../concepts/annotations/queues.md)
 - [Filter Tables with Natural Language](../nl_filter.md)

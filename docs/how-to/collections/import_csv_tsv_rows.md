@@ -4,16 +4,16 @@ title: Import CSV/TSV Rows into a Collection
 
 # Import CSV/TSV Rows into a Collection
 
-This guide shows you how to import a `.csv` or `.tsv` file into an indexed collection.
+This guide shows you how to import a `.csv` or `.tsv` file into an [indexed collection](../../concepts/collections/indexed_collections/index.md).
 Each row becomes its own searchable record.
 Regular file upload doesn't accept CSV or TSV files, so row import is how you add them.
-Use this when your chatbot needs to look up individual rows, such as matching a participant's input against a product list or reference table.
+Use this when your chatbot needs to look up individual rows, such as matching a [participant](../../concepts/conversations/sessions.md#session-scope)'s input against a product list or reference table.
 
 For a conceptual overview, see [Importing CSV/TSV rows](../../concepts/collections/indexed_collections/local_and_remote_indexes.md#importing-csvtsv-rows).
 
 ## Prerequisites
 
-- An [indexed collection](../../concepts/collections/indexed_collections/index.md) using a **[Local Index](../../concepts/collections/indexed_collections/local_and_remote_indexes.md#local-index)**.
+- An indexed collection using a **[Local Index](../../concepts/collections/indexed_collections/local_and_remote_indexes.md#local-index)**.
   Remote (OpenAI) indexes don't offer row import.
 - A `.csv` or `.tsv` file, within the standard file upload size limit.
 
@@ -30,7 +30,7 @@ For a conceptual overview, see [Importing CSV/TSV rows](../../concepts/collectio
    You can tick up to 16.
 6. Click **Import** to upload the file and start indexing.
 
-Each row is indexed as one chunk.
+Each row is indexed as one [chunk](../../concepts/collections/indexed_collections/local_and_remote_indexes.md#chunking-and-optimization).
 The chunk text is the file name followed by one `column: value` line for every column, whether or not you ticked it.
 
 !!! note "Row numbers count from the first data row"
@@ -53,7 +53,8 @@ The collection's **Index Inspector** page (the search icon) doesn't show the row
 - The file must have at least one data row.
 - UTF-8 is tried first, with or without a byte-order mark.
   If the file isn't UTF-8, OCS tries to detect its encoding and rejects the file only if detection fails.
-- The delimiter for `.csv` files is detected automatically from comma, semicolon, tab and pipe. `.tsv` files must be tab-separated.
+- The delimiter for `.csv` files is detected automatically from comma, semicolon, tab and pipe.
+  `.tsv` files must be tab-separated.
 
 ## Limits
 
@@ -83,6 +84,7 @@ For a ragged row, the error message reports its row number.
 
 ## See also
 
+- [Filter Collection Search by Metadata](filter_collection_search_by_metadata.md) — limit a search to rows with matching metadata
 - [Indexed Collections](../../concepts/collections/indexed_collections/index.md) — how indexed collections work
 - [Local and Remote Indexes](../../concepts/collections/indexed_collections/local_and_remote_indexes.md) — how local indexes work
 - [Local Index Optimization](../../tech-hub/collections/local-index-optimization.md) — chunking configuration and row import limits
