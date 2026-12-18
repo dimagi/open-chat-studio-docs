@@ -99,6 +99,7 @@ Simplified per-tag references for LLM consumption:
 | --- | --- | --- |
 | GET | `/api/v2/messages/` | List messages changed since a cursor |
 | GET | `/api/v2/sessions/` | List sessions changed since a cursor |
+| GET | `/api/v2/sessions/{id}/` | Retrieve a session with its messages |
 
 ### Source Material
 
