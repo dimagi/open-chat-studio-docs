@@ -19,11 +19,19 @@ The chatbot sends a request to the external service and returns the response.
 
 ## See the request and response
 
-Builtin [tracing](../../concepts/tracing.md#builtin-tracing) records every turn with no setup.
+The **Send test message** window shows only the chatbot's final reply.
+To check the request the Custom Action sent to the external service, open the trace for that turn.
+Open Chat Studio records a trace for every turn, so you don't need to set anything up.
 
-1. Open the [trace](../../concepts/tracing.md#traces-list) for the chatbot's reply to see what each node did, including each HTTP request the Custom Action made.
-2. For details, see [Custom Action Tracing](./tracing.md).
+1. Select **Traces** under **Chatbots** in the navigation menu.
+2. Find the trace for your test message and open it.
+3. Open the **Custom Action Requests** section.
+
+This section lists each HTTP request the Custom Action made, with its status, URL and response.
+See [Custom Action Tracing](./tracing.md) for what each field shows and how credentials are redacted.
+For other ways to reach a trace, see [Traces List](../../concepts/tracing.md#traces-list).
 
 ## See also
 
 - [Custom Actions](./index.md)
+- [Custom Action Tracing](./tracing.md)
