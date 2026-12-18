@@ -41,7 +41,7 @@ Notifications belong to a [team](team/index.md), like most data in OCS, but the 
 - Whether a notification is read, unread, or muted is tracked per user.
   Marking one as read doesn't affect your teammates' view of the same event.
 - Some notifications only go to team members who could act on them.
-  For example, only users who can manage [Custom Actions](llm_custom_action.md) receive custom-action failure notifications.
+  For example, only users who can manage [Custom Actions](llm_custom_action.md) receive Custom Action failure notifications.
   Others, like message delivery failures, go to the whole team.
 
 ## Slack notification channels
@@ -51,7 +51,7 @@ Team Admins set this up for the whole team, and each Slack channel receives noti
 
 Your personal notification settings, including [Do Not Disturb](../how-to/manage_notifications.md#turn-on-do-not-disturb), don't change what the team's Slack channels receive.
 Slack channels also aren't limited to the members who would see a notification in OCS.
-A custom-action failure, for example, is posted to every Slack channel at or above its level.
+A Custom Action failure, for example, is posted to every Slack channel at or above its level.
 Only some members receive it in the app.
 
 ## Reducing unwanted notifications

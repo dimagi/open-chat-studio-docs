@@ -1,8 +1,11 @@
 # Custom Actions
 
-Custom Actions let chatbots call external services. This feature is similar to OpenAI [GPT Actions](https://platform.openai.com/docs/actions/introduction), but it is configured within Open Chat Studio, and each enabled operation appears as a selectable "Custom Action" in your chatbot's configuration.
+Custom Actions let chatbots call external services.
+They turn operations in an external service's API into tools your chatbot can call.
+Each operation you allow appears as a selectable action in your chatbot's configuration.
 
-Use this guide if you are configuring or troubleshooting a Custom Action. For a non-technical overview, see [Custom Action](../../concepts/llm_custom_action.md).
+Use this guide if you are configuring or troubleshooting a Custom Action.
+For a non-technical overview, see [Custom Action](../../concepts/llm_custom_action.md).
 
 ## When to use a Custom Action
 
@@ -21,11 +24,13 @@ Use a [Python node](../python_node.md) instead when:
 
 ## How Custom Actions work
 
+Custom Actions use tool calling: the LLM chooses an action, and Open Chat Studio (OCS) sends the request.
 For the end-to-end flow, see [Custom Action](../../concepts/llm_custom_action.md#how-it-works).
 Two details matter when you configure one:
 
-- When you save a Custom Action, Open Chat Studio validates the OpenAPI schema and extracts the supported API operations. Each operation becomes an action you can allow.
-- When the chatbot invokes an action, Open Chat Studio sends the HTTP request to the external service and applies the configured authentication.
+- When you save a Custom Action, OCS validates the OpenAPI schema and extracts the supported API operations.
+  Each operation becomes an action you can allow.
+- When the chatbot invokes an action, OCS applies the configured authentication to the request.
 
 ## Prerequisites
 
@@ -33,9 +38,10 @@ Before creating a Custom Action, make sure you have:
 
 1. an HTTPS base URL for the external service
 2. an [OpenAPI Schema](https://swagger.io/specification/) in JSON or YAML format
-3. an [Authentication Provider](../../concepts/team/integrations/authentication_providers.md), if the API requires authentication — create one from **Integrations** in Team Settings
+3. an [Authentication Provider](../../concepts/team/integrations/authentication_providers.md), if the API requires authentication — create one from **Integrations** in **Team Settings**
 
-Once you have this information, go to the **Developers** section of [Team Settings](../../concepts/team/developer.md), select **Add action** under **Custom actions**, and enter the details described below.
+Once you have this information, go to the **Developers** section of [**Team Settings**](../../concepts/team/developer.md).
+Select **Add action** under **Custom actions**, and enter the details described below.
 
 ## Team Settings fields
 
@@ -46,10 +52,12 @@ Use the following fields to configure the integration.
 - Example: `https://www.example.com`
 - Only HTTPS URLs are supported.
 
-**Health Check Path** is an optional path appended to the Base URL when Open Chat Studio runs a health check.
+**Health Check Path** is an optional path appended to the Base URL when OCS runs a health check.
 
 - If you configure a path, the external service should respond successfully at that endpoint.
-- If you leave it blank, Open Chat Studio looks in the API schema for a `GET` operation at `/health`, `/healthz`, `/healthcheck`, `/api/health`, `/status` or `/_health` and uses the first one it finds.
+- If you leave it blank, OCS looks in the API schema when you save the Custom Action.
+  It searches for a `GET` operation at `/health`, `/healthz`, `/healthcheck`, `/api/health`, `/status` or `/_health`.
+  It uses the first one it finds as the health check path.
 - If the schema has none of these, no health checks run for the Custom Action and no health status is shown.
 
 **API Schema** is a JSON or YAML [OpenAPI Schema](https://swagger.io/specification/) document.
@@ -64,20 +72,24 @@ Use the following fields to configure the integration.
 
 ## Enabling actions for a chatbot
 
-After you save the Custom Action, its actions appear in the advanced settings for the [LLM node](../../concepts/pipelines/nodes.md). Select the actions you want to enable for the chatbot — once enabled, the LLM can call those actions when they are relevant to the conversation.
+After you save the Custom Action, its actions appear in the advanced settings for the [LLM node](../../concepts/pipelines/nodes.md).
+Select the actions you want to enable for the chatbot.
+Once enabled, the LLM can call those actions when they are relevant to the conversation.
 
 To confirm an enabled action works, see [Custom Action Testing](./test_custom_action.md).
 
 ## Failure notifications
 
-When a chatbot calls a Custom Action during a conversation and the call fails, Open Chat Studio creates an **Error** [notification](../../concepts/notifications.md):
+When a chatbot calls a Custom Action during a conversation and the call fails, OCS creates an **Error** [notification](../../concepts/notifications.md):
 
 - **Custom Action '*name*' failed** means the request to the external service failed, for example because it returned an error status or could not be reached.
 - **Custom Action '*name*' encountered an error** means something else went wrong while running the action.
 
-The notification names the HTTP method and operation, includes the error message, and links to the Custom Action. It goes to team members who can view Custom Actions, and repeated failures are grouped into one thread.
+The notification names the HTTP method and operation, includes the error message, and links to the Custom Action.
+It goes to team members who can view Custom Actions, and repeated failures are grouped into one thread.
 
-Failure notifications report calls made by chatbots. To monitor whether the service is reachable, see [Health checks](#health-checks).
+Failure notifications report calls made by chatbots.
+To monitor whether the service is reachable, see [Health checks](#health-checks).
 
 ## Tracing
 
@@ -87,4 +99,6 @@ See [Custom Action Tracing](./tracing.md).
 
 ## Health checks
 
-Open Chat Studio checks Custom Actions every hour, and you can run a check on demand. See [Custom Action Health Monitoring](./health_custom_action.md) for health statuses, manual checks and troubleshooting.
+Open Chat Studio automatically checks each Custom Action that a chatbot uses and that has a health check path.
+You can also run a check on demand.
+See [Custom Action Health Monitoring](./health_custom_action.md) for health statuses, manual checks and troubleshooting.

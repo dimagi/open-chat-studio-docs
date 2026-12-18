@@ -14,8 +14,8 @@ title: OpenAI Assistants (Removed)
       A pipeline that still contains an assistant node opens in the pipeline editor, but the node renders as a **Removed Node**.
       The pipeline no longer builds, so its chatbot cannot run until you replace that node.
     - All stored assistant records have now been permanently deleted.
-      This includes their tool resources and any custom action operation attached to an assistant.
-      Custom actions themselves, and operations attached to pipeline nodes, are not affected.
+      This includes their tool resources and any Custom Action operation attached to an assistant.
+      Custom Actions themselves, and operations attached to pipeline nodes, are not affected.
       The audit log retains a history of the deleted records, but the data itself cannot be recovered.
 
     **What this means for you:**
