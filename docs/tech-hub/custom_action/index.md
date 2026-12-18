@@ -24,13 +24,13 @@ Use a [Python node](../python_node.md) instead when:
 
 ## How Custom Actions work
 
-Custom Actions use tool calling: the LLM chooses an action, and Open Chat Studio sends the request.
+Custom Actions use tool calling: the LLM chooses an action, and Open Chat Studio (OCS) sends the request.
 For the end-to-end flow, see [Custom Action](../../concepts/llm_custom_action.md#how-it-works).
 Two details matter when you configure one:
 
-- When you save a Custom Action, Open Chat Studio validates the OpenAPI schema and extracts the supported API operations.
+- When you save a Custom Action, OCS validates the OpenAPI schema and extracts the supported API operations.
   Each operation becomes an action you can allow.
-- When the chatbot invokes an action, Open Chat Studio applies the configured authentication to the request.
+- When the chatbot invokes an action, OCS applies the configured authentication to the request.
 
 ## Prerequisites
 
@@ -52,10 +52,10 @@ Use the following fields to configure the integration.
 - Example: `https://www.example.com`
 - Only HTTPS URLs are supported.
 
-**Health Check Path** is an optional path appended to the Base URL when Open Chat Studio runs a health check.
+**Health Check Path** is an optional path appended to the Base URL when OCS runs a health check.
 
 - If you configure a path, the external service should respond successfully at that endpoint.
-- If you leave it blank, Open Chat Studio looks in the API schema when you save the Custom Action.
+- If you leave it blank, OCS looks in the API schema when you save the Custom Action.
   It searches for a `GET` operation at `/health`, `/healthz`, `/healthcheck`, `/api/health`, `/status` or `/_health`.
   It uses the first one it finds as the health check path.
 - If the schema has none of these, no health checks run for the Custom Action and no health status is shown.
@@ -80,7 +80,7 @@ To confirm an enabled action works, see [Custom Action Testing](./test_custom_ac
 
 ## Failure notifications
 
-When a chatbot calls a Custom Action during a conversation and the call fails, Open Chat Studio creates an **Error** [notification](../../concepts/notifications.md):
+When a chatbot calls a Custom Action during a conversation and the call fails, OCS creates an **Error** [notification](../../concepts/notifications.md):
 
 - **Custom Action '*name*' failed** means the request to the external service failed, for example because it returned an error status or could not be reached.
 - **Custom Action '*name*' encountered an error** means something else went wrong while running the action.
