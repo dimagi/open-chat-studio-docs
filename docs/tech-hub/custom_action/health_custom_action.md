@@ -1,17 +1,11 @@
 # Custom Action Health Monitoring
 
-Open Chat Studio regularly checks whether each Custom Action is available so you can see whether the connection is working.
+Open Chat Studio (OCS) regularly checks whether Custom Actions that have a [health check path](index.md#team-settings-fields) are available, so you can see whether the connection is working.
 
 ## How Custom Action health checks work
 
-Open Chat Studio runs automatic checks.
-These checks cover only Custom Actions that have a [health check path](index.md#team-settings-fields) and that a chatbot can call.
-A chatbot can call a Custom Action when:
-
-- the action is used in the pipeline of at least one chatbot that is not archived
-- in the chatbot's working version, at least one of the operations selected on the node is still allowed on the Custom Action
-
-Custom Actions used only by archived chatbots, or not used at all, are not checked automatically.
+OCS automatically checks each Custom Action that has a [health check path](index.md#team-settings-fields) and is used by a chatbot that isn't archived.
+Custom Actions that no active chatbot uses are not checked automatically.
 
 If a check finds that a previously working Custom Action has gone down, a [notification](../../concepts/notifications.md) is sent to team members who can manage Custom Actions.
 
@@ -19,8 +13,8 @@ If a check finds that a previously working Custom Action has gone down, a [notif
 
 You can view the health status of your Custom Actions in two places in the [Developers](../../concepts/team/developer.md) section of **Team Settings**:
 
-1. **Custom Actions table**: The list of Custom Actions gives you a quick view of which services are available, along with a status indicator.
-2. **Custom Action page**: When you open a Custom Action for your team, you can check its status while updating the configuration.
+1. **Custom Actions table**: The list of Custom Actions gives you a quick view of which services are available, along with a [status indicator](#health-status-values).
+2. **Custom Action page**: When you open a Custom Action for your team, you can check and refresh its status while updating the configuration.
 
 ## Manual health checks
 
@@ -43,9 +37,10 @@ A Custom Action can report one of the following states:
 
 - **Up**: the external service is reachable and responds successfully to the health check
 - **Down**: the external service could not be reached or returned an error
-- **Unknown**: no health check has completed yet. This can occur when:
-    - the health check endpoint has not been configured for the Custom Action
-    - the Custom Action was recently created and the automatic health check task has not yet run
+- **-**: no health check has completed, so the status is unknown. This can occur when:
+    - the Custom Action has no health check path
+    - the Custom Action is not configured correctly, so the check cannot run
+    - the Custom Action was recently created and has not been checked yet
 
 For a Custom Action that no chatbot uses, the status shown comes from the last check that ran.
 That result may be out of date.
@@ -58,7 +53,7 @@ Run a manual check to refresh it.
     - your Authentication Provider credentials are valid
     - the OpenAPI schema matches the deployed API
     - the external service is running and accepting connections
-    - any firewall or network rules allow connections from Open Chat Studio
+    - any firewall or network rules allow connections from OCS
 
 ## See also
 
