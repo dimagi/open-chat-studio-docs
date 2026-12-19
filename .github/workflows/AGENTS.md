@@ -6,6 +6,7 @@
 - Never interpolate `${{ }}` into a `run:` script; pass it via `env:` (e.g. `TITLE: ${{ github.event.pull_request.title }}`) and use `"$TITLE"`.
 - Set `persist-credentials: false` on checkout unless the job runs git against the remote after it.
 - For multi-line `$GITHUB_OUTPUT` and `$GITHUB_ENV` values, use a random delimiter `(EOF_$(openssl rand -hex 16))` and add an echo before the closing delimiter, so the value always ends with a newline.
+- Render templates (such as prompts) with `envsubst` limited to named variables, like `envsubst '${PR_NUMBER} ${REPO}'`. A bare `envsubst` expands every environment variable.
 - Set `timeout-minutes` on every job; add a step-level one on the `claude-code-action` step.
 - Use GitHub’s concurrency controls on deploy and write jobs, so runs cannot overlap or finish out of order. Optional for read-only jobs.
 - Never print tokens or environment variables in workflow logs.
@@ -32,8 +33,6 @@ Many workflows use [`anthropics/claude-code-action`](https://github.com/anthropi
 Treat anything Claude reads from an issue, PR, comment, or fetched page as untrusted; keep those workflows' tool lists minimal.
 
 Do deterministic checks (trigger, base branch, changed paths) in shell or `if:` before the Claude step. Give the agent a pass/fail check such as build or lint; if it reads untrusted content, run the check in the workflow and pass only the output.
-
-Render prompt templates with `envsubst` limited to named variables, such as `envsubst '${PR_NUMBER} ${REPO}'`.
 
 Guidance, not requirements:
 
