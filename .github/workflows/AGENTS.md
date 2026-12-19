@@ -24,21 +24,6 @@
 - Grant the calling job only the permissions the called workflow needs.
 - Pass secrets by name under `secrets:`. Never use `secrets: inherit`.
 
-## GitHub Action workflows that call reusable workflows
-
-- Grant the calling job only the permissions the called workflow needs.
-- Pass secrets by name under `secrets:`. Never use `secrets: inherit`.
-
-## Workflows that call reusable workflows
-
-- Grant the calling job only the permissions the called workflow needs.
-- Pass secrets by name under `secrets:`. Never use `secrets: inherit`.
-
-## GitHub Action workflows that call reusable workflows
-
-- Grant the calling job only the permissions the called workflow needs.
-- Pass secrets by name under `secrets:`. Never use `secrets: inherit`.
-
 ## GitHub Actions workflows using `claude-code-action`
 
 Many workflows use [`anthropics/claude-code-action`](https://github.com/anthropics/claude-code-action) to run Anthropic Claude AI code tasks on CI.
@@ -56,9 +41,8 @@ Use these `claude_args` flags:
 
 - `--allowedTools` lists tools Claude can execute without prompting for permission. Claude does not have access to execute arbitrary Bash commands by default so they must be explicitly listed.
 - `--max-turns` (optional) limits the number of conversation turns. If you set it, use about 1.5-2x the highest `num_turns` seen across recent successful runs (find it in the raw job log). Re-check it if a run ends early with no result.
-- Keep each `--allowedTools` / `--disallowedTools` value on one line, as in the action's configuration docs..
+- Keep each `--allowedTools` / `--disallowedTools` value on one line, as in the action's configuration docs.
 - Give each domain its own `WebFetch` entry (`WebFetch(domain:github.com),WebFetch(domain:pypi.org)`); the action splits tool lists on every comma, so `WebFetch(domain:a,domain:b)` breaks into fragments.
-- `--max-turns` limits the number of conversation turns. Set it to about 1.5-2x the highest `num_turns` seen across recent successful runs (find it in the raw job log). Re-check it if a run ends early with no result.
 
 ### References
 
