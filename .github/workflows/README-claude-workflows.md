@@ -15,7 +15,7 @@ Commands live in `.claude/commands/`, agents in `.claude/agents/` ([background](
 | `claude.yml` | Claude Code | Freeform `@claude` assistant for issue/PR conversations | none — freeform prompt taken from the mention itself | none |
 | `claude-dependabot.yml` | Claude Dependabot PR Review | Flags breaking changes / build impact in Dependabot PRs | [`dependabot-review-prompt.md`](../templates/dependabot-review-prompt.md) rendered into the workflow's `prompt:` | none |
 | `claude-review.yml` | PR Review | Automated documentation review on PRs (skips Dependabot PRs and PRs labelled `automated`) | [`/review-pr`](../../.claude/commands/review-pr.md) | [`documentation-pr-reviewer`](../../.claude/agents/documentation-pr-reviewer.md) |
-| `claude-changelog-review.yml` | Changelog PR Review | **Comment-only** (enforced by the workflow's tools) review of the `Changelog + Docs` PRs that `update-changelog.yml` opens as `ocs-agent` | [`/review-changelog-pr REPO PR_NUMBER BASE_REF`](../../.claude/commands/review-changelog-pr.md) | none — the command does the work itself |
+| `claude-changelog-review.yml` | Changelog PR Review | **Comment-only** (enforced by the workflow's tools) review of the `Changelog` and `Changelog + Docs` PRs (and their `[Widget]` variants) that `update-changelog.yml` opens as `ocs-agent` | [`/review-changelog-pr REPO PR_NUMBER BASE_REF`](../../.claude/commands/review-changelog-pr.md) | none — the command does the work itself |
 | `release.yml` | Weekly Release Summary | Drafts a GitHub release from the changelog | [`/create-release <tag> <title>`](../../.claude/commands/create-release.md) | none — the command does the work itself |
 | `update-changelog.yml` | Update Changelog and Docs from OCS PR | Syncs changelog/docs from merged OCS PRs — see [README-changelog-automation.md](README-changelog-automation.md) | [`changelog-instructions.md`](../templates/changelog-instructions.md) rendered into the workflow's `prompt:` | [`zensical-technical-writer`](../../.claude/agents/zensical-technical-writer.md) |
 | *(manual only, no workflow)* | — | Ad-hoc docs writing outside any workflow | [`/write-docs`](../../.claude/commands/write-docs.md) | [`zensical-technical-writer`](../../.claude/agents/zensical-technical-writer.md) |
@@ -49,7 +49,7 @@ When adding or changing a command or agent, check that the workflow's `claude_ar
 
 ## GitHub labels used by these workflows
 
-The `automated` label exists so bot-authored docs PRs don't loop back into the AI review in `claude-review.yml`. It's applied by both `update-changelog.yml` and the unrelated, non-Claude `update-api-docs.yml` — removing the label from a PR created by either one makes it eligible for the AI review. The `Changelog + Docs` PRs get `claude-changelog-review.yml` instead.
+The `automated` label exists so bot-authored docs PRs don't loop back into the AI review in `claude-review.yml`. It's applied by both `update-changelog.yml` and the unrelated, non-Claude `update-api-docs.yml` — removing the label from a PR created by either one makes it eligible for the AI review. The `Changelog` and `Changelog + Docs` PRs (including `[Widget]` ones) get `claude-changelog-review.yml` instead.
 
 The label does not make a PR eligible for auto-merge. `auto-merge-api-docs.yml` (not a Claude workflow) merges the `update-api-docs` PR through the `ocs-automerge` app, and it checks the changed paths, commit authors and the `Build docs` check itself. See that workflow's header comment.
 
