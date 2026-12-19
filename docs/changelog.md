@@ -11,6 +11,9 @@ hide:
 
     Looking for older entries? See the [GitHub release notes](https://github.com/dimagi/open-chat-studio-docs/releases).
 
+## Dec 16, 2026
+* **NEW** Added a v2 API endpoint for syncing a team's chat messages into a data warehouse or CRM without fetching each session (`GET /api/v2/messages/`). It is paginated like `GET /api/v2/sessions/`: the first request returns every message, and later requests that pass the previous `cursor` return only messages created or changed since then. Each message includes its ID, session ID, role, content, metadata, tags, attachments and created and updated times. Results can be filtered by `chatbot`, `session` and `participant`. Requires the `sessions:read` OAuth scope; API keys and user tokens also need permission to view chat messages. See the [API documentation](api/index.md).
+
 ## Dec 11, 2026
 * **NEW** Added a v2 API endpoint to delete a participant (`DELETE /api/v2/participants/{id}/`, where `id` is the participant's public ID). Like the delete button on the participant page, it deletes the participant's sessions, messages, participant data and scheduled messages on every chatbot. Traces and usage records are kept but the participant data and session state snapshots, the participant data diff, trace error messages, and the request and response bodies and errors of Custom Action requests are removed. Requires the `participants:write` OAuth scope and permission to delete participants; read-only API keys and client-credentials tokens limited to some chatbots are refused. See the [API documentation](api/index.md).
 
