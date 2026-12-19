@@ -1,10 +1,10 @@
 # Changelog PR Review Workflow
 #
-# Comment-only review of the "Changelog + Docs" PRs that update-changelog.yml
-# opens as ocs-agent. Claude writes those PRs from OCS PR text, so this is a
-# second check on them. update-api-docs PRs and "Changelog:"-only PRs are not
-# reviewed. Requires the ANTHROPIC_API_KEY secret. See
-# README-claude-workflows.md for the command this runs.
+# Comment-only review of the "Changelog + Docs" and "Changelog" PRs (and their
+# "[Widget]" variants) that update-changelog.yml opens as ocs-agent. Claude
+# writes those PRs from OCS PR text, so this is a second check on them.
+# update-api-docs PRs are not reviewed. Requires the ANTHROPIC_API_KEY
+# secret. See README-claude-workflows.md for the command this runs.
 #
 # Notes:
 # - allowed_bots lists only ocs-agent[bot]; never '*'.
@@ -36,7 +36,9 @@ jobs:
       contains(fromJSON('["main","widget-develop"]'), github.base_ref) &&
       startsWith(github.event.pull_request.head.ref, 'changelog-pr-') &&
       (startsWith(github.event.pull_request.title, 'Changelog + Docs:') ||
-       startsWith(github.event.pull_request.title, '[Widget] Changelog + Docs:'))
+       startsWith(github.event.pull_request.title, 'Changelog:') ||
+       startsWith(github.event.pull_request.title, '[Widget] Changelog + Docs:') ||
+       startsWith(github.event.pull_request.title, '[Widget] Changelog:'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
