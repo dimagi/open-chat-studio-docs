@@ -34,10 +34,8 @@ Treat anything Claude reads from an issue, PR, comment, or fetched page as untru
 
 Do deterministic checks (trigger, base branch, changed paths) in shell or `if:` before the Claude step. Give the agent a pass/fail check such as build or lint; if it reads untrusted content, run the check in the workflow and pass only the output.
 
-Guidance, not requirements:
-
-- If Claude edits files, check the changed paths after the Claude step and fail the job on any path outside the expected set (count a rename as a delete plus an add).
-- If the workflow reads untrusted content, avoid giving the Claude job a write token or a push step. Run the push, PR-creation and comment steps in a separate job with its own token and no Claude step. Workflows that need write access by design, such as `claude.yml`, can keep it.
+- Recommended: if Claude edits files, check the changed paths after the Claude step and fail the job on any path outside the expected set (count a rename as a delete plus an add).
+- Recommended: if the workflow reads untrusted content, avoid giving the Claude job a write token or a push step, because a prompt-injected Claude step could misuse a write token in the same job. Run the push, PR-creation and comment steps in a separate job with its own token and no Claude step. Workflows that need write access by design, such as `claude.yml`, can keep it.
 
 Use these `claude_args` flags:
 
