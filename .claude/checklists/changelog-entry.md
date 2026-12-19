@@ -8,6 +8,6 @@ Check only the entry added in this PR.
 - [ ] The prefix fits: `MIGRATION` when the reader must act, `CHANGE` for altered behaviour, `NEW` for added capability.
 - [ ] A breaking or position-dependent change (renamed, removed, reordered) says what the reader must do.
 - [ ] Gated changes name the gate: feature flag, team, or self-hosted only.
-- [ ] Bold UI labels, backticked identifiers and flag names match the docs changes in this PR.
+- [ ] Bold UI labels, backticked identifiers and flag names match the docs changes in this PR, or the existing pages in `docs/` (Grep them) when the PR changes none.
 - [ ] Links point to an existing file and heading.
 - [ ] No internal details (PR numbers, module names) and no mannered prose (see `AGENTS.md`).
