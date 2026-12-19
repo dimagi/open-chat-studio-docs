@@ -67,6 +67,7 @@ Omitting `tools:` inherits every tool available to subagents, so a subagent mean
 
 List `WebFetch` in a subagent's `tools:` as a bare name, without a domain.
 In the workflow's `--allowedTools`, allow only the domains the agent needs as permission rules ([reference](https://code.claude.com/docs/en/permissions)), with one `WebFetch(domain:...)` entry per domain, as described in [AGENTS.md](AGENTS.md).
+Run locally, a subagent with a bare `WebFetch` prompts for each domain unless a permission rule already allows it.
 
 #### Checking claude_args allows what the frontmatter needs
 
