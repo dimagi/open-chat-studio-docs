@@ -24,8 +24,8 @@ Commands live in `.claude/commands/`, agents in `.claude/agents/` ([background](
 
 Each automation has up to three layers. Each has one job and only the access that job needs.
 
-- **Workflow:** decides whether to run and what the job may touch. It does deterministic checks in code, then sets permissions and tool and turn limits.
-- **Command:** the main agent's prompt. It fetches the input, calls the subagent if there is one, and posts or commits the result.
+- **Workflow:** decides whether to run and what the job may touch. It does deterministic checks in code, then sets permissions and tool limits, and optionally a turn limit.
+- **Command:** the main agent's prompt. It fetches the input, calls the subagent if there is one, and posts or commits the result, or hands the result to a later job that does.
 - **Subagent:** optional. It does the focused work with fewer tools than the command. See [Command and agent tool frontmatter](#command-and-agent-tool-frontmatter) for how to restrict its tools.
 
 The workflow's tool grant, not the command, is the security boundary. Run outside its workflow, a command has whatever tools that session allows, so the limits and untrusted-input handling described in the command do not hold.
@@ -34,9 +34,9 @@ Add a subagent only to keep verbose reading out of the main context, to enforce 
 
 ## Security: Permissions & Tool Allowlists
 
-Every workflow uses a `permissions:` block and Claude's `--allowedTools`.
+Every workflow restricts the `GITHUB_TOKEN` with a `permissions:` block, and Claude workflows set `--allowedTools`. The rule is `permissions: {}` at workflow level, with permissions granted per job.
 
-Workflows pass one of three tokens to `claude-code-action`: an installation token for the `ocs-agent` GitHub App, the default `GITHUB_TOKEN` `(github_token: ${{ github.token }})`, or none, in which case the action exchanges the job's OIDC token (`id-token: write`) for a Claude GitHub App token. The header comment of each workflow names the one it uses. See best practices in [AGENTS.md](AGENTS.md) in this directory.
+Workflows pass one of three tokens to `claude-code-action`: an installation token for the `ocs-agent` GitHub App, the default `GITHUB_TOKEN` `(github_token: ${{ github.token }})`, or none, in which case the action exchanges the job's OIDC token (`id-token: write`) for a Claude GitHub App token. The header comment of each workflow names the one it uses. See best practices in [AGENTS.md](AGENTS.md) in this directory, including keeping write tokens out of Claude jobs that read untrusted content.
 
 ### Command and agent tool frontmatter
 
