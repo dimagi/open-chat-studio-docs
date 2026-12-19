@@ -5,9 +5,9 @@
 - Enforce the Principle of Least Privilege: set `permissions: {}` at workflow level and grant each job only the `GITHUB_TOKEN` permissions it needs.
 - Never interpolate `${{ }}` into a `run:` script; pass it via `env:` (e.g. `TITLE: ${{ github.event.pull_request.title }}`) and use `"$TITLE"`.
 - Set `persist-credentials: false` on checkout unless the job runs git against the remote after it.
-- For multi-line `$GITHUB_OUTPUT` values, use a random delimiter `(EOF_$(openssl rand -hex 16))` and add an echo before the closing delimiter, so the value always ends with a newline.
+- For multi-line `$GITHUB_OUTPUT` and `$GITHUB_ENV` values, use a random delimiter `(EOF_$(openssl rand -hex 16))` and add an echo before the closing delimiter, so the value always ends with a newline.
 - Set `timeout-minutes` on every job; add a step-level one on the `claude-code-action` step.
-- Optional: use GitHub’s concurrency controls to limit parallel runs.
+- Use GitHub’s concurrency controls on deploy and write jobs, so runs cannot overlap or finish out of order. Optional for read-only jobs.
 - Never print tokens or environment variables in workflow logs.
 
 ### GitHub App token
@@ -44,7 +44,7 @@ Use these `claude_args` flags:
 
 - `--allowedTools` lists tools Claude can execute without prompting for permission. Claude does not have access to execute arbitrary Bash commands by default so they must be explicitly listed.
 - `--max-turns` (optional) limits the number of conversation turns. If you set it, use about 1.5-2x the highest `num_turns` seen across recent successful runs (find it in the raw job log). Re-check it if a run ends early with no result.
-- Keep each `--allowedTools` / `--disallowedTools` value on one line, as in the action's configuration docs
+- Keep each `--allowedTools` / `--disallowedTools` value on one line, as in the action's configuration docs.
 - Give each domain its own `WebFetch` entry (`WebFetch(domain:github.com),WebFetch(domain:pypi.org)`); the action splits tool lists on every comma, so `WebFetch(domain:a,domain:b)` breaks into fragments.
 
 ### References
