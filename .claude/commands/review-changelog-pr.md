@@ -36,7 +36,6 @@ Report every Scope problem under Required Changes.
 Check only the entry added in this PR, not older entries shown as diff context.
 
 - Apply `.claude/checklists/changelog-entry.md`.
-- Suggest (not require) a docs page when a `**NEW**` entry describes a UI feature and the PR neither links nor changes a docs page.
 
 ### Docs
 
