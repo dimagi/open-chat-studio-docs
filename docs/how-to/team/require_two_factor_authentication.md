@@ -16,6 +16,11 @@ Use it when the team handles sensitive data, or when your organization's policy 
 
 Only Team Admins see the card.
 
+## Expected outcome
+
+After you select **Save**, the message **MFA requirement enabled.** appears.
+On your next page load, you're redirected to set up two-factor authentication.
+
 ## What members see
 
 On their next page load, every member who hasn't set up two-factor authentication is redirected to the setup page with the message "Two-factor authentication is required for this account. Please set it up to continue."
@@ -30,11 +35,7 @@ API keys, OAuth tokens, and webhooks aren't affected, so integrations keep worki
 ## Turn off the requirement
 
 In **Team Settings → Members**, clear the **Require two-factor authentication** checkbox in the **Two-factor authentication** card and select **Save**.
-
-## Expected outcome
-
-A confirmation message appears: **MFA requirement enabled.** or **MFA requirement disabled.**
-MFA is the same feature as two-factor authentication.
+The message **MFA requirement disabled.** appears.
 
 ## See also
 
