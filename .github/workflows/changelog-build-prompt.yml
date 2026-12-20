@@ -109,7 +109,7 @@ jobs:
           export PR_TITLE PR_BODY PR_URL PR_AUTHOR PR_MERGED_AT
 
           # Explicit variable list: envsubst leaves any other ${...} text alone.
-          envsubst '$PR_NUMBER $PR_TITLE $PR_BODY $PR_URL $PR_AUTHOR $PR_MERGED_AT $CHANGELOG_FILE $DOCS_AGENT' \
+          envsubst '${PR_NUMBER} ${PR_TITLE} ${PR_BODY} ${PR_URL} ${PR_AUTHOR} ${PR_MERGED_AT} ${CHANGELOG_FILE} ${DOCS_AGENT}' \
             < ".github/templates/${PROMPT_TEMPLATE}" > "${RUNNER_TEMP}/prompt.md"
 
       # Hands the prompt back to the caller.
