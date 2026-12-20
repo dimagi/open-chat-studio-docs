@@ -7,7 +7,7 @@ title: Import CSV/TSV Rows into a Collection
 This guide shows you how to import a `.csv` or `.tsv` file into an [indexed collection](../../concepts/collections/indexed_collections/index.md).
 Each row becomes its own searchable record.
 Regular file upload doesn't accept CSV or TSV files, so row import is how you add them.
-Use this when your chatbot needs to look up individual rows, such as matching the input from a [participant](../../concepts/conversations/sessions.md#session-scope) against a product list or reference table.
+Use this when your chatbot needs to look up individual rows, such as matching a participant's input against a product list or reference table.
 
 For a conceptual overview, see [Importing CSV/TSV rows](../../concepts/collections/indexed_collections/local_and_remote_indexes.md#importing-csvtsv-rows).
 
