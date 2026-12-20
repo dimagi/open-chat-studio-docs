@@ -55,7 +55,7 @@ All templates are under `.github/templates/`. Each is a complete prompt for one 
 | [`main-changelog-prompt.md`](../templates/main-changelog-prompt.md) | Main entry | Updates `docs/changelog.md` (type prefixes, date sections) and the main user docs. Does not edit `docs/chat_widget/` or `docs/api/`. |
 | [`widget-changelog-prompt.md`](../templates/widget-changelog-prompt.md) | Widget entry | Updates `docs/chat_widget/changelog.md` (version sections, no type prefixes) and edits only `docs/chat_widget/`. |
 
-The path limits in each prompt match the `allowed_paths` of the entry that uses it.
+When the entry workflows are added, their `allowed_paths` must match the path limits in each prompt.
 
 The current templates, `changelog-instructions.md`, `main-changelog-section.md` and `widget-changelog-section.md`, stay in use by `update-changelog.yml` until it is replaced.
 
