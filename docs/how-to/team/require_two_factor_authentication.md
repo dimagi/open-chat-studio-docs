@@ -1,9 +1,8 @@
 # Require Two-Factor Authentication for a Team
 
 Team Admins can require every member of a team to set up two-factor authentication.
-OCS also calls this MFA (multi-factor authentication).
-The interface uses both names for the same feature, and this page uses "two-factor authentication" except where it quotes the interface.
-Use it when the team handles sensitive data, or when your organization's policy requires it.
+The interface also calls this MFA (multi-factor authentication).
+Turn it on when the team handles sensitive data, or when your organization's policy requires it.
 
 ## Before you begin
 
