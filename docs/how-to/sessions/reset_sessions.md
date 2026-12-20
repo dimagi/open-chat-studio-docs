@@ -56,8 +56,8 @@ For details on how to end sessions from a chatbot see [Ending Sessions from a Ch
 
 Use this when your integration controls when conversations should restart.
 
- - When using the [Trigger Bot Message](https://openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) API, you can set `"start_new_session": true`.
-   This will end the current session and start a new one before messaging the participant.
+- When using the [Trigger Bot Message](https://openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) API, you can set `"start_new_session": true`.
+  This ends the current session and starts a new one before messaging the participant.
 
 ## See also
 
