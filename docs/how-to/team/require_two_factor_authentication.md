@@ -25,7 +25,7 @@ On their next page load, every member who hasn't set up two-factor authenticatio
 Members whose email address isn't verified are sent to their email settings first, because two-factor authentication can only be set up once the address is verified.
 Once a member has set it up, they can use OCS as before.
 
-The requirement follows the person across all their teams: if a member of your team also belongs to another team, they must set up two-factor authentication there too, even if that team doesn't require it.
+The requirement follows the person, not the team: a member of your team who also belongs to other teams can't use OCS in any of them until they set up two-factor authentication, even if those teams don't require it.
 
 API keys, OAuth tokens, and webhooks aren't affected, so integrations keep working while members set up two-factor authentication.
 
