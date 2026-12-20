@@ -6,7 +6,7 @@ Turn it on when the team handles sensitive data, or when your organization's pol
 
 ## Before you begin
 
-- You must be a Team Admin.
+- You must be a Team Admin. Only Team Admins see the **Two-factor authentication** card.
 - You need an authenticator app, because the requirement applies to you too.
 - Every member without two-factor authentication is redirected to set it up on their next page load, so tell your team before you turn it on.
 
@@ -18,8 +18,6 @@ Turn it on when the team handles sensitive data, or when your organization's pol
 4. On your next page load, you're redirected to the **Setup Two-Factor Authentication** screen, because the requirement applies to you too.
    Scan the QR code with an authenticator app, or enter the secret shown on the screen.
 5. Enter the token the app generates and select **Activate**.
-
-Only Team Admins see the card.
 
 ## Expected outcome
 
