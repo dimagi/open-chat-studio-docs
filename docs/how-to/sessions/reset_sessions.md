@@ -5,7 +5,7 @@ title: How to reset sessions
 # How to reset sessions
 
 This guide explains how to end a current chatbot [session](../../concepts/conversations/sessions.md) and start a new one.
-Reset a session when a task is finished, or a conversation needs to start over.
+Reset a session when a task is finished or a conversation needs to start over.
 
 When a session is reset:
 
