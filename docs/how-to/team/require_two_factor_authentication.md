@@ -5,6 +5,12 @@ OCS also calls this MFA (multi-factor authentication).
 The interface uses both names for the same feature, and this page uses "two-factor authentication" except where it quotes the interface.
 Use it when the team handles sensitive data, or when your organization's policy requires it.
 
+## Before you begin
+
+- You must be a Team Admin.
+- You need an authenticator app, because the requirement applies to you too.
+- Every member without two-factor authentication is redirected to set it up on their next page load, so tell your team before you turn it on.
+
 ## Turn on the requirement
 
 1. Open **Team Settings** and select **Members** (users icon) in the menu on the left.
