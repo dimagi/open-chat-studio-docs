@@ -40,9 +40,9 @@ That limit applies to the changelog checklist only. The **Consistency** check re
 - **Inaccuracy**: claims about behavior that the branch adds or changes, checked against the OCS source code at https://github.com/dimagi/open-chat-studio (use the WebFetch tool, see below). List any claim you cannot verify as unverified in the report. Do not guess.
 - **Consistency**: for each feature the branch adds or changes, find its entries in `docs/changelog.md` and `docs/chat_widget/changelog.md`. Compare what the entries say with the description on every changed page, and flag differences in behavior, naming, defaults or availability. Report the conflict without deciding which side is right. If a feature has no entry, skip this check for it.
 
-**Getting source code from GitHub:** use only WebFetch.
+**Getting source code from GitHub:** use WebFetch. If it is unavailable, use the `web-fetch` agent.
 Fetch files from `https://raw.githubusercontent.com/dimagi/open-chat-studio/main/<path>`, and directory listings and search from `https://github.com/dimagi/open-chat-studio`.
-Do not retrieve source code through Bash.
+Do not retrieve source code through Bash (`gh`, `curl`).
 
 ## 5. Check the details
 
