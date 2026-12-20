@@ -1,6 +1,6 @@
 # Draft: Changelog and User Doc Automation with Claude
 
-This page documents the draft replacement for the current changelog automation described in [README-changelog-automation.md](README-changelog-automation.md). The draft is built on the `update-changelog-refactor` branch. When it goes live, this page replaces that one.
+This page documents the draft replacement for the current changelog automation described in [README-changelog-automation.md](README-changelog-automation.md). The draft is not yet wired to production, and `update-changelog.yml` is still live. When the draft goes live, this page replaces that one.
 
 The current `update-changelog.yml` does everything in one workflow: classify the PR, build the prompt, run Claude, and open the PR. The draft splits that into separate pieces, so that the prompt is built in a read-only job that has no Claude step and no write token.
 
@@ -44,7 +44,7 @@ The PR title and body are untrusted. The workflow's header comment lists each ri
 
 [`changelog-core-test.yml`](changelog-core-test.yml) calls `changelog-build-prompt.yml` manually. It passes `main-changelog-prompt.md` or `widget-changelog-prompt.md` according to `is_widget`. Open GitHub Actions, select `Changelog Core Test`, and enter the OCS PR number and whether it is a widget change. The harness does not check that `is_widget` matches the PR. The rendered prompt appears in the run summary.
 
-While the draft is on this branch, `changelog-build-prompt.yml` prints the prompt, including the PR text, to the run summary. Remove that print before the workflow goes live.
+Until phase 2, `changelog-build-prompt.yml` prints the prompt, including the PR text, to the run summary. Remove that print before the workflow goes live.
 
 ## Templates
 
