@@ -20,10 +20,11 @@ Filter by **Status** to show only **Active** members or only **Invited** people.
 
 ## Requiring two-factor authentication
 
-Selecting the **Require two-factor authentication** checkbox means every member of the team must set up two-factor authentication before they can use OCS.
-This includes the admin who turned it on.
-Members of teams that haven't turned it on are unaffected.
+Team Admins can require every member of the team to set up two-factor authentication (called MFA in parts of the interface), so a stolen password alone doesn't give access to the team's data.
+The requirement applies to the person, not just the team: someone in several teams needs two-factor authentication for all of them if any one requires it.
 The setting is off by default.
+
+See [Require Two-Factor Authentication for a Team](../../how-to/team/require_two_factor_authentication.md) to turn it on and for what members see.
 
 ## Inviting a new member
 
@@ -60,5 +61,6 @@ Removing a member revokes their access immediately; they must be invited again t
 
 - [Team Settings](index.md)
 - [User Groups](groups.md)
+- [Require Two-Factor Authentication for a Team](../../how-to/team/require_two_factor_authentication.md)
 - [Integrations](integrations/index.md)
 - [Developers](developer.md)

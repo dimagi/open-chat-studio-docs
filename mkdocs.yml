@@ -193,6 +193,7 @@ nav:
       - Find Where a Provider Is Used: how-to/team/find_provider_usages.md
       - Send Notifications to Slack: how-to/team/send_notifications_to_slack.md
       - Download Team Files: how-to/team/download_team_files.md
+      - Require Two-Factor Authentication: how-to/team/require_two_factor_authentication.md
     - Migration & Deprecated:
       - how-to/assistants_migration.md
       - Surveys (Removed): how-to/setting_up_a_survey.md
