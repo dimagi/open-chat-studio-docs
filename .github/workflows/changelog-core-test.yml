@@ -6,11 +6,9 @@
 # Triggered on: workflow_dispatch with the OCS PR number and whether that PR is
 # a widget change. This harness does not check that `is_widget` matches the PR;
 # the entry workflows will (phase 2).
-# Requirements: OCS_AGENT_PRIVATE_KEY secret and OCS_AGENT_APP_ID variable.
+# Requirements: OCS_AGENT_PRIVATE_KEY secret and OCS_AGENT_APP_ID variable
 #
-# Notes:
-# - The widget/main differences live here, as inputs to the shared pieces. The
-#   entry workflows will pass the same values.
+# See README-draft-changelog-automation.md for the design.
 
 name: Changelog Core Test
 

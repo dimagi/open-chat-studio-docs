@@ -1,39 +1,22 @@
 # Changelog Build Prompt (reusable)
 #
-# Fetches a merged OCS PR and renders the prompt Claude will follow.
-# Read-only: no checkout of the docs branch, no Claude, no writes. The rendered
-# prompt is returned as the `prompt` output.
+# Fetches a merged OCS PR and renders the prompt Claude will follow, from the
+# caller's prompt template. Read-only: no Claude, no writes. The prompt is the
+# `prompt` output. Nothing here knows about widget vs main; the caller supplies
+# every difference as an input.
 #
-# Called by: changelog-core-test.yml (manual harness); the widget and main
-# entry workflows will call it later. Nothing here knows about widget vs main;
-# the caller supplies every difference as an input.
+# Called by: changelog-core-test.yml (manual harness); the main and widget
+# entry workflows later
+# Requirements: OCS_AGENT_PRIVATE_KEY secret and OCS_AGENT_APP_ID variable
 #
-# Requirements: OCS_AGENT_PRIVATE_KEY secret (passed by name, never inherited)
-# and the OCS_AGENT_APP_ID variable.
+# Notes:
+# - The PR title and body are untrusted, so the `prompt` output is too. Callers
+#   must pass it only as the Claude step's `prompt:` input, never through
+#   ${{ }} in a run script.
+# - Temporary: the rendered prompt, including the PR text, is printed to the
+#   run summary for testing. Remove it when testing is done, before phase 2.
 #
-# Security:
-# The PR title and body are written by contributors, so they are untrusted. The
-# risks, and what this file does about each:
-# - Shell injection: PR text pasted into a run script can run as commands. Here
-#   it is read with jq from a file into env vars, and ${{ }} is never used
-#   inside a script.
-# - Output injection: PR text that contains the GITHUB_OUTPUT delimiter can add
-#   outputs of its own. The delimiter here is random for each run.
-# - Prompt injection: the text can tell Claude to do something else. This file
-#   only builds the prompt. The caller must limit what Claude can do (no write
-#   token, no Bash, a path check on the result).
-# - Re-injection: the `prompt` output is untrusted. Callers must pass it only
-#   as the Claude step's `prompt:` input, never through ${{ }} in a run script.
-# - Token scope: the app token is `pull-requests: read` on the OCS repo only.
-#   The job has `contents: read` and no persisted checkout credentials.
-# - Input checks: pr_number must be digits, prompt_template must be a plain
-#   .md file name, and the PR must be merged.
-# - Stale text: a manual run reads the PR body as it is now, which can differ
-#   from the body at merge time.
-#
-# NOTE:
-# - The rendered prompt, including the PR text, is printed to the run summary
-#   to help testing. Remove that print when testing is done, before phase 2.
+# See README-draft-changelog-automation.md for the design.
 
 name: Changelog Build Prompt
 
@@ -133,8 +116,8 @@ jobs:
       - name: Return prompt
         id: result
         run: |
-          # Random delimiter: PR text cannot end the multiline output early.
-          # The bare echo ends the value with a newline, so the delimiter is on its own line.
+          # Random delimiter, so PR text cannot end the output early. The bare echo
+          # ends the value with a newline, so the delimiter is on its own line.
           DELIM="EOF_$(openssl rand -hex 16)"
           { echo "prompt<<${DELIM}"; cat "${RUNNER_TEMP}/prompt.md"; echo; echo "${DELIM}"; } >> "$GITHUB_OUTPUT"
 
