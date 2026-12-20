@@ -14,15 +14,10 @@ Turn it on when the team handles sensitive data, or when your organization's pol
 
 1. Open **Team Settings** and select **Members** (users icon) in the menu on the left.
 2. In the **Members & access** section, find the **Two-factor authentication** card and select the **Require two-factor authentication** checkbox.
-3. Select **Save**.
+3. Select **Save**. The message **MFA requirement enabled.** appears.
 4. On your next page load, you're redirected to the **Setup Two-Factor Authentication** screen, because the requirement applies to you too.
    Scan the QR code with an authenticator app, or enter the secret shown on the screen.
 5. Enter the token the app generates and select **Activate**.
-
-## Expected outcome
-
-After you select **Save**, the message **MFA requirement enabled.** appears.
-On your next page load, you're redirected to set up two-factor authentication.
 
 ## What members see
 
