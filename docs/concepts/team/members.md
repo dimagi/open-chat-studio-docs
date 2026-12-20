@@ -20,7 +20,7 @@ Filter by **Status** to show only **Active** members or only **Invited** people.
 
 ## Requiring two-factor authentication
 
-Team Admins can require every member of the team to set up two-factor authentication (also called MFA, for multi-factor authentication, in the OCS interface), so a stolen password alone doesn't give access to the team's data.
+Team Admins can require every member of the team to set up two-factor authentication (called MFA in parts of the interface), so a stolen password alone doesn't give access to the team's data.
 The requirement applies to the person, not just the team: someone in several teams needs two-factor authentication for all of them if any one requires it.
 The setting is off by default.
 
