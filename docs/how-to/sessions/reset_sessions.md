@@ -26,7 +26,7 @@ When a session is reset:
 
 ### Participant reset manually from messaging channel
 
-1. As a [participant](../../concepts/conversations/sessions.md#session-scope), view the conversation in the messaging channel.
+1. As a participant, view the conversation in the messaging channel.
 2. Send `/reset` (case-insensitive) as a text command.
 3. Continue chatting to start a fresh session.
 

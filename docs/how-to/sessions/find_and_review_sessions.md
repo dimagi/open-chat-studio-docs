@@ -24,7 +24,7 @@ The **Session Transcript** opens with the session's messages, its [tags](../../c
 
 ## Columns that need explanation
 
-- **Last activity**: when the [participant](../../concepts/conversations/sessions.md#session-scope) last sent a message.
+- **Last activity**: when the participant last sent a message.
   Sort by it to see the most recent conversations first.
 - **Tags**: tags on the session itself, followed by a tag icon (:fontawesome-solid-tags:).  
   A session whose tags are all on individual messages shows just the icon.
