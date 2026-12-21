@@ -60,7 +60,7 @@ Most entries are added by automation. Manual edits should match the existing sty
 
 ## Gotchas
 
-- If OCS links to a page or heading you move or rename, update `DOCUMENTATION_LINKS` in `config/settings.py` in the OCS repo.
+- Redirects cover pages only, not heading anchors. If OCS links to a page or heading you move or rename, update `DOCUMENTATION_LINKS` in `config/settings.py` in a separate PR to the OCS repo.
 - `strict: true` in `mkdocs.yml` makes `zensical build` fail on broken internal links without needing `--strict`, so a plain local build matches CI. `serve` still only *warns* (it keeps serving so the dev loop isn't broken) — watch its console output, or run a build before pushing if you've added cross-references.
 - The generated `update-api-docs` PR can merge without a review: `auto-merge-api-docs.yml` merges it when it only changes `docs/api/` and `Build docs` passes. It is a dry run until the `AUTO_MERGE_API_DOCS` repository variable is `enabled`. Pushing to that branch by hand takes the PR out of auto-merge.
 - `uv` self-ignores `.venv/` and `.cache/` by dropping `.gitignore` files inside them, so the repo `.gitignore` doesn't need entries for those.
