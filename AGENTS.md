@@ -41,7 +41,7 @@ See full guidelines: `.claude/checklists/page-type-contract.md`.
 
 Applies to all writing here: docs, changelog entries, commit messages, PR descriptions and agent output.
 
-No mannered prose. Use literal language, not metaphor or flourish: write "a parameter worth varying", not "a dial worth turning". Figurative phrases are less precise and make readers work out the meaning. Check for them before committing.
+No mannered prose. Use literal language, not metaphor or flourish: write "a parameter worth varying", not "a dial worth turning", and "this point still matters", not "this point earns its keep". Figurative phrases are less precise and make readers work out the meaning. Check for them before committing.
 
 ## Accuracy
 
