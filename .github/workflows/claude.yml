@@ -11,9 +11,12 @@
 # - No concurrency group is set, so overlapping triggers on the same
 #   issue/PR run in parallel rather than queuing or cancelling each other.
 # - The `gate` job asks the API for the triggering user's permission and skips
-#   the `claude` job unless it is admin or write, so no app token is minted and
-#   no code runs for anyone else. claude-code-action's own write-access check
-#   still applies.
+#   the `claude` job unless it is admin or write (maintain reports as write),
+#   so no app token is minted and the `claude` job does not run for anyone
+#   else. claude-code-action's own write-access check still applies.
+# - If `@claude` gets no response and the `claude` job is skipped, check the
+#   `gate` job log: it shows the permission found, or the API error if the
+#   lookup failed. The run still shows as successful.
 
 name: Claude Code
 
