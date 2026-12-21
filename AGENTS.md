@@ -45,7 +45,7 @@ No mannered prose. Use literal language, not metaphor or flourish: write "a para
 
 ## Accuracy
 
-Check UI labels, feature behaviour and terminology against the [OCS source](https://github.com/dimagi/open-chat-studio) and its `CONTEXT.md` before writing them.
+Check UI labels, feature behavior and terminology against the [OCS source](https://github.com/dimagi/open-chat-studio) and its [`CONTEXT.md`](https://github.com/dimagi/open-chat-studio/blob/main/CONTEXT.md) before writing them. If you cannot access the source, say so in your output or PR instead of guessing.
 
 ## Branch Workflow
 
