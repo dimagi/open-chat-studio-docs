@@ -13,7 +13,14 @@ uv run pytest scripts/tests                     # Run the (small) test suite for
 uv run prek run markdownlint-cli2 --all-files   # Run the pre-commit checks for markdown
 ```
 
-Do **not** invoke `mkdocs` directly — the project uses Zensical, which reads `mkdocs.yml` for compatibility but ships its own CLI.
+## Hard Rules
+
+- Use `uv run zensical`, never `mkdocs`.
+- Never hand-edit `docs/api/<version>/` or the version list in `docs/api/index.md`; the `update-api-docs` workflow generates them.
+- Keep widget changes in their own PR based on `widget-develop`.
+- Add a redirect in `mkdocs.yml` when you move or rename a page.
+- Never push, open a PR or post to a PR unless asked.
+- Releases you create are always drafts.
 
 ## Page-Type Conventions Summary
 
@@ -44,7 +51,6 @@ Check UI labels, feature behaviour and terminology against the [OCS source](http
 
 - **Default base = `main`.** Most doc changes target `main`.
 - **Widget docs base = `widget-develop`.** Anything under `docs/chat_widget/` (and its assets) ships on the widget release cadence. Branch from and PR into `widget-develop`; release managers merge it back to `main` during the widget release.
-- Don't mix widget and non-widget changes in one PR — they go to different bases.
 
 ## Changelog
 
@@ -54,9 +60,8 @@ Most entries are added by automation. Manual edits should match the existing sty
 
 ## Gotchas
 
-- When you move or rename a page, add a `redirect_maps` entry in `mkdocs.yml`. If OCS links to the page or heading, also update `DOCUMENTATION_LINKS` in `config/settings.py` in the OCS repo.
+- If OCS links to a page or heading you move or rename, update `DOCUMENTATION_LINKS` in `config/settings.py` in the OCS repo.
 - `strict: true` in `mkdocs.yml` makes `zensical build` fail on broken internal links without needing `--strict`, so a plain local build matches CI. `serve` still only *warns* (it keeps serving so the dev loop isn't broken) — watch its console output, or run a build before pushing if you've added cross-references.
-- `docs/api/<version>/` and the versions list in `docs/api/index.md` are regenerated from OpenAPI by the `update-api-docs` workflow. Don't hand-edit them.
 - The generated `update-api-docs` PR can merge without a review: `auto-merge-api-docs.yml` merges it when it only changes `docs/api/` and `Build docs` passes. It is a dry run until the `AUTO_MERGE_API_DOCS` repository variable is `enabled`. Pushing to that branch by hand takes the PR out of auto-merge.
 - `uv` self-ignores `.venv/` and `.cache/` by dropping `.gitignore` files inside them, so the repo `.gitignore` doesn't need entries for those.
 - Markdown linting uses `markdownlint-cli2`: put ignores in `.markdownlint-cli2.yaml` (`.markdownlintignore` is not read), and make a subdirectory `.markdownlint.yaml` `extends` its parent, or it drops the root rules.
