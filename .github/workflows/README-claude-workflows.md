@@ -46,7 +46,9 @@ The `--allowedTools` and `--disallowedTools` values in each workflow's `claude_a
 The workflow's allowed tools, not the command, are the security boundary.
 Run outside its workflow, a command has whatever tools that session allows, so the limits and untrusted-input handling described in the command do not hold.
 
-The action always includes its own base set of GitHub tools, and `--allowedTools` adds to that set.
+Which GitHub tools Claude gets from the action depends on the workflow.
+`claude.yml` passes no `prompt:`, so the action adds its own base set of tools to `--allowedTools`.
+The other Claude workflows pass a `prompt:` and get no base set, so each must list every GitHub MCP tool it needs in `--allowedTools`.
 
 For formatting rules, such as one line per flag and one `WebFetch` entry per domain, see [AGENTS.md](AGENTS.md).
 
@@ -72,7 +74,7 @@ Run locally, a subagent with a bare `WebFetch` prompts for each domain unless a 
 #### Checking claude_args allows what the frontmatter needs
 
 When adding or changing a command or agent, check that the workflow's [allowed tools in `claude_args`](#allowed-tools-in-claude_args) still cover what it needs.
-A tool an agent's `tools:` names that neither the action's base set nor `claude_args` covers is not available to the agent.
+A tool an agent's `tools:` names that `claude_args` does not cover is not available to the agent.
 It shows up as a silently truncated result rather than an error — see [Troubleshooting](#troubleshooting).
 
 ## GitHub labels used by these workflows
