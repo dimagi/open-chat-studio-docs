@@ -13,6 +13,10 @@
 # - A shell step fails the job before Claude runs if the PR touches anything
 #   outside `docs/` or `mkdocs.yml`; the model never sees such a PR.
 # - Not triggered on `synchronize`, same as claude-review.yml.
+# - Two claude-code-action warnings are expected on every run. ocs-agent[bot]
+#   counts as an author without write access, so commands that run code from
+#   the checkout are denied. The two `gh pr` rules stay allowed and run no PR
+#   code. Keep restrict_untrusted_prs at its default.
 
 
 name: Changelog PR Review
