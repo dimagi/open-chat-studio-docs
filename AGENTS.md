@@ -50,8 +50,7 @@ Check UI labels, feature behaviour and terminology against the [OCS source](http
 
 `docs/changelog.md` (main) and `docs/chat_widget/changelog.md` (chat widget) use date-grouped entries with category prefixes: `**NEW**`, `**CHANGE**`, `**BUG**`, `**MIGRATION**`.
 
-Changelog updates are largely automated — the `.github/workflows/update-changelog.yml` listens for `repository_dispatch` from the OCS repo and opens a PR updating `docs/changelog.md` (or `docs/chat_widget/changelog.md` for widget PRs) using `.github/templates/changelog-instructions.md`.
-Manual edits are fine but should match the existing style.
+Most entries are added by automation. Manual edits should match the existing style.
 
 ## Gotchas
 
@@ -60,6 +59,4 @@ Manual edits are fine but should match the existing style.
 - `docs/api/<version>/` and the versions list in `docs/api/index.md` are regenerated from OpenAPI by the `update-api-docs` workflow. Don't hand-edit them.
 - The generated `update-api-docs` PR can merge without a review: `auto-merge-api-docs.yml` merges it when it only changes `docs/api/` and `Build docs` passes. It is a dry run until the `AUTO_MERGE_API_DOCS` repository variable is `enabled`. Pushing to that branch by hand takes the PR out of auto-merge.
 - `uv` self-ignores `.venv/` and `.cache/` by dropping `.gitignore` files inside them, so the repo `.gitignore` doesn't need entries for those.
-- Markdown linting runs on `markdownlint-cli2`, not classic `markdownlint-cli`. Rules live in `.markdownlint.yaml`, cli2 settings (including `ignores`) in `.markdownlint-cli2.yaml`.
-  cli2 does **not** read `.markdownlintignore`.
-- cli2 auto-discovers a `.markdownlint.yaml` per directory and applies it to that directory's files. A subdirectory config replaces rather than merges, so always `extends` the parent to keep the root rules.
+- Markdown linting uses `markdownlint-cli2`: put ignores in `.markdownlint-cli2.yaml` (`.markdownlintignore` is not read), and make a subdirectory `.markdownlint.yaml` `extends` its parent, or it drops the root rules.
