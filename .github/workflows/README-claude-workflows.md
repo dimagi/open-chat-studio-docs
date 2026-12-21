@@ -87,7 +87,7 @@ The label does not make a PR eligible for auto-merge. `auto-merge-api-docs.yml` 
 
 Engineers contributing from a fork may trigger these workflows by opening a pull request (or commenting on one) against this repo.
 
-GitHub gives a `pull_request` run from a fork no secrets and a read-only `permissions` block, whatever the workflow declares. So `ANTHROPIC_API_KEY` is empty and `id-token: write` is never granted — don't design a workflow around either being present on a fork PR. In practice a fork PR fails at the `claude-code-action` step. The exceptions are `claude.yml`, whose `gate` job skips Claude unless the user has write access, and `claude-changelog-review.yml`, which its `if:` skips.
+GitHub gives a `pull_request` run from a fork no secrets and a read-only `permissions` block, whatever the workflow declares. So `ANTHROPIC_API_KEY` is empty and `id-token: write` is never granted — don't design a workflow around either being present on a fork PR. In practice a fork PR fails at the `claude-code-action` step. The exceptions are `claude-changelog-review.yml`, which its `if:` skips, and `claude.yml`: its `gate` job skips Claude unless the user has write access, and a review or review-comment mention from a user with write access fails earlier, at the "Generate app token" step.
 
 `claude-dependabot.yml`, `release.yml`, and `update-changelog.yml` aren't meant to be reused on a forked repo — they're wired to this repo's own release process and to the OCS repo's changelog dispatch.
 
