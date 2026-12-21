@@ -15,16 +15,6 @@ uv run prek run markdownlint-cli2 --all-files   # Run the pre-commit checks for 
 
 Do **not** invoke `mkdocs` directly — the project uses Zensical, which reads `mkdocs.yml` for compatibility but ships its own CLI.
 
-## Architecture
-
-- `docs/` — All site content (markdown). Navigation declared in `mkdocs.yml`.
-- `mkdocs.yml` — Site config (theme, plugins, nav). Zensical-compatible MkDocs format.
-- `overrides/` — Theme template overrides (Material for MkDocs).
-- `src/ocs_docs/openapi_to_docs.py` — Converts the OCS OpenAPI schema into markdown under `docs/api/`. Run by the `update-api-docs` workflow; `docs/api/<version>/` is generated — do not hand-edit.
-- `src/python_node/` — Source for Python-node API reference (rendered via `mkdocstrings`).
-- `scripts/update_confluence_release.py` — Publishes release rows to a Confluence page (used by the `update-confluence` workflow).
-- `.github/workflows/` — For CI/CD and AI assisted development.
-
 ## Page-Type Conventions Summary
 
 Each top-level docs folder has a content contract. Include what is relevant to the topic, and keep excluded content out of the folder:
@@ -42,19 +32,9 @@ See full guidelines: `.claude/checklists/page-type-contract.md`.
 
 ## Writing Style
 
-This applies to everything written here — docs pages, changelog entries, commit messages, PR descriptions, and agent output.
+Applies to all writing here: docs, changelog entries, commit messages, PR descriptions and agent output.
 
-Mannered prose substitutes metaphor and flourish for direct statement.
-Instead of "a parameter worth varying," the mannered writer produces "a dial worth turning."
-Instead of "this point still matters," they write "this point earns its keep."
-These phrases call attention to the writer instead of stating the idea, and readers notice.
-That is why mannered prose irritates: the reader has to do extra work to recover the plain meaning.
-It is also imprecise.
-A metaphor carries connotations the writer did not intend and cannot control.
-The fix is to say what you mean.
-When a literal phrase is available, use it.
-
-Remove all mannered prose before committing.
+No mannered prose. Use literal language, not metaphor or flourish: write "a parameter worth varying", not "a dial worth turning". Figurative phrases are less precise and make readers work out the meaning. Check for them before committing.
 
 ## Branch Workflow
 
