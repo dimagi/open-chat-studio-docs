@@ -56,7 +56,7 @@ Check UI labels, feature behavior and terminology against the [OCS source](https
 
 `docs/changelog.md` (main) and `docs/chat_widget/changelog.md` (chat widget) use date-grouped entries with category prefixes: `**NEW**`, `**CHANGE**`, `**BUG**`, `**MIGRATION**`.
 
-Most entries are added by automation. Manual edits should match the existing style.
+Most entries are added by automation. Manual edits should match the existing style; see `.claude/checklists/changelog-entry.md`.
 
 ## Gotchas
 
