@@ -1,0 +1,33 @@
+{
+  "permissions": {
+    "deny": [
+      "Bash(gh pr merge *)",
+      "Bash(gh api *)",
+      "Bash(*auto_merge_api_docs* --e*)",
+      "Bash(*python*scripts/update_confluence_release*)",
+      "Bash(*python* -m scripts.update_confluence_release*)",
+      "Bash(gh workflow run *)",
+      "Bash(gh run rerun *)",
+      "Bash(gh release edit *)",
+      "Bash(gh release delete *)",
+      "Bash(gh pr close *)",
+      "Bash(curl *)",
+      "Read(/.env)",
+      "Read(/.env.local)",
+      "Bash(git * --hard*)",
+      "Bash(git clean *)",
+      "Bash(git restore *)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout .*)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear*)",
+      "Bash(git push --force *)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force*)",
+      "Bash(gh repo delete*)",
+      "Bash(gh secret *)",
+      "Bash(find * -delete*)",
+      "Bash(find * -exec *)"
+    ]
+  }
+}
