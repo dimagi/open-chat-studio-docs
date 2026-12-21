@@ -1,7 +1,7 @@
 # Search and Get Prompt Help in the Pipeline Editor
 
 The pipeline editor helps you work with large pipelines and long prompts, so you can edit node content and improve prompts faster.
-This guide shows you how to find text across nodes.
+This guide shows you how to find text across nodes and undo and redo edits.
 It also covers referring to enabled tools by name in an LLM prompt and getting AI suggestions for a prompt.
 
 ## Prerequisites
@@ -26,6 +26,26 @@ Find in pipeline also works when you view a published [version](../../concepts/v
 !!! note
     When your cursor is inside an input or code editor, **Ctrl+F** opens that editor's own search instead.
     Click the canvas first to open Find in pipeline.
+
+## Undo and redo changes
+
+The pipeline editor records your edits to nodes and edges, so you can step backward and forward through them.
+Recorded edits include adding, removing, moving and connecting nodes, and changing node parameters and labels.
+
+- To undo, press **Ctrl+Z**, or use the undo button on the canvas toolbar next to the zoom and fit-view controls.
+- To redo, press **Ctrl+Shift+Z** or **Ctrl+Y**, or use the redo button on the toolbar.
+
+Each undo or redo step works as follows:
+
+- Dragging a node counts as one step, however far you move it.
+- Deleting a node and its connected edges is one step. Undo restores both.
+- Selecting a node is not recorded.
+- Undo and redo save the pipeline automatically, like any other edit, so the undone state remains after you reload the page.
+- Undo and redo do nothing when the pipeline is read-only, such as when you view a published [version](../../concepts/versioning.md).
+
+!!! note
+    Undo and redo step through individual edits to the pipeline you are editing.
+    To return the pipeline to a previously published version, use the chatbot's version history instead.
 
 ## Refer to tools by name in an LLM prompt
 
