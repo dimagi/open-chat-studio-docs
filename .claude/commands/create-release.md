@@ -1,7 +1,7 @@
 ---
 allowed-tools: Bash(gh release list:*),Bash(gh release create:*),Bash(git diff:*),Read
 description: Create a new draft GitHub release from the changelog
-argument-hint: [release-tag] [release-title]
+argument-hint: "[release-tag] [release-title]"
 ---
 
 # Create Release Command
