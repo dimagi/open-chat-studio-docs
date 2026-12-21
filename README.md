@@ -41,7 +41,7 @@ Manual edits are for changes the automation does not cover: corrections, restruc
 
 Start with these, and follow their links from there:
 
-- [AGENTS.md](AGENTS.md) for the architecture, commands, and tooling in this repo.
+- [AGENTS.md](AGENTS.md) for the commands and known pitfalls in this repo.
 - [.github/workflows/AGENTS.md](.github/workflows/AGENTS.md) for the security rules for writing or changing a workflow.
 - [README-changelog-automation.md](.github/workflows/README-changelog-automation.md) for the changelog and docs pipeline.
 - [README-claude-workflows.md](.github/workflows/README-claude-workflows.md) for every Claude workflow, command, and agent.
