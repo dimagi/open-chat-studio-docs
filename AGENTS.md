@@ -62,24 +62,12 @@ Remove all mannered prose before committing.
 - **Widget docs base = `widget-develop`.** Anything under `docs/chat_widget/` (and its assets) ships on the widget release cadence. Branch from and PR into `widget-develop`; release managers merge it back to `main` during the widget release.
 - Don't mix widget and non-widget changes in one PR — they go to different bases.
 
-## Claude Tooling
-
-- `/create-release <tag> <title>` — Drafts a GitHub release.
-- `/write-docs` — Launches `zensical-technical-writer` agent with proper context.
-- `/review-pr` — Launches the `documentation-pr-reviewer` agent with PR context.
-- `documentation-pr-reviewer` agent — Specialised reviewer for docs PRs.
-- `zensical-technical-writer` agent — For creating and updating non-trivial doc work.
-
 ## Changelog
 
 `docs/changelog.md` (main) and `docs/chat_widget/changelog.md` (chat widget) use date-grouped entries with category prefixes: `**NEW**`, `**CHANGE**`, `**BUG**`, `**MIGRATION**`.
 
 Changelog updates are largely automated — the `.github/workflows/update-changelog.yml` listens for `repository_dispatch` from the OCS repo and opens a PR updating `docs/changelog.md` (or `docs/chat_widget/changelog.md` for widget PRs) using `.github/templates/changelog-instructions.md`.
 Manual edits are fine but should match the existing style.
-
-## Releases
-
-Use `/create-release <tag> <title>` to draft a GitHub release from the diff of `docs/changelog.md` since the last release. Releases are human reviewed.
 
 ## Gotchas
 
