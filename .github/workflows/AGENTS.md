@@ -1,4 +1,4 @@
-# GitHub Workflows Guidelines
+# GitHub Actions Workflows Guidelines
 
 ## Security First
 
@@ -24,9 +24,9 @@
 - Grant the calling job only the permissions the called workflow needs.
 - Pass secrets by name under `secrets:`. Never use `secrets: inherit`.
 
-## Workflows using `claude-code-action`
+## GitHub Actions workflows using `claude-code-action`
 
-Many workflows use [`anthropics/claude-code-action`](https://github.com/anthropics/claude-code-action).
+Many workflows use [`anthropics/claude-code-action`](https://github.com/anthropics/claude-code-action) to run Anthropic Claude AI code tasks on CI.
 
 ### Security
 
@@ -46,6 +46,7 @@ Use these `claude_args` flags:
 
 ### References
 
+- [README-claude-workflows.md](README-claude-workflows.md) — workflow, command and subagent design, and how command and agent frontmatter interacts with `claude_args`
 - [`claude-code-action` security.md](https://github.com/anthropics/claude-code-action/blob/main/docs/security.md) — actor checks, bot triggers, prompt injection and forks
 - [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) — flags `claude_args` passes through
 
