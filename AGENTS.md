@@ -36,6 +36,10 @@ Applies to all writing here: docs, changelog entries, commit messages, PR descri
 
 No mannered prose. Use literal language, not metaphor or flourish: write "a parameter worth varying", not "a dial worth turning". Figurative phrases are less precise and make readers work out the meaning. Check for them before committing.
 
+## Accuracy
+
+Check UI labels, feature behaviour and terminology against the [OCS source](https://github.com/dimagi/open-chat-studio) and its `CONTEXT.md` before writing them.
+
 ## Branch Workflow
 
 - **Default base = `main`.** Most doc changes target `main`.
@@ -51,6 +55,7 @@ Manual edits are fine but should match the existing style.
 
 ## Gotchas
 
+- When you move or rename a page, add a `redirect_maps` entry in `mkdocs.yml`. If OCS links to the page or heading, also update `DOCUMENTATION_LINKS` in `config/settings.py` in the OCS repo.
 - `strict: true` in `mkdocs.yml` makes `zensical build` fail on broken internal links without needing `--strict`, so a plain local build matches CI. `serve` still only *warns* (it keeps serving so the dev loop isn't broken) — watch its console output, or run a build before pushing if you've added cross-references.
 - `docs/api/<version>/` and the versions list in `docs/api/index.md` are regenerated from OpenAPI by the `update-api-docs` workflow. Don't hand-edit them.
 - The generated `update-api-docs` PR can merge without a review: `auto-merge-api-docs.yml` merges it when it only changes `docs/api/` and `Build docs` passes. It is a dry run until the `AUTO_MERGE_API_DOCS` repository variable is `enabled`. Pushing to that branch by hand takes the PR out of auto-merge.
