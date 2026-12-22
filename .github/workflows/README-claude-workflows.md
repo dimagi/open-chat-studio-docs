@@ -87,7 +87,7 @@ The label does not make a PR eligible for auto-merge. `auto-merge-api-docs.yml` 
 
 Engineers contributing from a fork may trigger these workflows by opening a pull request (or commenting on one) against this repo.
 
-GitHub gives a `pull_request` run from a fork no secrets and a read-only `permissions` block, whatever the workflow declares. So `ANTHROPIC_API_KEY` is empty and `id-token: write` is never granted — don't design a workflow around either being present on a fork PR. In practice a fork PR fails at the `claude-code-action` step. The exceptions are `claude-changelog-review.yml`, which its `if:` skips, and `claude.yml`.
+GitHub gives a `pull_request` run from a fork no secrets and a read-only `permissions` block, whatever the workflow declares. So `ANTHROPIC_API_KEY` is empty and `id-token: write` is never granted — don't design a workflow around either being present on a fork PR. In practice a fork PR fails at the `claude-code-action` step. The exceptions are `claude-changelog-review.yml`, which its `if:` skips, and `claude.yml`, which skips or fails earlier (see below).
 
 In `claude.yml`, the `gate` job skips Claude unless the user who triggered the run has write access. A review or review-comment mention from a fork PR by a user with write access passes the gate but fails at the "Generate app token" step, because those runs get no secrets.
 
