@@ -1,7 +1,7 @@
 # Working with Session State
 
-This page shows how to set, clear and troubleshoot [session state](../concepts/pipelines/state.md#session-state).
-A new session starts with empty session state, unless you supply it.
+This page shows how to set, clear and troubleshoot session state.
+For what session state is and when to use it, see [Pipeline State](../concepts/pipelines/state.md#session-state).
 
 ## Seed session state through the API
 
@@ -70,7 +70,7 @@ After this:
 - `get_session_state_key("topic")` returns `None`, the same as for a key that was never set.
 - `{session_state.topic}` in a prompt shows nothing.
 
-To reset a key, set it to its starting value instead, for example `set_session_state_key("step", 1)`.
+To set a key back to its starting value instead, write that value, for example `set_session_state_key("step", 1)`.
 
 The `remote_context` key is read-only in Python nodes and in [LLM node tools](tools.md#set-session-state-key).
 

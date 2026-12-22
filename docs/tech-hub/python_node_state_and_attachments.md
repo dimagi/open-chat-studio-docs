@@ -9,8 +9,7 @@ For what state is and where to keep data, see [Pipeline State](../concepts/pipel
 
 Python node code reads and changes [session state](../concepts/pipelines/state.md#session-state) with the [get_session_state_key](python_node.md#python_node.get_session_state_key) and [set_session_state_key](python_node.md#python_node.set_session_state_key) utility functions. <!-- markdownlint-disable-line MD051 -->
 
-You can supply session state from outside the pipeline.
-To do this, pass the `session_data` parameter when you [start a chat session](https://www.openchatstudio.com/api/v1/docs/#tag/Chat/operation/chat_start_session) or call [Trigger Bot Message](https://www.openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) through the API.
+To supply session state from outside the pipeline, clear a key, or troubleshoot empty state, see [Working with Session State](session_state.md).
 
 ## Temporary State
 
