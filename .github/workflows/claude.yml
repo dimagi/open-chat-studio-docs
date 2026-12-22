@@ -1,6 +1,7 @@
 # Claude Code Workflow
 #
-# Runs Claude Code against issues and PR/issue conversations.
+# Runs Claude Code on `@claude` mentions in issue comments, PR review comments
+# and PR reviews.
 #
 # Triggered on: `@claude` mention in an issue comment, PR review comment, or
 # PR review
