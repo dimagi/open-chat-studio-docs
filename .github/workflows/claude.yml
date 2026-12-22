@@ -1,22 +1,23 @@
 # Claude Code Workflow
 #
 # Runs Claude Code against issues and PR/issue conversations.
-
+#
 # Triggered on: `@claude` mention in an issue comment, PR review comment, or
-# PR review; or an issue opened/assigned with `@claude` in the title or body
+# PR review
+#
 # Requirements: ANTHROPIC_API_KEY secret, and OCS_AGENT_APP_ID (var) /
 # OCS_AGENT_PRIVATE_KEY (secret) for the ocs-agent GitHub App token
 #
 # Notes:
+# - The `gate` job skips the `claude` job unless the triggering user (the
+#   commenter or reviewer) has admin or write permission (maintain counts as
+#   write). No app token is minted for anyone else. claude-code-action's own
+#   write-access check on that user still applies.
+# - If `@claude` gets no response, check the `gate` job log. It shows the
+#   permission found, or the API error if the lookup failed. A skipped
+#   `claude` job still shows the run as successful.
 # - No concurrency group is set, so overlapping triggers on the same
 #   issue/PR run in parallel rather than queuing or cancelling each other.
-# - The `gate` job asks the API for the triggering user's permission and skips
-#   the `claude` job unless it is admin or write (maintain reports as write),
-#   so no app token is minted and the `claude` job does not run for anyone
-#   else. claude-code-action's own write-access check still applies.
-# - If `@claude` gets no response and the `claude` job is skipped, check the
-#   `gate` job log: it shows the permission found, or the API error if the
-#   lookup failed. The run still shows as successful.
 
 name: Claude Code
 
@@ -25,8 +26,6 @@ on:
     types: [created]
   pull_request_review_comment:
     types: [created]
-  issues:
-    types: [opened, assigned]
   pull_request_review:
     types: [submitted]
 
@@ -38,12 +37,10 @@ jobs:
     if: |
       (github.event_name == 'issue_comment' && contains(github.event.comment.body, '@claude')) ||
       (github.event_name == 'pull_request_review_comment' && contains(github.event.comment.body, '@claude')) ||
-      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude')) ||
-      (github.event_name == 'issues' && (contains(github.event.issue.body, '@claude') || contains(github.event.issue.title, '@claude')))
+      (github.event_name == 'pull_request_review' && contains(github.event.review.body, '@claude'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: read
+    permissions: {}
     outputs:
       allowed: ${{ steps.check.outputs.allowed }}
     steps:
