@@ -37,11 +37,15 @@ Report problems in lines the branch changed under the matching severity. Report 
 For changes to `docs/changelog.md` or `docs/chat_widget/changelog.md`, check only the added entries against `.claude/checklists/changelog-entry.md`.
 That limit applies to the changelog checklist only. The **Consistency** check reads the changelogs, including existing entries, to find entries for a feature.
 
-- **Inaccuracy**: claims about behavior that the branch adds or changes (not unchanged claims), checked against the OCS source code at https://github.com/dimagi/open-chat-studio (use the WebFetch tool, see below). List any claim you cannot verify as unverified in the report. Do not guess.
+- **Inaccuracy**: claims about behavior that the branch adds or changes (not unchanged claims), checked against the OCS source code at https://github.com/dimagi/open-chat-studio (see below). List any claim you cannot verify as unverified in the report. Do not guess.
 - **Consistency**: for each feature the branch adds or changes, find its entries in `docs/changelog.md` and `docs/chat_widget/changelog.md`. Compare what the entries say with the description on every changed page, and flag differences in behavior, naming, defaults or availability. Report the conflict without deciding which side is right. If a feature has no entry, skip this check for it.
 
-**Getting source code from GitHub:** use WebFetch. If it is unavailable, do not guess: list every claim you could not check as unverified, and say in the report that source checking was skipped.
-Fetch files from `https://raw.githubusercontent.com/dimagi/open-chat-studio/main/<path>`, and directory listings and search from `https://github.com/dimagi/open-chat-studio`.
+**Getting the OCS source code:**
+
+1. Use WebFetch. Fetch files from `https://raw.githubusercontent.com/dimagi/open-chat-studio/main/<path>`, and directory listings and search from `https://github.com/dimagi/open-chat-studio`.
+2. If WebFetch is unavailable, ask the user for the path of a local checkout of `dimagi/open-chat-studio`. Read it with Read, Grep and Glob, and state in the report which branch or commit it is on.
+3. If neither is available, do not guess: list every claim you could not check as unverified, and say in the report that source checking was skipped.
+
 Do not retrieve source code through Bash (`gh`, `curl`).
 
 ## 5. Check the details
