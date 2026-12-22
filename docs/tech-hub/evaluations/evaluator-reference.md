@@ -154,6 +154,8 @@ Sub-keys, indexes and format specs, such as `{span.output[0]}`, are rejected.
 If the name matches more than once, such as a node that ran twice or a tool called twice, the variables render as lists.
 The 10,000-character cap applies to these prompt variables.
 
+<a id="use-the-spans-output-as-the-generated-response"></a>
+
 ### Evaluate this step's output instead of the bot's reply
 
 With this setting on, `{generated_response}` contains the span's output instead of the chatbot's reply.
