@@ -276,6 +276,7 @@ nav:
       - Ending Sessions from a Chatbot: tech-hub/ending_sessions.md
       - Python Node: tech-hub/python_node.md
       - Python Node State and Attachments: tech-hub/python_node_state_and_attachments.md
+      - Working with Session State: tech-hub/session_state.md
       - Merging Parallel Branches: tech-hub/merging_parallel_branches.md
     - Collections:
       - tech-hub/collections/index.md
