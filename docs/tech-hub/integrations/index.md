@@ -5,14 +5,7 @@ Both use [Authentication Providers](../../concepts/team/integrations/authenticat
 
 ## Choose an approach
 
-| | Custom Action | HTTP client in a Python node |
-|---|---|---|
-| Who calls the service | The LLM, as a tool | Your code, at a fixed point in the pipeline |
-| Needs an OpenAPI schema | Yes | No |
-| Health monitoring | Yes | No |
-| Reuse across chatbots | Configure once, select in each chatbot | Copy the code into each pipeline |
-
-For when to prefer one over the other, see [When to use a Custom Action](../custom_action/index.md#when-to-use-a-custom-action).
+For when to prefer a Custom Action over the HTTP client, see [When to use a Custom Action](../custom_action/index.md#when-to-use-a-custom-action).
 
 ## Custom Actions
 

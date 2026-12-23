@@ -12,6 +12,7 @@ You need the Super Admin, Chatbot Admin, or Team Admin role to access most of th
 
 ## Build pipelines
 
+- **[Pipeline Building overview](pipeline-building/index.md)** — The pages for building pipelines, grouped by prompts, nodes and tools, and Python code.
 - **[Prompt Variables Reference](prompt_variables.md)** — Read single values from prompt variables and use remote context sent from your website or app.
   Also covers how prompt variables differ from Jinja2 template variables.
 - **[Ending Sessions from a Chatbot](ending_sessions.md)** — The ways a chatbot can end a chat session programmatically.
@@ -25,6 +26,7 @@ You need the Super Admin, Chatbot Admin, or Team Admin role to access most of th
 
 ## Connect external services
 
+- **[Integrations overview](integrations/index.md)** — The two ways a chatbot can call an external service, and where to read about each.
 - **[Custom Actions](custom_action/index.md)** — Integrate external services into chatbots via OpenAPI schemas.
   Covers configuration, health monitoring, testing, and tracing of Custom Actions.
 - **[Calling External APIs](external-api-calls/index.md)** — Use the built-in HTTP client inside Python nodes to securely call third-party APIs from a Pipeline workflow.

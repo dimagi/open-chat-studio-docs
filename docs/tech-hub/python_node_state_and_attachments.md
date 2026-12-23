@@ -19,11 +19,9 @@ Python node code reads and changes [temporary state](../concepts/pipelines/state
 Temporary state contains the following keys by default.
 These keys cannot be modified or deleted:
 
-| Key           | Description                                                                  |
-|---------------|------------------------------------------------------------------------------|
-| `user_input`  | The human message from the participant                                       |
-| `outputs`     | The outputs of the nodes that have run, by node name                         |
-| `attachments` | A list of attachments passed in by the participant. See [Attachments](#attachments) |
+- `user_input`: The human message from the participant.
+- `outputs`: The outputs of the nodes that have run, by node name.
+- `attachments`: A list of attachments passed in by the participant. See [Attachments](#attachments).
 
 In addition to these keys, the temporary state can also contain custom keys, each with its own data.
 Only Python node code can set them, with `set_temp_state_key`.
@@ -51,13 +49,11 @@ Part of the temporary state is a list of attachments.
 Attachments are files that the participant has uploaded to the chatbot.
 Each attachment has the following fields:
 
-| Field                 | Description                                                           |
-|-----------------------|-----------------------------------------------------------------------|
-| `name`                | The name of the file                                                  |
-| `size`                | The size of the file in bytes                                         |
-| `content_type`        | The MIME type of the file                                             |
-| `read_bytes()`        | Reads the attachment content as bytes                                 |
-| `read_text()`         | Reads the attachment content as text                                  |
+- `name`: The name of the file.
+- `size`: The size of the file in bytes.
+- `content_type`: The MIME type of the file.
+- `read_bytes()`: Reads the attachment content as bytes.
+- `read_text()`: Reads the attachment content as text.
 
 !!! warning "`upload_to_assistant` has been removed"
     The `upload_to_assistant` field no longer exists on `Attachment`, following the removal of [OpenAI Assistants](../concepts/assistants.md) from Open Chat Studio.

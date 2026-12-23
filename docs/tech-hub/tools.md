@@ -27,7 +27,7 @@ For example:
 | [Get session state key](#get-session-state-key) | `get-session-state` | Retrieves a value from session state |
 | [Append to session state](#append-to-session-state) | `append-to-session-state` | Appends a value to a list in session state |
 | [Increment session state counter](#increment-session-state-counter) | `increment-session-state-counter` | Increments a counter in session state |
-| [End session](#end-session) | `end-session` | Ends the current session |
+| [End session](#end-session) | `end-session` | Marks the current session as complete |
 | [Attach card](#attach-card) | `attach-card` | Attaches an interactive HTML card to the reply |
 
 ### LLM provider tools
@@ -166,7 +166,7 @@ The counter is stored under the key `_counter_{counter_name}`.
 ### End session
 
 Ends the current chat [session](../concepts/conversations/sessions.md).
-The session moves to `PENDING_REVIEW`, not directly to `COMPLETE`.
+The session is marked as completed.
 New messages will start a fresh session.
 See [Session Status](../concepts/conversations/session_status.md) for how statuses transition after ending a session.
 
