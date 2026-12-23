@@ -23,7 +23,8 @@
 #   opened the PR, not who pushed to its branch.
 # - The prompt lives in .github/templates/dependabot-review-prompt.md and is
 #   rendered with envsubst (PR_NUMBER and REPO only), read from the default branch.
-#   Its "Allowed Tools" section repeats the --allowedTools list below; change both together.
+#   Its "Allowed Tools" section repeats the --allowedTools and
+#   --disallowedTools lists below; change them together.
 
 name: Claude Dependabot PR Review
 
