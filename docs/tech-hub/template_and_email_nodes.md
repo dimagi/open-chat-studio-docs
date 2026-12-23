@@ -66,13 +66,13 @@ This means you can insert the node anywhere in a pipeline without breaking the d
 
 The recipient field must resolve to a comma-separated list of valid email addresses after rendering.
 
-| Use case                                | Template                                           |
-|-----------------------------------------|----------------------------------------------------|
-| Single static address                   | `ops@example.com`                                  |
-| Single address from participant data    | `{{ participant_data.email }}`                     |
-| Multiple addresses from a list          | `{{ participant_data.emails \| join(',') }}`        |
-| Addresses stored as a delimited string  | `{{ participant_data.emails \| split(';') \| join(',') }}` |
-| Mix of static and dynamic              | `ops@example.com,{{ participant_data.manager_email }}` |
+Use these templates:
+
+- Single static address: `ops@example.com`
+- Single address from participant data: `{{ participant_data.email }}`
+- Multiple addresses from a list: `{{ participant_data.emails | join(',') }}`
+- Addresses stored as a delimited string: `{{ participant_data.emails | split(';') | join(',') }}`
+- Mix of static and dynamic: `ops@example.com,{{ participant_data.manager_email }}`
 
 ### Body Field Behavior
 

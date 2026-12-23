@@ -68,14 +68,12 @@ For the limits that apply to the record, see [Behavior and limits](evaluator-ref
 When the evaluator [targets a span](spans.md), `kwargs["span"]` describes it.
 It is a dict with these keys:
 
-| Key | Description |
-|-----|-------------|
-| `type` | The span type: `node`, `tool` or `llm`. |
-| `node` | The name of the node the span belongs to. |
-| `name` | The span name. |
-| `input` | The span's input. |
-| `output` | The span's output. |
-| `error` | The span's error text, if any. |
+- `type`: The span type: `node`, `tool` or `llm`.
+- `node`: The name of the node the span belongs to.
+- `name`: The span name.
+- `input`: The span's input.
+- `output`: The span's output.
+- `error`: The span's error text, if any.
 
 If several spans match, `kwargs["span"]` is a list of these dicts.
 If **What to evaluate** is **The whole bot reply**, it is `None`.

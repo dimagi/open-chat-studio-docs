@@ -20,11 +20,9 @@ Turning it off reopens the entry points without a deploy.
 
 Every legacy chat route answers with the [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594) deprecation headers, whether or not the flag is on:
 
-| Header | Value |
-|---|---|
-| `Deprecation` | `true` |
-| `Sunset` | `Mon, 07 Dec 2026 00:00:00 GMT` |
-| `Link` | `<https://docs.openchatstudio.com/how-to/channels/deploy_public_link_channel/>; rel="successor-version"` |
+- `Deprecation`: `true`
+- `Sunset`: `Mon, 07 Dec 2026 00:00:00 GMT`
+- `Link`: `<https://docs.openchatstudio.com/how-to/channels/deploy_public_link_channel/>; rel="successor-version"`
 
 The removal date is the `LEGACY_WEB_CHAT_SUNSET_AT` constant in the application code, not an environment variable.
 
