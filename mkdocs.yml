@@ -269,6 +269,7 @@ nav:
   - Tech Hub:
     - tech-hub/index.md
     - Pipeline Building:
+      - tech-hub/pipeline-building/index.md
       - Tools Reference: tech-hub/tools.md
       - Prompt Variables Reference: tech-hub/prompt_variables.md
       - LLM Router Custom Prompts: tech-hub/llm_router_custom_prompt.md
@@ -294,6 +295,7 @@ nav:
       - Auto-Population Rules: tech-hub/evaluations/auto_population.md
       - Python Evaluator: tech-hub/evaluations/python_evaluator.md
     - Integrations:
+      - tech-hub/integrations/index.md
       - Call External APIs:
         - tech-hub/external-api-calls/index.md
         - HTTP Client: tech-hub/external-api-calls/http_client.md
