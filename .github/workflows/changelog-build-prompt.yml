@@ -109,6 +109,8 @@ jobs:
           export PR_TITLE PR_BODY PR_URL PR_AUTHOR PR_MERGED_AT
 
           # Explicit variable list: envsubst leaves any other ${...} text alone.
+          # The single quotes are intentional: envsubst needs the literal variable names.
+          # shellcheck disable=SC2016
           envsubst '${PR_NUMBER} ${PR_TITLE} ${PR_BODY} ${PR_URL} ${PR_AUTHOR} ${PR_MERGED_AT} ${CHANGELOG_FILE} ${DOCS_AGENT}' \
             < ".github/templates/${PROMPT_TEMPLATE}" > "${RUNNER_TEMP}/prompt.md"
 
