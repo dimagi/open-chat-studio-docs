@@ -1,16 +1,16 @@
 # Python Node
 
-Use the Python node to run custom Python code for logic, data processing, or other tasks in your chatbot.  
-
+Use the Python node to run custom Python code for logic, data processing, or other tasks in your chatbot's [pipeline](../concepts/pipelines/index.md).
 It provides the following:
 
-- [utility functions](#utility-functions) to interact with participant data and pipeline state ([session](python_node_state_and_attachments.md#session-state) and [temporary state](python_node_state_and_attachments.md#temporary-state))
+- [utility functions](#utility-functions) to interact with [participant data](../concepts/conversations/participant_data.md) and pipeline state ([session](python_node_state_and_attachments.md#session-state) and [temporary state](python_node_state_and_attachments.md#temporary-state))
 - [attachments](python_node_state_and_attachments.md#attachments): file uploads of the [supported file types](python_node_state_and_attachments.md#supported-file-types)
 - ability to call [external APIs](./external-api-calls/http_client.md)
 
 ## The Code
 
-The code **must** define a `main` function which takes the node input as a string and returns a string to pass to the next node.
+The code **must** define a `main` function.
+It takes the node input as a string and returns a string to pass to the next node.
 The `main` function must also accept arbitrary keyword arguments to support future features.
 Here is an example of what the code might look like:
 
@@ -100,6 +100,6 @@ See the [HTTP Client](./external-api-calls/http_client.md) page for full documen
 
 ## See also
 
-- [Python Node State and Attachments](python_node_state_and_attachments.md)
-- [Merging Parallel Branches](merging_parallel_branches.md)
-- [Node Types](../concepts/pipelines/nodes.md#python-node)
+- [Python Node State and Attachments](python_node_state_and_attachments.md) — default and reserved state keys, and reading attachments
+- [Merging Parallel Branches](merging_parallel_branches.md) — merge branches that run an uneven number of times
+- [Node Types](../concepts/pipelines/nodes.md#python-node) — plain-English overview of the Python node

@@ -56,8 +56,8 @@ Each attachment has the following fields:
 | `name`                | The name of the file                                                  |
 | `size`                | The size of the file in bytes                                         |
 | `content_type`        | The MIME type of the file                                             |
-| `read_bytes()`        | Reads the attachment content as bytes.                                |
-| `read_text()`         | Reads the attachment content as text.                                 |
+| `read_bytes()`        | Reads the attachment content as bytes                                 |
+| `read_text()`         | Reads the attachment content as text                                  |
 
 !!! warning "`upload_to_assistant` has been removed"
     The `upload_to_assistant` field no longer exists on `Attachment`, following the removal of [OpenAI Assistants](../concepts/assistants.md) from Open Chat Studio.
@@ -91,5 +91,5 @@ However, the Python node can't read their contents using the `read_text()` metho
 
 ## See also
 
-- [Python Node](python_node.md)
-- [Pipeline State](../concepts/pipelines/state.md)
+- [Python Node](python_node.md) — utility functions and the `main` function
+- [Pipeline State](../concepts/pipelines/state.md) — what state is and where to keep data

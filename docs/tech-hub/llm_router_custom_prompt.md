@@ -79,6 +79,6 @@ Available routes:
 
 ## See also
 
-- [LLM Router Configuration](../how-to/routers/llm_router.md)
-- [Prompt Variables Reference](prompt_variables.md)
-- [Router Nodes in Pipelines](../concepts/pipelines/router_nodes.md)
+- [LLM Router Configuration](../how-to/routers/llm_router.md) — set up an LLM Router in the pipeline editor
+- [Prompt Variables Reference](prompt_variables.md) — read single values from prompt variables
+- [Router Nodes in Pipelines](../concepts/pipelines/router_nodes.md) — how router nodes choose a route

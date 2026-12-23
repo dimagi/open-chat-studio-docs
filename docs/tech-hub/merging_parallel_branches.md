@@ -3,7 +3,7 @@
 A merge node can run more than once, or receive only some of its expected branches.
 You can manage this with a Python node and these utility functions:
 
-* `require_node_outputs`: This function will abort any node run if all the requested data is not available.
+* `require_node_outputs`: This function aborts the node run unless all the requested data is available.
 * `wait_for_next_input`: This is a lower level function that can be used when `require_node_outputs` isn't suitable.
 
 The Python node's `main` function receives its data as `input` and `node_inputs`.

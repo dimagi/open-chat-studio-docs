@@ -1,6 +1,6 @@
 # Render a Template and Send an Email Nodes
 
-The Render a Template and Send an Email nodes both use [Jinja2](https://jinja.palletsprojects.com/en/stable/templates/) templates to produce dynamic text from pipeline state.
+The Render a Template and Send an Email nodes both use [Jinja2](https://jinja.palletsprojects.com/en/stable/templates/) templates to produce dynamic text from [pipeline state](../concepts/pipelines/state.md).
 This page is the complete reference for the shared template variable context, field behavior, and syntax examples for both nodes.
 
 For a plain-English introduction to these nodes, see [Node Types](../concepts/pipelines/nodes.md).
@@ -56,7 +56,7 @@ An invalid template prevents saving and displays the line and column of the erro
 | Field         | Required | Accepts Jinja2 | Notes                                                                                   |
 |---------------|----------|----------------|-----------------------------------------------------------------------------------------|
 | `recipient`   | Yes      | Yes            | Comma-separated email addresses or a Jinja2 expression that resolves to them            |
-| `subject`     | Yes      | Yes            |                                        |
+| `subject`     | Yes      | Yes            |                                                                                         |
 | `body`        | No       | Yes            | When left blank, the node input is used as the body                                     |
 
 The node output is always the unmodified node input, regardless of the email content.

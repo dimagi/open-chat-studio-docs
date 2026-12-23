@@ -57,6 +57,6 @@ Use this approach when the decision to end the conversation should be driven by 
 
 ## See also
 
-- [Session Status](../concepts/conversations/session_status.md)
-- [Events](../concepts/events.md)
-- [Tools Reference](tools.md#end-session)
+- [Session Status](../concepts/conversations/session_status.md) — how a session moves between statuses
+- [Events](../concepts/events.md) — the triggers that can end a session
+- [Tools Reference](tools.md#end-session) — arguments and details of the End Session tool
