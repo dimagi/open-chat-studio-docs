@@ -106,12 +106,16 @@ jobs:
           PR_URL=$(jq -r '.html_url' "${RUNNER_TEMP}/pr.json")
           PR_AUTHOR=$(jq -r '.user.login' "${RUNNER_TEMP}/pr.json")
           PR_MERGED_AT=$(jq -r '.merged_at' "${RUNNER_TEMP}/pr.json")
-          export PR_TITLE PR_BODY PR_URL PR_AUTHOR PR_MERGED_AT
+
+          # Fence for the PR body: longer than any backtick run in it, so the body cannot close it early.
+          longest=$( (grep -o '`\+' <<< "$PR_BODY" || true) | awk 'length > m { m = length } END { print m + 0 }')
+          FENCE=$(printf '`%.0s' $(seq 1 $(( longest >= 5 ? longest + 1 : 6 ))))
+          export PR_TITLE PR_BODY PR_URL PR_AUTHOR PR_MERGED_AT FENCE
 
           # Explicit variable list: envsubst leaves any other ${...} text alone.
           # The single quotes are intentional: envsubst needs the literal variable names.
           # shellcheck disable=SC2016
-          envsubst '${PR_NUMBER} ${PR_TITLE} ${PR_BODY} ${PR_URL} ${PR_AUTHOR} ${PR_MERGED_AT} ${CHANGELOG_FILE} ${DOCS_AGENT}' \
+          envsubst '${PR_NUMBER} ${PR_TITLE} ${PR_BODY} ${PR_URL} ${PR_AUTHOR} ${PR_MERGED_AT} ${CHANGELOG_FILE} ${DOCS_AGENT} ${FENCE}' \
             < ".github/templates/${PROMPT_TEMPLATE}" > "${RUNNER_TEMP}/prompt.md"
 
       # Hands the prompt back to the caller.
@@ -123,4 +127,7 @@ jobs:
           DELIM="EOF_$(openssl rand -hex 16)"
           { echo "prompt<<${DELIM}"; cat "${RUNNER_TEMP}/prompt.md"; echo; echo "${DELIM}"; } >> "$GITHUB_OUTPUT"
 
-          { echo "## Rendered prompt"; echo; echo '``````text'; cat "${RUNNER_TEMP}/prompt.md"; echo '``````'; } >> "$GITHUB_STEP_SUMMARY"
+          # Same rule for the summary: a fence longer than any backtick run in the prompt.
+          longest=$( (grep -o '`\+' "${RUNNER_TEMP}/prompt.md" || true) | awk 'length > m { m = length } END { print m + 0 }')
+          fence=$(printf '`%.0s' $(seq 1 $(( longest >= 5 ? longest + 1 : 6 ))))
+          { echo "## Rendered prompt"; echo; echo "${fence}text"; cat "${RUNNER_TEMP}/prompt.md"; echo "${fence}"; } >> "$GITHUB_STEP_SUMMARY"
