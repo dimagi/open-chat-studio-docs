@@ -101,28 +101,12 @@ See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md) for the f
 ## Evaluating part of a generation
 
 By default, an evaluator judges the chatbot's whole reply.
-An evaluator can instead target one part of what the chatbot did during generation.
+An evaluator can instead target one part of what the chatbot did during generation, called a span.
 This is useful when you want to check a single node's output, a tool's return value, or the messages sent to a model.
 
-These settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
-The section opens automatically when the evaluator already selects a step, and its header shows a badge such as "A tool call: file-search".
-The settings are not available in session mode.
-Each part of a generation that you can target is called a span.
-
-- **What to evaluate**: the part to target.
-  The options are **The whole bot reply** (the default), **A pipeline node**, **A tool call** and **An LLM call**.
-- **Node name**, **Tool name** or **LLM node name**: which node, tool or LLM node to pick.
-  This field appears once you select a step, and it is required.
-- **Evaluate this step's output instead of the bot's reply**: when on, the evaluator judges the step's output instead of the chatbot's reply.
-  This toggle appears once you select a step.
-
-Switching back to **The whole bot reply** clears the name and the toggle.
-The whole pipeline still runs.
-The evaluator judges the output of one part of that run.
-Existing evaluators keep working unchanged, because the default means the whole reply.
-
+The whole pipeline still runs, and existing evaluators keep working unchanged.
 For the settings, matching rules, prompt variables and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
-For Python evaluators, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
+For how a Python evaluator receives a span, see [Span](../../tech-hub/evaluations/python_evaluator.md#span) in the Python Evaluator reference.
 
 ## Copying an evaluator
 

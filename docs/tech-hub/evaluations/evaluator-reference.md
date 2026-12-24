@@ -99,6 +99,7 @@ Participants renamed by evaluation runs before this change keep the name.
 A span is one part of the chatbot's generation: a node, a tool call or an LLM call.
 An evaluator can target a span instead of the whole reply.
 The settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
+The section opens automatically when the evaluator already selects a step, and its header shows a badge such as "A tool call: file-search".
 Use a span to check one node's output or a tool's result without judging the whole reply.
 For an overview, see [Evaluating part of a generation](../../concepts/evaluations/evaluators.md#evaluating-part-of-a-generation).
 
@@ -153,6 +154,8 @@ Only these three exact names are accepted.
 Sub-keys, indexes and format specs, such as `{span.output[0]}`, are rejected.
 If the name matches more than once, such as a node that ran twice or a tool called twice, the variables render as lists.
 The 10,000-character cap applies to these prompt variables.
+
+<a id="use-the-spans-output-as-the-generated-response"></a>
 
 ### Evaluate this step's output instead of the bot's reply
 
