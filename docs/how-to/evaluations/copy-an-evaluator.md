@@ -25,4 +25,4 @@ Results and aggregates are not copied.
 ## See also
 
 - [Evaluators](../../concepts/evaluations/evaluators.md): evaluator types and settings.
-- [Archive an Evaluator](archive-an-evaluator.md): archive an evaluator and keep its results.
+- [Archive and Unarchive an Evaluator](archive-an-evaluator.md): archive an evaluator and keep its results.
