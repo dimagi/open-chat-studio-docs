@@ -105,7 +105,7 @@ An evaluator can instead target one part of what the chatbot did during generati
 This is useful when you want to check a single node's output, a tool's return value, or the messages sent to a model.
 
 The whole pipeline still runs, and existing evaluators keep working unchanged.
-For the settings, matching rules, prompt variables and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
+For the settings, matching rules, prompt variables and errors, see [Evaluator Spans](../../tech-hub/evaluations/spans.md).
 For how a Python evaluator receives a span, see [Span](../../tech-hub/evaluations/python_evaluator.md#span) in the Python Evaluator reference.
 
 ## Copying an evaluator
