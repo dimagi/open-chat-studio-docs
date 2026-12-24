@@ -24,7 +24,7 @@ The evaluator can no longer be used in new work, but the results it produced in 
 
 ## Unarchive an evaluator
 
-An archived evaluator cannot be deleted while its results exist, so the delete icon is not shown for it.
+An archived evaluator cannot be deleted while it has run history, so the delete icon is not shown for it.
 Use the **Unarchive** icon (:fontawesome-solid-rotate-left:) to restore it instead.
 
 1. Go to **Evaluations** > **Evaluators**.
