@@ -65,7 +65,7 @@ For the limits that apply to the record, see [Behavior and limits](evaluator-ref
 
 ### Span
 
-When the evaluator [targets a span](evaluator-reference.md#spans), `kwargs["span"]` describes it.
+When the evaluator [targets a span](spans.md), `kwargs["span"]` describes it.
 It is a dict with these keys:
 
 | Key | Description |
@@ -89,7 +89,7 @@ def main(input: dict, output: dict, context: dict, full_history: str, generated_
     return {"has_span": True, "last_output_length": len(str(spans[-1]["output"]))}
 ```
 
-To judge the span's output as `generated_response`, see [Evaluate this step's output instead of the bot's reply](evaluator-reference.md#evaluate-this-steps-output-instead-of-the-bots-reply).
+To judge the span's output as `generated_response`, see [Evaluate this step's output instead of the bot's reply](spans.md#evaluate-this-steps-output-instead-of-the-bots-reply).
 
 ## Example
 
@@ -117,5 +117,5 @@ def main(input: dict, output: dict, context: dict, full_history: str, generated_
 
 - [Evaluators](../../concepts/evaluations/evaluators.md#python-evaluator): when to choose a Python evaluator over an LLM evaluator.
 - [Evaluator Reference](evaluator-reference.md#template-variables): the same values as LLM prompt variables.
-- [Spans](evaluator-reference.md#spans): the settings and matching rules behind `kwargs["span"]`.
+- [Evaluator Spans](spans.md): the settings and matching rules behind `kwargs["span"]`.
 - [Dataset Structure](dataset-structure.md#dataset-fields): where `participant_data` and `session_state` come from.

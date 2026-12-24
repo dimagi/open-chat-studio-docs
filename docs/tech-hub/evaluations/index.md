@@ -50,6 +50,7 @@ For what a failed dataset item is and how to find and fix them, see [Run an eval
 
 - **[Dataset Structure](./dataset-structure.md)** — field-level reference for dataset items, cloning field mappings, history syntax, and CSV format details.
 - **[Evaluator Reference](./evaluator-reference.md)** — template variables for LLM evaluator prompts, output validation, and tag reconciliation on rerun.
+- **[Evaluator Spans](./spans.md)** — settings, matching rules and prompt variables for evaluators that target one node, tool call or LLM call.
 - **[Python Evaluator](./python_evaluator.md)** — write custom Python code to score dataset items, for deterministic rules or logic an LLM prompt can't reliably express.
   See [Evaluators](../../concepts/evaluations/evaluators.md#python-evaluator) for when to choose it over the LLM Evaluator.
 - **[Auto-Population Rules](./auto_population.md)** — continuously ingest new sessions from a live chatbot into a session-level dataset, and run delta evaluations on the new dataset items.

@@ -290,6 +290,7 @@ nav:
       - tech-hub/evaluations/index.md
       - Dataset Structure: tech-hub/evaluations/dataset-structure.md
       - Evaluator Reference: tech-hub/evaluations/evaluator-reference.md
+      - Evaluator Spans: tech-hub/evaluations/spans.md
       - Auto-Population Rules: tech-hub/evaluations/auto_population.md
       - Python Evaluator: tech-hub/evaluations/python_evaluator.md
     - Integrations:
