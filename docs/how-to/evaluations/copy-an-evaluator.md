@@ -14,7 +14,7 @@ This reuses an archived configuration without changing the archived evaluator's 
 2. Click the copy icon (:fontawesome-solid-copy:) on the evaluator's row, between the edit (:fontawesome-solid-pencil:) and delete (:fontawesome-solid-trash:) icons.
 3. Edit the copy on the page that opens, then click **Update**.
 
-## Result
+## Expected outcome
 
 The copy is named `<name> (copy)`.
 It has the same [Evaluator type](../../concepts/evaluations/evaluators.md#evaluator-types), prompt, [output schema](../../concepts/evaluations/evaluators.md#output-schema), evaluation mode, provider, model, and [tag rules](../../concepts/evaluations/tag_rules.md) as the original.
