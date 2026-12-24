@@ -101,21 +101,12 @@ See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md) for the f
 ## Evaluating part of a generation
 
 By default, an evaluator judges the chatbot's whole reply.
-An evaluator can instead target one part of what the chatbot did during generation.
+An evaluator can instead target one part of what the chatbot did during generation, called a span.
 This is useful when you want to check a single node's output, a tool's return value, or the messages sent to a model.
 
-Each part of a generation that you can target is called a span.
-The settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
-The section opens automatically when the evaluator already selects a step, and its header shows a badge such as "A tool call: file-search".
-The settings are not available when **Evaluation mode** is **Session**.
-
-To target a span, choose what to evaluate (a pipeline node, a tool call or an LLM call), then name the node, tool or LLM node.
-The whole pipeline still runs.
-The evaluator judges the output of one part of that run.
-Existing evaluators keep working unchanged, because the default means the whole reply.
-
+The whole pipeline still runs, and existing evaluators keep working unchanged.
 For the settings, matching rules, prompt variables and errors, see [Spans](../../tech-hub/evaluations/evaluator-reference.md#spans).
-For Python evaluators, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
+For how a Python evaluator receives a span, see [Span](../../tech-hub/evaluations/python_evaluator.md#span) in the Python Evaluator reference.
 
 ## Copying an evaluator
 
