@@ -113,15 +113,13 @@ The HTTP client includes several built-in security protections:
 
 The HTTP client raises exceptions for infrastructure-level errors. You should handle these in your code if you need custom error handling:
 
-| Exception | When it's raised |
-|-----------|-----------------|
-| `http.RequestLimitExceeded` | Maximum number of requests per pipeline run exceeded |
-| `http.RequestTooLarge` | Request body or file upload exceeds the size limit |
-| `http.ResponseTooLarge` | Response body exceeds the size limit |
-| `http.ConnectionError` | Connection failed after all retries exhausted |
-| `http.TimeoutError` | Request timed out after all retries exhausted |
-| `http.InvalidURL` | URL blocked by SSRF protection (private IPs, localhost, etc.) |
-| `http.AuthProviderError` | Auth provider not found or not available |
+- `http.RequestLimitExceeded`: Maximum number of requests per pipeline run exceeded.
+- `http.RequestTooLarge`: Request body or file upload exceeds the size limit.
+- `http.ResponseTooLarge`: Response body exceeds the size limit.
+- `http.ConnectionError`: Connection failed after all retries exhausted.
+- `http.TimeoutError`: Request timed out after all retries exhausted.
+- `http.InvalidURL`: URL blocked by SSRF protection (private IPs, localhost, etc.).
+- `http.AuthProviderError`: Auth provider not found or not available.
 
 !!! note
     HTTP error status codes like `400`, `401`, `404`, or `500` do **not** raise exceptions. These are returned as normal response dicts. Always check `response["status_code"]` or `response["is_error"]` to detect HTTP-level errors.

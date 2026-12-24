@@ -20,11 +20,9 @@ Turning it off reopens the entry points without a deploy.
 
 Every legacy chat route answers with the [RFC 8594](https://www.rfc-editor.org/rfc/rfc8594) deprecation headers, whether or not the flag is on:
 
-| Header | Value |
-|---|---|
-| `Deprecation` | `true` |
-| `Sunset` | `Mon, 07 Dec 2026 00:00:00 GMT` |
-| `Link` | `<https://docs.openchatstudio.com/how-to/channels/deploy_public_link_channel/>; rel="successor-version"` |
+- `Deprecation`: `true`
+- `Sunset`: `Mon, 07 Dec 2026 00:00:00 GMT`
+- `Link`: `<https://docs.openchatstudio.com/how-to/channels/deploy_public_link_channel/>; rel="successor-version"`
 
 The removal date is the `LEGACY_WEB_CHAT_SUNSET_AT` constant in the application code, not an environment variable.
 
@@ -33,4 +31,7 @@ The removal date is the `LEGACY_WEB_CHAT_SUNSET_AT` constant in the application 
 The Celery beat task `ocs_notifications.tasks.notify_http_sunsets` runs daily at 02:30, so Celery beat must be running for the notices to go out.
 See [Notifications](../how-to/channels/deploy_public_link_channel.md#notifications) for which chatbots count as affected, who is notified, and when.
 
-See the [operator changelog](https://github.com/dimagi/open-chat-studio/blob/main/CHANGELOG.md) for the upgrade notes that introduced the flag and the task.
+## See also
+
+- [Moving off the legacy web chat](../how-to/channels/deploy_public_link_channel.md#moving-off-the-legacy-web-chat) — what changes for chatbot builders and how to move a chatbot to the public link
+- [Operator changelog](https://github.com/dimagi/open-chat-studio/blob/main/CHANGELOG.md) — upgrade notes that introduced the flag and the task

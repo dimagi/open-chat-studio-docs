@@ -280,4 +280,4 @@ Some LLM providers offer their own built-in tools that run inside the provider's
 
 ## See also
 
-- [Tools](../concepts/tools.md)
+- [Tools](../concepts/tools.md) — plain-English overview of what each tool does and when to use it

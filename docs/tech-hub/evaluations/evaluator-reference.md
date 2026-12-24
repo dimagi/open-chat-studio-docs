@@ -13,29 +13,25 @@ For where each value comes from, see [Dataset Structure](dataset-structure.md#da
 
 === "Message level"
 
-    | Variable | Description |
-    |---|---|
-    | `{input.content}` | The human message content |
-    | `{output.content}` | The dataset item's AI response content. This may be an expected/reference answer (for manually created datasets) or the actual AI response (for session-cloned datasets). |
-    | `{generated_response}` | The generated response from your chatbot (if generation is enabled) |
-    | `{context.[parameter]}` | Any context variable, e.g. `{context.topic}` |
-    | `{participant_data.[key]}` | Any field from the participant's data, e.g. `{participant_data.name}` |
-    | `{session_state.[key]}` | Any field from the session's state, e.g. `{session_state.step}` |
-    | `{full_history}` | Complete conversation history as formatted text |
-    | `{generation.node_outputs}`, `{generation.path}`, and five more | What the chatbot did during the generation step. See [Generation variables](#generation-variables). |
-    | `{span.input}`, `{span.output}`, `{span.error}` | The input, output and error of the selected [span](spans.md). Only available when **What to evaluate** is **A pipeline node**, **A tool call** or **An LLM call**. |
+    - `{input.content}`: The human message content.
+    - `{output.content}`: The dataset item's AI response content. This may be an expected/reference answer (for manually created datasets) or the actual AI response (for session-cloned datasets).
+    - `{generated_response}`: The generated response from your chatbot (if generation is enabled).
+    - `{context.[parameter]}`: Any context variable, e.g. `{context.topic}`.
+    - `{participant_data.[key]}`: Any field from the participant's data, e.g. `{participant_data.name}`.
+    - `{session_state.[key]}`: Any field from the session's state, e.g. `{session_state.step}`.
+    - `{full_history}`: Complete conversation history as formatted text.
+    - `{generation.node_outputs}`, `{generation.path}`, and five more: What the chatbot did during the generation step. See [Generation variables](#generation-variables).
+    - `{span.input}`, `{span.output}`, `{span.error}`: The input, output and error of the selected [span](spans.md). Only available when **What to evaluate** is **A pipeline node**, **A tool call** or **An LLM call**.
 
 === "Session level"
 
     In session-level mode, `{input.content}` and `{output.content}` are empty.
     Use the following variables instead:
 
-    | Variable | Description |
-    |---|---|
-    | `{full_history}` | The full session transcript captured at the time of the last AI message |
-    | `{context.[parameter]}` | Any context variable, e.g. `{context.current_datetime}` |
-    | `{participant_data.[key]}` | Any field from the participant's data, e.g. `{participant_data.name}` |
-    | `{session_state.[key]}` | Any field from the session's state, e.g. `{session_state.step}` |
+    - `{full_history}`: The full session transcript captured at the time of the last AI message.
+    - `{context.[parameter]}`: Any context variable, e.g. `{context.current_datetime}`.
+    - `{participant_data.[key]}`: Any field from the participant's data, e.g. `{participant_data.name}`.
+    - `{session_state.[key]}`: Any field from the session's state, e.g. `{session_state.step}`.
 
     Generation is not available for session-level datasets, so `{generated_response}` does not apply in session-level prompts.
     A session-level evaluator can reference `{generation.*}` variables, but they are always empty.
@@ -49,15 +45,13 @@ A message-level evaluator can judge what the chatbot did, not only what it said.
 When **Run generation step before evaluation** is enabled on the [evaluation](../../how-to/evaluations/run-an-evaluation.md), OCS keeps a generation record of what the chatbot did while producing the response.
 The record covers every node's output, the path the pipeline took, the tags added, the change to participant data, and the LLM and tool calls.
 
-| Variable | Contents |
-|---|---|
-| `{generation.node_outputs}` | The output of every node. |
-| `{generation.path}` | The path the pipeline took. |
-| `{generation.message_tags}` | The tags put on the reply. |
-| `{generation.session_tags}` | The tags put on the session. |
-| `{generation.participant_data_diff}` | The change made to participant data. |
-| `{generation.llm_calls}` | The LLM calls, each with its full message list. |
-| `{generation.tool_calls}` | The tool calls, in the order they started. |
+- `{generation.node_outputs}`: The output of every node.
+- `{generation.path}`: The path the pipeline took.
+- `{generation.message_tags}`: The tags put on the reply.
+- `{generation.session_tags}`: The tags put on the session.
+- `{generation.participant_data_diff}`: The change made to participant data.
+- `{generation.llm_calls}`: The LLM calls, each with its full message list.
+- `{generation.tool_calls}`: The tool calls, in the order they started.
 
 Each variable renders as JSON and is capped at 10,000 characters.
 The cap applies to each variable separately, so all seven together can reach about 70,000 characters.

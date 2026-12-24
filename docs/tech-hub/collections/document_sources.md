@@ -43,9 +43,7 @@ OCS refreshes the access token when it expires.
 
 ### Configuration
 
-| Field | Description |
-|-------|-------------|
-| **Document URL** | Example `https://docs.google.com/document/d/.../edit`. |
+- **Document URL**: For example, `https://docs.google.com/document/d/.../edit`.
 
 ### Behavior
 

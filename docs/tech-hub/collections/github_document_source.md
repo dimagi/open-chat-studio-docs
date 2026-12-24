@@ -14,12 +14,10 @@ The token needs read access to the repository's contents.
 
 ## Configuration
 
-| Field | Description |
-|-------|-------------|
-| **Repository URL** | The repository address, for example `https://github.com/user/repo`. Only `https://github.com` URLs are accepted. |
-| **Branch** | The branch to sync from. Defaults to `main`. |
-| **File Pattern** | Comma-separated patterns to include, for example `*.md, *.txt`. Prefix a pattern with `!` to exclude matches, for example `!test_*`. Defaults to `*.md`. If you clear the field, no files match. |
-| **Path Filter** | An optional path prefix, for example `docs/`. Only files whose full path starts with it are loaded. |
+- **Repository URL**: The repository address, for example `https://github.com/user/repo`. Only `https://github.com` URLs are accepted.
+- **Branch**: The branch to sync from. Defaults to `main`.
+- **File Pattern**: Comma-separated patterns to include, for example `*.md, *.txt`. Prefix a pattern with `!` to exclude matches, for example `!test_*`. Defaults to `*.md`. If you clear the field, no files match.
+- **Path Filter**: An optional path prefix, for example `docs/`. Only files whose full path starts with it are loaded.
 
 File patterns match against the full path of each file, including folders.
 

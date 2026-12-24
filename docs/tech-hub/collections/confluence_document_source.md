@@ -15,14 +15,12 @@ Enter your Atlassian username as the **username** and an Atlassian API key as th
 
 ## Configuration
 
-| Field | Description |
-|-------|-------------|
-| **Confluence Site URL** | The site address, for example `https://yoursite.atlassian.net/wiki`. |
-| **Space Key** | Load all pages from this Confluence space. |
-| **Label** | Load pages that have this label. |
-| **CQL Query** | Load pages that match this Confluence Query Language query. |
-| **Page IDs** | Load only these pages. Enter comma-separated numeric IDs. |
-| **Max Pages** | The most pages a sync loads. Accepts 1 to 10000. Defaults to 1000. |
+- **Confluence Site URL**: The site address, for example `https://yoursite.atlassian.net/wiki`.
+- **Space Key**: Load all pages from this Confluence space.
+- **Label**: Load pages that have this label.
+- **CQL Query**: Load pages that match this Confluence Query Language query.
+- **Page IDs**: Load only these pages. Enter comma-separated numeric IDs.
+- **Max Pages**: The most pages a sync loads. Accepts 1 to 10000. Defaults to 1000.
 
 Fill in exactly one of **Space Key**, **Label**, **CQL Query**, and **Page IDs**.
 OCS refuses to save the source if none or more than one is filled in.

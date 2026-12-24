@@ -182,14 +182,14 @@ Where you run this depends on how you run OCS:
 - **From source**, run it in the project directory with your virtual environment activated.
 - **In Docker**, run it inside the web container, adjusting the service name as needed:
 
-```bash
-docker compose exec web python manage.py sync_team \
-  --source-url "https://www.openchatstudio.com" \
-  --api-key "<your-api-key>" \
-  --team-slug "<team-slug>" \
-  --private-key-path "/path/to/privkey.pem" \
-  --state-dir "/path/to/state-dir"
-```
+    ```bash
+    docker compose exec web python manage.py sync_team \
+      --source-url "https://www.openchatstudio.com" \
+      --api-key "<your-api-key>" \
+      --team-slug "<team-slug>" \
+      --private-key-path "/path/to/privkey.pem" \
+      --state-dir "/path/to/state-dir"
+    ```
 
 The command creates a SQLite tracking database named after the team slug in the `--state-dir` directory.
 It's safe to run `sync_team` again at any point, because each run copies only what has changed since the last run.
@@ -197,13 +197,15 @@ You can rerun it later to copy new changes (see [step 8](#8-verify-and-do-a-fina
 
 !!! warning "Persist the state directory in containerized environments"
     In a containerized environment, the state directory won't survive container restarts or redeployments unless you persist it.
-    Either bind mount `--state-dir` to a durable location on the host, or copy the directory out and back in manually if you plan to restart or redeploy the container before running the command again.
+    Either bind mount `--state-dir` to a durable location on the host, or copy the directory out and back in manually.
+    Do this if you plan to restart or redeploy the container before running the command again.
     If the state directory is lost, the next run starts from scratch instead of resuming.
 
 ### Run the sync continuously
 
 By default, `sync_team` makes one pass over the source and exits.
-With `--follow`, it keeps running, so you can leave it running through the channel cutover ([step 7](#7-re-register-channel-webhooks-target-server)) instead of doing a separate final run afterwards.
+With `--follow`, it keeps running.
+You can leave it running through the channel cutover ([step 7](#7-re-register-channel-webhooks-target-server)) instead of doing a separate final run afterwards.
 
 ```bash
 python manage.py sync_team \
@@ -315,6 +317,6 @@ Migration mode is a per-server setting, and the source and target need **opposit
 
 ## See also
 
-- [Team Settings](../concepts/team/index.md)
-- [API Access](api_access.md)
-- [Chat Widget](../chat_widget/index.md)
+- [Team Settings](../concepts/team/index.md) — where the **Data & migration** section lives
+- [API Access](api_access.md) — generate the API key the sync command uses
+- [Chat Widget](../chat_widget/index.md) — re-embed the widget against the target server

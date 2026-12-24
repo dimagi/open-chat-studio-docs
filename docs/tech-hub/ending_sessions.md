@@ -21,7 +21,7 @@ The session ends after the chatbot's reply is delivered to the participant.
 
 For full configuration details, see the [End Session tool reference](tools.md#end-session).
 
-Use this approach when the decision to end the conversation belongs to the LLM.
+Use this approach when the LLM decides when to end the conversation.
 For example, "end the session once the user confirms they are done".
 
 ## The `end_session()` helper in a Python node
@@ -38,7 +38,7 @@ def main(input, **kwargs):
 Calling `end_session()` ends the session after the pipeline finishes and the response is delivered.
 The returned message is still sent to the participant first.
 
-Use this approach when the decision to end the conversation belongs to your custom logic.
+Use this approach when your custom logic decides when to end the conversation.
 Examples are a state-machine progression or a specific sentinel input from the participant.
 
 ## Events with an **End the conversation** action
@@ -53,10 +53,10 @@ Configure an [event](../concepts/events.md) whose action is **End the conversati
   Useful for ending a session at a fixed real-world deadline rather than based on conversation activity.
   See [Scheduled Events](../concepts/events.md#scheduled-events) for how these differ from the other trigger types.
 
-Use this approach when the decision to end the conversation should be driven by lifecycle conditions outside the pipeline itself.
+Use this approach when lifecycle conditions outside the pipeline itself should trigger the end of the conversation.
 
 ## See also
 
-- [Session Status](../concepts/conversations/session_status.md)
-- [Events](../concepts/events.md)
-- [Tools Reference](tools.md#end-session)
+- [Session Status](../concepts/conversations/session_status.md) — how a session moves between statuses
+- [Events](../concepts/events.md) — the triggers that can end a session
+- [Tools Reference](tools.md#end-session) — arguments and details of the End Session tool

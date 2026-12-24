@@ -11,12 +11,12 @@ For setup steps, see [Filter Collection Search by Metadata](../../how-to/collect
 The **Metadata Filters** setting appears on the [LLM node](../../concepts/pipelines/nodes.md#llm-node) after you select an indexed collection.
 Each filter has a key and a value, for example `district` = `Khayelitsha`.
 
-| Rule | Behavior |
-|---|---|
-| Keys | Must not be blank or duplicated. OCS rejects the node otherwise. |
-| Matching | A row must match every filter. |
-| Case | Exact and case-sensitive. |
-| Remote indexes | Ignore the setting. |
+These rules apply to metadata filters:
+
+- **Keys**: A key must not be blank or duplicated. OCS rejects the node otherwise.
+- **Matching**: A row must match every filter to be returned.
+- **Case**: Keys and values must match exactly, including case.
+- **Remote indexes**: The setting has no effect on remote indexes.
 
 ## How filtered search works
 

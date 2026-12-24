@@ -103,7 +103,7 @@ User segment: {session_state.remote_context.user_segment}
 
 ## See also
 
-- [Prompt Variables](../concepts/prompt_variables.md)
-- [Participant Data](../concepts/conversations/participant_data.md)
-- [Python Node](python_node.md)
-- [OCS API Access](api_access.md)
+- [Prompt Variables](../concepts/prompt_variables.md) — the available variables and what each one contains
+- [Participant Data](../concepts/conversations/participant_data.md) — what is stored in `participant_data` and how to manage it
+- [Python Node](python_node.md) — read and write state from code
+- [OCS API Access](api_access.md) — send remote context through the Chat API
