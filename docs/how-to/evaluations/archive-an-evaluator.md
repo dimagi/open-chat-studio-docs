@@ -22,8 +22,6 @@ The evaluator can no longer be used in new work, but the results it produced in 
 - You can still open and edit the evaluator.
 - An **Archived** badge marks it in the evaluator list and in the evaluations table.
 
-For how archived evaluators behave on an existing evaluation, see [Archived evaluators](../../tech-hub/evaluations/evaluator-reference.md#archived-evaluators).
-
 ## Unarchive an evaluator
 
 An archived evaluator cannot be deleted while its results exist, so the delete icon is not shown for it.

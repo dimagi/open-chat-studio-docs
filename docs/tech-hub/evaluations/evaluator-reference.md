@@ -134,15 +134,6 @@ To keep tags consistent with the latest results, rerunning an evaluation reconci
 
 Tags whose names are not referenced by any tag rule on the run's evaluators are never touched by reconciliation.
 
-## Archived evaluators
-
-For the steps, see [Archive an Evaluator](../../how-to/evaluations/archive-an-evaluator.md).
-
-- When you edit an evaluation that already uses an archived evaluator, the picker still shows the evaluation's own archived evaluators, with an *(archived)* suffix on the name.
-  You can untick one to remove it and still edit the rest of the evaluation.
-  Archived evaluators that aren't already on the evaluation are not offered.
-- Running an evaluation whose evaluators are all archived is refused with an error, since it would produce no results.
-
 ## See also
 
 - [Evaluators](../../concepts/evaluations/evaluators.md): evaluator types and output schemas.
@@ -151,4 +142,3 @@ For the steps, see [Archive an Evaluator](../../how-to/evaluations/archive-an-ev
 - [Python Evaluator](python_evaluator.md): the same values as function arguments.
 - [Dataset Structure](dataset-structure.md): where the dataset fields come from.
 - [Evaluator Spans](spans.md): targeting one node, tool call or LLM call.
-- [Copy an Evaluator](../../how-to/evaluations/copy-an-evaluator.md) and [Archive an Evaluator](../../how-to/evaluations/archive-an-evaluator.md): the steps.
