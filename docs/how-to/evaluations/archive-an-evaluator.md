@@ -1,5 +1,8 @@
 # Archive and Unarchive an Evaluator
 
+Archive an evaluator to stop using it in new work while keeping the results of past evaluation runs.
+Unarchive it to use it again.
+
 !!! note
     Archiving uses the delete icon (:fontawesome-solid-trash:).
     Deleting an evaluator that has produced results or aggregates archives it instead of deleting it, so that data is not lost.
@@ -13,9 +16,9 @@
 
 ### Expected outcome
 
-The evaluator's setup is retired, but the results it produced in past evaluation runs are kept:
+The evaluator can no longer be used in new work, but the results it produced in past evaluation runs are kept:
 
-- Past evaluation runs still show this evaluator's results, aggregates, and applied tags.
+- Past evaluation runs still show this evaluator's results, aggregates, and applied [tags](../../concepts/evaluations/tag_rules.md).
 - You can still open and edit the evaluator.
 - An **Archived** badge marks it in the evaluator list and in the evaluations table.
 
@@ -36,10 +39,11 @@ The evaluator becomes available in the picker again and can be used in new runs.
 
 ## Common issues
 
-- **Archiving or deleting is refused.** A run that uses the evaluator is in progress. Try again when the run finishes.
+- **"Cannot delete this evaluator while evaluation runs are in progress. Wait for the runs to finish, then try again."**
+  A run that uses the evaluator is in progress, which blocks both archiving and deleting.
+  Wait for the run to finish, then try again.
 
 ## See also
 
 - [Evaluators](../../concepts/evaluations/evaluators.md): evaluator types and settings.
-- [Archived evaluators](../../tech-hub/evaluations/evaluator-reference.md#archived-evaluators): how archived evaluators behave on existing evaluations and runs.
 - [Copy an Evaluator](copy-an-evaluator.md): reuse an archived evaluator's configuration without unarchiving it.

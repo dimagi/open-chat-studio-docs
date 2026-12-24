@@ -2,7 +2,7 @@
 
 Copy an evaluator to reuse its configuration as a starting point for a new one.
 You can also copy an archived evaluator.
-This restores a retired configuration without changing the archived evaluator's history.
+This reuses an archived configuration without changing the archived evaluator's history.
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ This restores a retired configuration without changing the archived evaluator's 
 ## Result
 
 The copy is named `<name> (copy)`.
-It has the same Evaluator type, prompt, output schema, evaluation mode, provider, model, and [tag rules](../../concepts/evaluations/tag_rules.md) as the original.
+It has the same [Evaluator type](../../concepts/evaluations/evaluators.md#evaluator-types), prompt, [output schema](../../concepts/evaluations/evaluators.md#output-schema), evaluation mode, provider, model, and [tag rules](../../concepts/evaluations/tag_rules.md) as the original.
 
 The copy starts active and is not used in any evaluation.
 Results and aggregates are not copied.
@@ -25,4 +25,4 @@ Results and aggregates are not copied.
 ## See also
 
 - [Evaluators](../../concepts/evaluations/evaluators.md): evaluator types and settings.
-- [Archive an Evaluator](archive-an-evaluator.md): retire an evaluator and keep its results.
+- [Archive an Evaluator](archive-an-evaluator.md): archive an evaluator and keep its results.
