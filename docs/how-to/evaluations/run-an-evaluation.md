@@ -145,7 +145,7 @@ Wait for the run to finish, then try again.
 
 ## Common issues
 
-- **An evaluator is missing when creating the evaluation.** Its **Evaluation mode** does not match the dataset's [evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels), or it is [archived](../../concepts/evaluations/evaluators.md#archiving-evaluators).
+- **An evaluator is missing when creating the evaluation.** Its **Evaluation mode** does not match the dataset's [evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels), or it is [archived](archive-an-evaluator.md).
 - **Run Evaluation shows an error.** The evaluation has no evaluators, or all of them are archived.
 
 ## See also
