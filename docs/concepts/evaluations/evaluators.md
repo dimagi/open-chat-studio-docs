@@ -18,7 +18,8 @@ The LLM evaluator uses a language model to evaluate responses against criteria y
 This technique is known as LLM-as-a-judge.
 It can also assess the properties of both the participant's and the chatbot's messages.
 
-For the how-to guide, see [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md).
+To create one, see [Create an LLM Evaluator](../../how-to/evaluations/create-an-evaluator.md).
+For the real-time version, see [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md).
 
 **Example prompt:**
 
@@ -47,7 +48,7 @@ Consider the conversation context: {context.topic}
     No chatbot, participant, or session became more expensive.
     The cost was not being recorded before.
 
-### Template variables
+#### Template variables
 
 A prompt can include variables that are filled in for each dataset item.
 Examples are the participant's message, the chatbot's response, or the conversation so far.
@@ -56,36 +57,13 @@ A session-level evaluator works from the whole conversation, not a single messag
 
 See [Template variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables) for the full list.
 
-### Output schema
+#### Output schema
 
 The output schema defines the fields the LLM outputs.
-Each field becomes a column in the results table.
-You can specify the data type for each field to ensure structured, validated output.
+Each field becomes a column in the results table, so you can compare scores across dataset items and runs.
+OCS checks the LLM's output against the field types, so results are structured and validated.
 
-**Available Types:**
-
-- **string**: Text output (default behavior)
-- **integer**: Whole numbers (e.g., counts, ratings)
-- **float**: Decimal numbers (e.g., confidence scores, percentages)
-- **choice (enum)**: Predefined options from a list
-- **binary**: A yes/no result, stored as 1 or 0.
-  You can set the label shown for each value, such as **Correct** and **Incorrect**.
-  The defaults are **True** and **False**.
-  Run results show the share of dataset items that scored 1.
-
-OCS checks the LLM's output against these types and asks again if it doesn't match.
-See [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output-validation) for the retry rules and what happens when the model gives no structured output.
-
-**Example Output Schema:**
-
-| Column Name | Type | Description |
-|-------------|------|-------------|
-| stored_helpfulness | integer | The helpfulness, on a scale of 1-5, of the stored AI message |
-| generated_helpfulness | integer | The helpfulness, on a scale of 1-5, of the generated response |
-| participant_sentiment | choice | The sentiment of the participant's message (options: positive, neutral, negative) |
-| confidence_score | float | Confidence in the score, from 0.0 to 1.0 |
-| answered_question | binary | Whether the AI message answered the participant's question (labels: Answered, Not answered) |
-
+For the field types and an example schema, see [Output field types](../../how-to/evaluations/create-an-evaluator.md#output-field-types).
 See [Tag Rules](./tag_rules.md) to automatically tag sessions or messages based on these output values.
 
 To compare the evaluator's scores with human annotations, see [Use the same criteria for both](./concordance.md#use-the-same-criteria-for-both).

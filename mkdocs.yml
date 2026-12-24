@@ -186,6 +186,7 @@ nav:
       - Add Tag Rules: how-to/evaluations/add-tag-rules.md
       - Run an Evaluation: how-to/evaluations/run-an-evaluation.md
       - Real-Time LLM-as-a-Judge: how-to/evaluations/realtime_llm_judge.md
+      - Create an LLM Evaluator: how-to/evaluations/create-an-evaluator.md
       - Copy an Evaluator: how-to/evaluations/copy-an-evaluator.md
       - Archive an Evaluator: how-to/evaluations/archive-an-evaluator.md
       - Compare a Judge to Human Annotations: how-to/evaluations/compare-judge-to-human.md

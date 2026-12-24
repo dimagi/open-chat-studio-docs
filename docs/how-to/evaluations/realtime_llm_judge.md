@@ -68,7 +68,7 @@ Respond with the fields defined in the output schema.
 | `quality_score` | integer | Scale of 1–5 |
 
 Define output schema fields that match what the prompt asks for.
-See [Output schema](../../concepts/evaluations/evaluators.md#output-schema) for the field types.
+See [Output field types](create-an-evaluator.md#output-field-types) for the field types.
 
 ## Step 4 (optional): Add tag rules to flag results automatically
 
