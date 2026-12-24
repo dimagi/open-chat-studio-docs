@@ -108,58 +108,14 @@ The whole pipeline still runs, and existing evaluators keep working unchanged.
 For the settings, matching rules, prompt variables and errors, see [Evaluator Spans](../../tech-hub/evaluations/spans.md).
 For how a Python evaluator receives a span, see [Span](../../tech-hub/evaluations/python_evaluator.md#span) in the Python Evaluator reference.
 
-## Copying an evaluator
+## Copying and archiving evaluators
 
 Copy an evaluator to reuse its configuration as a starting point for a new one.
+Deleting an evaluator that has produced results archives it instead, so its results, aggregates, and applied tags are kept.
+Archived evaluators are left out of new evaluations and new runs.
 
-1. Go to **Evaluations** > **Evaluators**.
-2. Click the copy icon on the evaluator's row, between the edit and delete icons.
-3. Edit the copy on the page that opens, then click **Update**.
-
-The copy is named `<name> (copy)`.
-It has the same type, prompt, output schema, evaluation mode, provider, model, and [tag rules](./tag_rules.md) as the original.
-
-The copy starts active and is not used in any evaluation.
-Results and aggregates are not copied.
-
-You can also copy an archived evaluator.
-This restores a retired configuration without changing the archived evaluator's history.
-
-!!! note
-    Copying requires both the add evaluator and change evaluator permissions.
-    The copy icon is hidden from users who lack either permission.
-    The default groups are not affected by this requirement.
-
-## Archiving Evaluators
-
-Deleting an evaluator that has produced results or aggregates archives it instead of deleting it, so that data is not lost.
-An evaluator with no run history is still deleted outright.
-
-The delete confirmation dialog tells you which will happen before you confirm.
-
-Archived evaluators keep their results, aggregates, and applied tags.
-They still show up on the past runs and exports that used them, and you can still open and edit an archived evaluator.
-An **Archived** badge marks them in the evaluator list and in the evaluations table.
-
-Archived evaluators are excluded from new work:
-
-- They don't appear in the evaluator picker when you create a new evaluation.
-- They are skipped by every new run, including automatic delta runs triggered when new dataset items are added.
-
-The one exception is editing an evaluation that already uses an archived evaluator.
-In that case, the picker still shows the evaluation's own archived evaluators, with an *(archived)* suffix on the name.
-You can untick one to remove it and still edit the rest of the evaluation.
-Archived evaluators that aren't already on the evaluation are not offered.
-
-Running an evaluation whose evaluators are all archived is refused with an error, since it would produce no results.
-
-An archived evaluator cannot be deleted while its results exist, so the **Delete** action is not shown for it.
-Use **Unarchive** to restore it instead.
-Once unarchived, it becomes available in the picker again and can be used in new runs.
-The **Unarchive** action is only shown to users who have delete permission for evaluators.
-
-!!! note
-    Neither archiving nor deleting an evaluator is allowed while a run that uses it is in progress.
+- [Copy an evaluator](../../how-to/evaluations/copy-an-evaluator.md)
+- [Archive and unarchive an evaluator](../../how-to/evaluations/archive-an-evaluator.md)
 
 ## See also
 
