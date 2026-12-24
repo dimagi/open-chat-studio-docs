@@ -4,7 +4,8 @@ A span is one part of the chatbot's generation: a node, a tool call or an LLM ca
 An evaluator can target a span instead of the whole reply.
 The settings are in the collapsed **Advanced: evaluate a specific step** section of the evaluator form.
 The section opens automatically when the evaluator already selects a step, and its header shows a badge such as "A tool call: file-search".
-Use a span to check one node's output or a tool's result without judging the whole reply.
+Use a span to check one node's output, a tool's return value or the messages sent to a model, without judging the whole reply.
+The whole pipeline still runs, and evaluators that select no span keep judging the whole reply.
 
 For an overview, see [Evaluating part of a generation](../../concepts/evaluations/evaluators.md#evaluating-part-of-a-generation).
 For the other evaluator prompt variables, see [Evaluator Reference](evaluator-reference.md).

@@ -18,20 +18,7 @@ The LLM evaluator uses a language model to evaluate responses against criteria y
 This technique is known as LLM-as-a-judge.
 It can also assess the properties of both the participant's and the chatbot's messages.
 
-To create one, see [Create an LLM Evaluator](../../how-to/evaluations/create-an-evaluator.md).
 For the real-time version, see [Set up a real-time LLM-as-a-judge](../../how-to/evaluations/realtime_llm_judge.md).
-
-**Example prompt:**
-
-```text
-Rate the helpfulness and accuracy of this response on a scale of 1-5:
-
-User question: {input.content}
-Reference answer: {output.content}
-Generated answer: {generated_response}
-
-Consider the conversation context: {context.topic}
-```
 
 !!! note "Evaluation cost and usage"
     An evaluation run can make two kinds of LLM calls.
@@ -50,11 +37,7 @@ Consider the conversation context: {context.topic}
 
 #### Template variables
 
-A prompt can include variables that are filled in for each dataset item.
-Examples are the participant's message, the chatbot's response, or the conversation so far.
-Which variables are available depends on the evaluator's evaluation mode.
-A session-level evaluator works from the whole conversation, not a single message.
-
+A prompt can include variables that are filled in for each dataset item, such as the participant's message or the chatbot's response.
 See [Template variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables) for the full list.
 
 #### Output schema
@@ -76,24 +59,20 @@ It runs custom code against each dataset item instead of an LLM prompt.
 
 See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md) for the function signature, arguments, and a worked example.
 
+## Get started with an evaluator
+
+You can start in one of two ways:
+
+- [Create an LLM Evaluator](../../how-to/evaluations/create-an-evaluator.md) from scratch.
+- [Copy an evaluator](../../how-to/evaluations/copy-an-evaluator.md) to reuse the configuration of an existing one.
+
+Then pair the evaluator with a dataset in an [evaluation](../../how-to/evaluations/run-an-evaluation.md).
+
 ## Evaluating part of a generation
 
 By default, an evaluator judges the chatbot's whole reply.
-An evaluator can instead target one part of what the chatbot did during generation, called a span.
-This is useful when you want to check a single node's output, a tool's return value, or the messages sent to a model.
-
-The whole pipeline still runs, and existing evaluators keep working unchanged.
-For the settings, matching rules, prompt variables and errors, see [Evaluator Spans](../../tech-hub/evaluations/spans.md).
-For how a Python evaluator receives a span, see [Span](../../tech-hub/evaluations/python_evaluator.md#span) in the Python Evaluator reference.
-
-## Copying and archiving evaluators
-
-Copy an evaluator to reuse its configuration as a starting point for a new one.
-Deleting an evaluator that has produced results archives it instead, so its results, aggregates, and applied tags are kept.
-Archived evaluators are left out of new evaluations and new runs.
-
-- [Copy an evaluator](../../how-to/evaluations/copy-an-evaluator.md)
-- [Archive and unarchive an evaluator](../../how-to/evaluations/archive-an-evaluator.md)
+It can instead judge one part of the generation, such as a node's output or a tool's result.
+See [Evaluator Spans](../../tech-hub/evaluations/spans.md).
 
 ## See also
 
@@ -101,3 +80,4 @@ Archived evaluators are left out of new evaluations and new runs.
 - [Tag Rules](tag_rules.md): tag results that meet a condition.
 - [Evaluation Datasets](dataset.md): the dataset items that evaluators score.
 - [Run an evaluation](../../how-to/evaluations/run-an-evaluation.md): pair evaluators with a dataset and run them.
+- [Archive and unarchive an evaluator](../../how-to/evaluations/archive-an-evaluator.md)

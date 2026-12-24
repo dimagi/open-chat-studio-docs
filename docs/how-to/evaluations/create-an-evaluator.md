@@ -24,16 +24,18 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
    For example:
 
     ```text
-    Rate how helpful this response is to the user's question.
-    Answer 1 if the response helps the user, or 0 if it does not.
+    Rate the helpfulness and accuracy of this response on a scale of 1-5:
 
     User question: {input.content}
+    Reference answer: {output.content}
     Generated answer: {generated_response}
+
+    Consider the conversation context: {context.topic}
     ```
 
 8. Define the [output schema](../../concepts/evaluations/evaluators.md#output-schema) under **Output Schema**.
    Click **Add Field**, enter a **Field Name** such as `helpfulness`, select a [**Type**](#output-field-types) such as **Integer**, and enter a **Description** that tells the LLM how to fill in the field.
-   Set **Minimum** to 0 and **Maximum** to 1.
+   Set **Minimum** to 1 and **Maximum** to 5.
 9. Click **Create**.
 
 ## Result
