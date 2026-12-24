@@ -60,7 +60,7 @@ LLM evaluator prompts can use these variables:
 Only these three exact names are accepted.
 Sub-keys, indexes and format specs, such as `{span.output[0]}`, are rejected.
 If the name matches more than once, such as a node that ran twice or a tool called twice, the variables render as lists.
-The 10,000-character cap applies to these prompt variables.
+Each of these variables is capped at 10,000 characters.
 
 ## Evaluate this step's output instead of the bot's reply
 
