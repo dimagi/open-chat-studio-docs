@@ -5,12 +5,12 @@ Use the evaluator in an evaluation to score a [dataset](../../concepts/evaluatio
 
 This page covers the **LLM Evaluator** type with the **Message** evaluation mode.
 The example prompt uses template variables that are available only in **Message** mode.
-For **Session** mode, see the [session-level variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables).
+
 To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
 
 ## Prerequisites
 
-- An LLM provider configured for your team.
+- An [LLM service provider](../../concepts/team/integrations/llm_providers.md) configured for your team.
 - A message-level [dataset](../../concepts/evaluations/dataset.md#evaluation-levels) to use with the evaluator.
 
 ## Steps
@@ -22,7 +22,9 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
    The mode must match the **Evaluation level** of the dataset you will use the evaluator with.
 5. Select **LLM Evaluator** as the **Evaluator Type**.
 6. Select an **LLM Provider** and an **LLM Model**.
-7. Write the prompt in the **Prompt** field.
+7. Optional: set the **Temperature** from 0 to 2.
+   The default is 0.7, and lower values make the output less random.
+8. Write the prompt in the **Prompt** field.
    Insert [template variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables) in curly braces.
    For example:
 
@@ -33,15 +35,16 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
     Reference answer: {output.content}
     Generated answer: {generated_response}
 
-    Consider the conversation context: {context.xxxx}
-
     Return only structured field values that exactly match the evaluator output schema.
     ```
 
-8. Define the output schema under **Output Schema**.
-   Click **Add Field**, enter a **Field Name** such as `helpfulness`, select a [**Type**](#output-schema-field-types) such as **Integer**, and enter a **Description** that tells the LLM how to fill in the field.
-   Under **Constraints**, set **Minimum** to 1 and **Maximum** to 5.
-9. Click **Create**.
+9. Define the output schema under **Output Schema**:
+    1. Click **Add Field**.
+    2. Enter a **Field Name**, such as `helpfulness`.
+    3. Select a [**Type**](#output-schema-field-types), such as **Integer**.
+    4. Enter a **Description** that tells the LLM how to fill in the field.
+    5. Under **Constraints**, set **Minimum** to 1 and **Maximum** to 5.
+10. Click **Create**.
 
 ## Expected outcome
 

@@ -50,7 +50,7 @@ See [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md) for the f
 
 You can start in one of two ways:
 
-- [Create an LLM Evaluator](../../how-to/evaluations/create-an-evaluator.md) from scratch.
+- [Create an LLM evaluator](../../how-to/evaluations/create-an-evaluator.md) from scratch.
 - [Copy an evaluator](../../how-to/evaluations/copy-an-evaluator.md) to reuse the configuration of an existing one.
 
 For a Python evaluator, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
