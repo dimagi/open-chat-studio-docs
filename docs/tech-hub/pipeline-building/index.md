@@ -19,5 +19,6 @@ For worked examples, see the [Workflow Cookbook](../../how-to/chatbots/workflow_
 
 - **[Python Node](../python_node.md)** — The `main` function and the utility functions available in Python node code.
 - **[Python Node State and Attachments](python_node_state_and_attachments.md)** — Read and write pipeline state, and read uploaded attachments.
+- **[Working with Session State](session_state.md)** — The ways to set and clear session state, and where to look when it is empty.
 - **[Merging Parallel Branches](../merging_parallel_branches.md)** — Use a Python node to merge branches that run an uneven number of times or run conditionally.
 - **[HTTP Client](../external-api-calls/http_client.md)** — Call external APIs from Python node code.

@@ -38,7 +38,7 @@ For example, you can:
 - Reply in the participant's preferred language, saved in [participant data](../conversations/participant_data.md).
 - Send new participants to onboarding and returning participants to the main menu.
 - Handle replies according to why the conversation started, such as an appointment reminder or a follow-up survey.
-  Your system passes the reason into [session state](state.md#session-state) when it [triggers the message through the API](../../tech-hub/pipeline-building/python_node_state_and_attachments.md#session-state).
+  Your system passes the reason into [session state](state.md#session-state) when it [triggers the message through the API](../../tech-hub/pipeline-building/session_state.md#ways-to-set-or-change-session-state).
 
 If participant data shows `language = fr`, the router follows the `FR` path, whatever the message says.
 

@@ -22,6 +22,7 @@ You need the Super Admin, Chatbot Admin, or Team Admin role to access most of th
   For a conceptual overview, see [Tools Concepts](../concepts/tools.md).
 - **[Python Node](python_node.md)** — Write custom Python code inside a Pipeline to perform logic, process data and make HTTP requests.
 - **[Python Node State and Attachments](pipeline-building/python_node_state_and_attachments.md)** — Read and write pipeline state and read uploaded attachments from Python node code.
+- **[Working with Session State](pipeline-building/session_state.md)** — The ways to set and clear session state, and where to look when it is empty.
 - **[Merging Parallel Branches](merging_parallel_branches.md)** — Python node patterns for merging pipeline branches predictably, including branches that run an uneven number of times or run conditionally.
 
 ## Connect external services

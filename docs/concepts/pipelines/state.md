@@ -66,7 +66,7 @@ The data changes like this:
 A new session starts with empty session state, unless you supply it.
 
 You can supply session state when you start a session through the API, and when you [create evaluation test cases](../../how-to/evaluations/create-a-dataset.md).
-For the API parameter, see [Python Node State and Attachments](../../tech-hub/pipeline-building/python_node_state_and_attachments.md#session-state).
+For the ways to supply it, see [Working with Session State](../../tech-hub/pipeline-building/session_state.md#ways-to-set-or-change-session-state).
 
 ## Temporary State
 
