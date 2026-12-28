@@ -41,7 +41,7 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
    Under **Constraints**, set **Minimum** to 1 and **Maximum** to 5.
 9. Click **Create**.
 
-## Result
+## Expected outcome
 
 The evaluator appears in the **Evaluators** list.
 You can select it when you create an evaluation.
