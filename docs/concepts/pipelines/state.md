@@ -50,15 +50,15 @@ It uses all three places:
 The data changes like this:
 
 1. In the first human message, the patient reports a symptom.
-   A Python node rates it "urgent" and stores that in temporary state.
-   A Static Router reads the urgency and sends the message to the referral branch.
+   A [Python node](../../tech-hub/python_node.md) rates it "urgent" and stores that in temporary state.
+   A [Static Router](router_nodes.md#static-router-node) reads the urgency and sends the message to the referral branch.
    The Python node also adds the symptom to session state.
 2. After the AI message is sent, the temporary state is discarded.
    The reported symptom stays.
 3. In the second human message, temporary state holds only the new message's data.
    The earlier urgency value is gone, so a node must rate this message again.
    The earlier symptom is still in session state, so the final summary can include both.
-4. A month later, after a session reset, the patient starts a new check-in.
+4. A month later, after a [session reset](../conversations/sessions.md#resetting-sessions), the patient starts a new check-in.
    The symptom list starts empty, but the preferred language is still there.
 
 ## Session State

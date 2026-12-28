@@ -16,17 +16,18 @@ Include where relevant:
 - High-level "why"/"what" explanation
 - Simple language
 - Explanation of why a feature is useful
+- Use cases: when to use the feature, with a short example scenario
 
 Must not include:
 
-- Jargon
+- Technical terms that the page neither explains nor links to
 - API instructions — link to Tech Hub
 - Code examples — link to Tech Hub
 - UI steps — link to How-To
 
 Notes:
 
-- A page helps the reader understand or decide: what happens and why it matters to the chatbot builder. How it works internally goes in `tech-hub/`.
+- A page helps the reader understand or decide: what happens, when to use it and why it matters to the chatbot builder. How it works internally goes in `tech-hub/`.
 - A page names a field or option only to say why it matters, with one sentence and a link. Lists of options or settings, such as template variables, field types or schemas, go in `how-to/` or `tech-hub/`.
 
 ## How-To Guide (`how-to/`)
@@ -35,7 +36,7 @@ Include where relevant:
 
 - Prerequisites
 - Numbered steps (imperative verbs)
-- Prose example use cases
+- One or two sentences on when to use the task, linking to the Concepts page for use cases
 - UI details
 - Expected outcomes
 - Brief common-issues list
@@ -43,8 +44,8 @@ Include where relevant:
 Must not include:
 
 - Code snippets
-- In-depth troubleshooting/diagnostics — link to Tech Hub instead
-- Exhaustive edge cases — link to Tech Hub instead
+- In-depth troubleshooting/diagnostics, such as more than one fix per symptom — link to Tech Hub instead
+- Edge cases that affect a minority of readers — link to Tech Hub instead
 
 Notes:
 
@@ -68,12 +69,8 @@ Include where relevant:
 
 Must not include:
 
-- Content that a code change would make outdated
+- Content that a code change would make outdated, such as "currently", "not yet" and version-specific claims
 - Repeating Concepts/How-To content — link to it instead
-
-Notes:
-
-- The common-issues list is optional.
 
 ## Tutorial (`tutorials/`)
 
@@ -81,11 +78,12 @@ Include where relevant:
 
 - Numbered steps (imperative verbs)
 - Simple real-world application
+- A screenshot where the reader must find a control for the first time, and one of the expected result. Keep them few.
 - A single successful path. Steps marked "(optional)" and one skip-ahead for a step the reader may already have done are allowed.
 
 Must not include:
 
-- Advanced features. A setting the tutorial tells the reader to skip is an optional step, not an advanced feature.
+- Advanced features, meaning anything the tutorial's end result does not need. A setting the tutorial tells the reader to skip is an optional step, not an advanced feature.
 - Complex config
 - Code. Fenced example prompts are allowed.
 - API references
@@ -107,19 +105,14 @@ Must not include:
 
 - OCS end-user content that is not relevant to the widget
 
-## API Reference (`api/`)
+## Tutorial or How-To?
 
-Include where relevant:
-
-- Generated output
-- A few written pages
-
-Must not include:
-
-- Hand edits to generated content in `api/<version>/`
+- Tutorial: the reader is new, follows one fixed scenario and ends with something they built. The page is named for the thing built, such as "Create your first chatbot".
+- How-To: the reader knows what they want and makes choices to reach their goal. The page is named for the task, such as "Configure an LLM Router".
+- If the steps of a page have options, branches or links to other pages for choices, it is a How-To. Links to How-To pages under "Next steps" are fine.
 
 ## All page types
 
 - Configuration done in the UI goes in `how-to/`; configuration that needs code or API calls goes in `tech-hub/`. Widget configuration goes in `chat_widget/`.
 - Example prompts are not code. Include them where they help the reader.
-- Diagrams and flowcharts (e.g. mermaid) are useful on any page type to illustrate concepts or steps.
+- Diagrams and flowcharts (e.g. mermaid) are useful to illustrate concepts or steps.
