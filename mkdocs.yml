@@ -185,9 +185,10 @@ nav:
       - Export Annotations: how-to/annotations/export-annotations.md
     - Evaluations:
       - Create a Dataset: how-to/evaluations/create-a-dataset.md
-      - Add Tag Rules: how-to/evaluations/add-tag-rules.md
+      - Create an LLM Evaluator: how-to/evaluations/create-an-evaluator.md
       - Run an Evaluation: how-to/evaluations/run-an-evaluation.md
       - Real-Time LLM-as-a-Judge: how-to/evaluations/realtime_llm_judge.md
+      - Add Tag Rules: how-to/evaluations/add-tag-rules.md
       - Copy an Evaluator: how-to/evaluations/copy-an-evaluator.md
       - Archive and Unarchive an Evaluator: how-to/evaluations/archive-an-evaluator.md
       - Compare a Judge to Human Annotations: how-to/evaluations/compare-judge-to-human.md

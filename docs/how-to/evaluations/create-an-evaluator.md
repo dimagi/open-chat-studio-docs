@@ -1,0 +1,83 @@
+# Create an LLM Evaluator
+
+Create an LLM evaluator that scores each dataset item against criteria you write in a prompt.
+Use the evaluator in an evaluation to score a [dataset](../../concepts/evaluations/dataset.md).
+
+This page covers the **LLM Evaluator** type with the **Message** evaluation mode.
+The example prompt uses template variables that are available only in **Message** mode.
+For **Session** mode, see the [session-level variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables).
+To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md).
+
+## Prerequisites
+
+- An LLM provider configured for your team.
+- A message-level [dataset](../../concepts/evaluations/dataset.md#evaluation-levels), to use the evaluator with.
+
+## Steps
+
+1. Go to **Evaluations** > **Evaluators**.
+2. Click **Add new**.
+3. Enter a **Name**.
+4. Under **Evaluation mode**, select **Message** to judge individual message pairs.
+   The mode must match the **Evaluation level** of the dataset you will use the evaluator with.
+5. Select **LLM Evaluator** as the **Evaluator Type**.
+6. Select an **LLM Provider** and an **LLM Model**.
+7. Write the prompt in the **Prompt** field.
+   Insert [template variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables) in curly braces.
+   For example:
+
+    ```text
+    Rate the helpfulness and accuracy of this response on a scale of 1-5:
+
+    User question: {input.content}
+    Reference answer: {output.content}
+    Generated answer: {generated_response}
+
+    Consider the conversation context: {context.topic}
+    ```
+
+8. Define the output schema under **Output Schema**.
+   Click **Add Field**, enter a **Field Name** such as `helpfulness`, select a [**Type**](#output-schema-field-types) such as **Integer**, and enter a **Description** that tells the LLM how to fill in the field.
+   Under **Constraints**, set **Minimum** to 1 and **Maximum** to 5.
+9. Click **Create**.
+
+## Result
+
+The evaluator appears in the **Evaluators** list.
+You can select it when you create an evaluation.
+
+## Output schema field types
+
+Each field in the output schema becomes a column in the results table.
+Expand **Field types** for the options, or **Example output schema** for a sample.
+
+??? info "Field types"
+    Each field has one of these types:
+
+    - **Text**: free-form text. **Constraints** set a minimum and maximum length and an optional regex pattern.
+    - **Integer**: whole numbers, such as counts or ratings. **Constraints** set a minimum and maximum.
+    - **Float**: decimal numbers, such as confidence scores. **Constraints** set a minimum and maximum.
+    - **Choice**: one value from a list. Add the allowed values under **Choices**.
+    - **Binary**: a yes/no result, stored as 1 or 0.
+      Under **Labels**, set the **True label** and **False label**, such as **Correct** and **Incorrect**.
+      The defaults are **True** and **False**.
+      Run results show the share of dataset items that scored 1.
+
+    For how OCS validates the output against these types, see [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output-validation).
+
+??? info "Example output schema"
+    | Column Name | Type | Description |
+    |-------------|------|-------------|
+    | stored_helpfulness | Integer | The helpfulness, on a scale of 1-5, of the stored AI message |
+    | generated_helpfulness | Integer | The helpfulness, on a scale of 1-5, of the generated response |
+    | participant_sentiment | Choice | The sentiment of the participant's message (options: positive, neutral, negative) |
+    | confidence_score | Float | Confidence in the score, from 0.0 to 1.0 |
+    | answered_question | Binary | Whether the AI message answered the participant's question (labels: Answered, Not answered) |
+
+## See also
+
+- [Evaluators](../../concepts/evaluations/evaluators.md): evaluator types and evaluation mode.
+- [Python Evaluator](../../tech-hub/evaluations/python_evaluator.md): create an evaluator that runs your own code.
+- [Evaluator Reference](../../tech-hub/evaluations/evaluator-reference.md#template-variables): the full list of template variables.
+- [Run an Evaluation](run-an-evaluation.md): use the evaluator to score a dataset.
+- [Copy an Evaluator](copy-an-evaluator.md): start from an existing evaluator.

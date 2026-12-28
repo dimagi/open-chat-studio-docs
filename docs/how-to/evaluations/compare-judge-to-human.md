@@ -10,7 +10,7 @@ It shows how often the two agree and links to the sessions where they differ.
   Evaluations on message-level datasets are not listed.
 - An annotation queue with submitted annotations on sessions.
   To have reviewers score the same sessions as the judge, [import the evaluation's dataset into the queue](../annotations/create-a-queue.md#import-sessions-from-a-dataset).
-- A field with the same name and type in the evaluator's [output schema](../../concepts/evaluations/evaluators.md#output-schema) and in the queue's [schema fields](../../concepts/annotations/queues.md#schema-fields).
+- A field with the same name and type in the evaluator's [output schema](create-an-evaluator.md#output-schema-field-types) and in the queue's [schema fields](../../concepts/annotations/queues.md#schema-fields).
   The type must be **choice** or **binary** on both sides.
 
 ## Compare the judge with your reviewers

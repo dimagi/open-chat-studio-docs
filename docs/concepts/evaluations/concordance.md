@@ -12,7 +12,7 @@ Agreement only means something if the judge and the reviewers score the same thi
 Write your criteria once: what is checked, the allowed scores, and what each score means.
 Then use them in two places:
 
-- In the LLM evaluator's prompt and [output schema](evaluators.md#output-schema).
+- In the LLM evaluator's prompt and [output schema](../../how-to/evaluations/create-an-evaluator.md#output-schema-field-types).
 - In the annotation queue's [schema fields](../annotations/queues.md#schema-fields) and their descriptions.
 
 Give the field the same name and type on both sides, because Concordance compares only matching fields.
