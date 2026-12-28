@@ -66,7 +66,7 @@ The data changes like this:
 A new session starts with empty session state, unless you supply it.
 
 You can supply session state when you start a session through the API, and when you [create evaluation test cases](../../how-to/evaluations/create-a-dataset.md).
-For the API parameter, see [Python Node State and Attachments](../../tech-hub/python_node_state_and_attachments.md#session-state).
+For the API parameter, see [Python Node State and Attachments](../../tech-hub/pipeline-building/python_node_state_and_attachments.md#session-state).
 
 ## Temporary State
 
@@ -83,6 +83,6 @@ Nothing carries over to the next human message.
 ## See also
 
 - [Python Node](../../tech-hub/python_node.md) — write code that reads and writes state.
-- [Python Node State and Attachments](../../tech-hub/python_node_state_and_attachments.md) — default keys and the functions that read and write state in code.
+- [Python Node State and Attachments](../../tech-hub/pipeline-building/python_node_state_and_attachments.md) — default keys and the functions that read and write state in code.
 - [Configure a Static Router](../../how-to/routers/static_router.md) — route on state data.
 - [Prompt Variables](../prompt_variables.md) — insert state into a prompt.

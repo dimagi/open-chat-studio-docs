@@ -206,6 +206,6 @@ For authentication, file upload/download, and error handling, see the [HTTP Clie
 [python]: ../../tech-hub/python_node.md
 [router_nodes]: ../../concepts/pipelines/router_nodes.md
 [prompt_vars]: ../../concepts/prompt_variables.md
-[temp_state]: ../../tech-hub/python_node_state_and_attachments.md#temporary-state
-[attachments]: ../../tech-hub/python_node_state_and_attachments.md#attachments
-[code_node_supported_file_types]: ../../tech-hub/python_node_state_and_attachments.md#supported-file-types
+[temp_state]: ../../tech-hub/pipeline-building/python_node_state_and_attachments.md#temporary-state
+[attachments]: ../../tech-hub/pipeline-building/python_node_state_and_attachments.md#attachments
+[code_node_supported_file_types]: ../../tech-hub/pipeline-building/python_node_state_and_attachments.md#supported-file-types

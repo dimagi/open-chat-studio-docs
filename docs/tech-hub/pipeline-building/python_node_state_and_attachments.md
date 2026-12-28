@@ -1,20 +1,20 @@
 # Python Node State and Attachments
 
-This page covers how [Python node](python_node.md) code works with [pipeline state](../concepts/pipelines/state.md) and with files the participant uploads.
+This page covers how [Python node](../python_node.md) code works with [pipeline state](../../concepts/pipelines/state.md) and with files the participant uploads.
 It lists the default and reserved keys and the functions that read and write state.
 It also explains how to read the contents of an attachment.
-For what state is and where to keep data, see [Pipeline State](../concepts/pipelines/state.md).
+For what state is and where to keep data, see [Pipeline State](../../concepts/pipelines/state.md).
 
 ## Session State
 
-Python node code reads and changes [session state](../concepts/pipelines/state.md#session-state) with the [get_session_state_key](python_node.md#python_node.get_session_state_key) and [set_session_state_key](python_node.md#python_node.set_session_state_key) utility functions. <!-- markdownlint-disable-line MD051 -->
+Python node code reads and changes [session state](../../concepts/pipelines/state.md#session-state) with the [get_session_state_key](../python_node.md#python_node.get_session_state_key) and [set_session_state_key](../python_node.md#python_node.set_session_state_key) utility functions. <!-- markdownlint-disable-line MD051 -->
 
 You can supply session state from outside the pipeline.
 To do this, pass the `session_data` parameter when you [start a chat session](https://www.openchatstudio.com/api/v1/docs/#tag/Chat/operation/chat_start_session) or call [Trigger Bot Message](https://www.openchatstudio.com/api/v1/docs/#tag/Channels/operation/trigger_bot_message) through the API.
 
 ## Temporary State
 
-Python node code reads and changes [temporary state](../concepts/pipelines/state.md#temporary-state) with the [get_temp_state_key](python_node.md#python_node.get_temp_state_key) and [set_temp_state_key](python_node.md#python_node.set_temp_state_key) utility functions. <!-- markdownlint-disable-line MD051 -->
+Python node code reads and changes [temporary state](../../concepts/pipelines/state.md#temporary-state) with the [get_temp_state_key](../python_node.md#python_node.get_temp_state_key) and [set_temp_state_key](../python_node.md#python_node.set_temp_state_key) utility functions. <!-- markdownlint-disable-line MD051 -->
 
 Temporary state contains the following keys by default.
 These keys cannot be modified or deleted:
@@ -26,7 +26,7 @@ These keys cannot be modified or deleted:
 In addition to these keys, the temporary state can also contain custom keys, each with its own data.
 Only Python node code can set them, with `set_temp_state_key`.
 Other nodes can read them.
-See [Where You Can Use State](../concepts/pipelines/state.md#where-you-can-use-state).
+See [Where You Can Use State](../../concepts/pipelines/state.md#where-you-can-use-state).
 
 Here is an example of a temporary state dictionary:
 
@@ -56,7 +56,7 @@ Each attachment has the following fields:
 - `read_text()`: Reads the attachment content as text.
 
 !!! warning "`upload_to_assistant` has been removed"
-    The `upload_to_assistant` field no longer exists on `Attachment`, following the removal of [OpenAI Assistants](../concepts/assistants.md) from Open Chat Studio.
+    The `upload_to_assistant` field no longer exists on `Attachment`, following the removal of [OpenAI Assistants](../../concepts/assistants.md) from Open Chat Studio.
     If your Python node code reads or assigns it, remove that code — it will now raise an error at runtime.
 
 Here is an example of an attachment object:
@@ -87,5 +87,5 @@ However, the Python node can't read their contents using the `read_text()` metho
 
 ## See also
 
-- [Python Node](python_node.md) — utility functions and the `main` function
-- [Pipeline State](../concepts/pipelines/state.md) — what state is and where to keep data
+- [Python Node](../python_node.md) — utility functions and the `main` function
+- [Pipeline State](../../concepts/pipelines/state.md) — what state is and where to keep data

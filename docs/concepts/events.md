@@ -84,7 +84,7 @@ Each event is associated with one action.
 The available actions are:
 
 - **End the conversation**: Ends the conversation with the participant.
-  See [Ending session with events](../tech-hub/ending_sessions.md#events-with-an-end-the-conversation-action) for more details.
+  See [Ending session with events](../tech-hub/pipeline-building/ending_sessions.md#events-with-an-end-the-conversation-action) for more details.
 - **Prompt the bot to message the user**: Prompts the chatbot to message the participants.
 - **Trigger a schedule**: Creates a one-off or recurring schedule.
   Each time the schedule is triggered, the chatbot is prompted to message the participant.
@@ -104,4 +104,4 @@ This lets you retry a failed action without waiting for the event to fire again.
 - [Session Status](conversations/session_status.md)
 - [Versioning](versioning.md)
 - [Participant Data](conversations/participant_data.md)
-- [Ending sessions from a chatbot](../tech-hub/ending_sessions.md)
+- [Ending sessions from a chatbot](../tech-hub/pipeline-building/ending_sessions.md)

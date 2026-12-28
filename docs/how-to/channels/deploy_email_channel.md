@@ -46,7 +46,7 @@ For a comparison of file support across all channels, see [channel file support]
 
 Each file a participant emails to the chatbot is saved and made available to the LLM or pipeline as a file record.
 Attachments behave like files uploaded through any other channel.
-They appear in the `attachments` list in the pipeline's [temporary state](../../tech-hub/python_node_state_and_attachments.md#attachments) and are passed to the LLM.
+They appear in the `attachments` list in the pipeline's [temporary state](../../tech-hub/pipeline-building/python_node_state_and_attachments.md#attachments) and are passed to the LLM.
 
 The following attachments are rejected automatically:
 

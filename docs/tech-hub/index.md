@@ -15,13 +15,13 @@ You need the Super Admin, Chatbot Admin, or Team Admin role to access most of th
 - **[Pipeline Building overview](pipeline-building/index.md)** — The pages for building pipelines, grouped by prompts, nodes and tools, and Python code.
 - **[Prompt Variables Reference](prompt_variables.md)** — Read single values from prompt variables and use remote context sent from your website or app.
   Also covers how prompt variables differ from Jinja2 template variables.
-- **[Ending Sessions from a Chatbot](ending_sessions.md)** — The ways a chatbot can end a chat session programmatically.
+- **[Ending Sessions from a Chatbot](pipeline-building/ending_sessions.md)** — The ways a chatbot can end a chat session programmatically.
 - **[LLM Router Custom Prompts](llm_router_custom_prompt.md)** — Write the whole routing prompt of an LLM Router in Custom (Advanced) mode.
 - **[Render a Template and Send an Email Nodes](template_and_email_nodes.md)** — Full Jinja2 variable reference, recipient field syntax, and examples for these two pipeline nodes.
 - **[Tools Reference](tools.md)** — Full argument reference for all built-in tools and the LLM provider tools supported.
   For a conceptual overview, see [Tools Concepts](../concepts/tools.md).
 - **[Python Node](python_node.md)** — Write custom Python code inside a Pipeline to perform logic, process data and make HTTP requests.
-- **[Python Node State and Attachments](python_node_state_and_attachments.md)** — Read and write pipeline state and read uploaded attachments from Python node code.
+- **[Python Node State and Attachments](pipeline-building/python_node_state_and_attachments.md)** — Read and write pipeline state and read uploaded attachments from Python node code.
 - **[Merging Parallel Branches](merging_parallel_branches.md)** — Python node patterns for merging pipeline branches predictably, including branches that run an uneven number of times or run conditionally.
 
 ## Connect external services

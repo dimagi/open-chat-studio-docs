@@ -81,6 +81,8 @@ plugins:
       how-to/filter_collection_search_by_metadata.md: how-to/collections/filter_collection_search_by_metadata.md
       how-to/import_csv_tsv_rows.md: how-to/collections/import_csv_tsv_rows.md
       how-to/reset_sessions.md: how-to/sessions/reset_sessions.md
+      tech-hub/ending_sessions.md: tech-hub/pipeline-building/ending_sessions.md
+      tech-hub/python_node_state_and_attachments.md: tech-hub/pipeline-building/python_node_state_and_attachments.md
       how-to/add_a_knowledge_base.md: how-to/chatbots/add_a_knowledge_base.md
       how-to/adjust_llm_node_model_parameters.md: how-to/chatbots/adjust_llm_node_model_parameters.md
       how-to/archive_a_chatbot.md: how-to/chatbots/archive_a_chatbot.md
@@ -276,9 +278,9 @@ nav:
       - Prompt Variables Reference: tech-hub/prompt_variables.md
       - LLM Router Custom Prompts: tech-hub/llm_router_custom_prompt.md
       - Render a Template and Send an Email Nodes: tech-hub/template_and_email_nodes.md
-      - Ending Sessions from a Chatbot: tech-hub/ending_sessions.md
+      - Ending Sessions from a Chatbot: tech-hub/pipeline-building/ending_sessions.md
       - Python Node: tech-hub/python_node.md
-      - Python Node State and Attachments: tech-hub/python_node_state_and_attachments.md
+      - Python Node State and Attachments: tech-hub/pipeline-building/python_node_state_and_attachments.md
       - Merging Parallel Branches: tech-hub/merging_parallel_branches.md
     - Collections:
       - tech-hub/collections/index.md

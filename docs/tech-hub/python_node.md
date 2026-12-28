@@ -3,8 +3,8 @@
 Use the Python node to run custom Python code for logic, data processing, or other tasks in your chatbot's [pipeline](../concepts/pipelines/index.md).
 It provides the following:
 
-- [utility functions](#utility-functions) to interact with [participant data](../concepts/conversations/participant_data.md) and pipeline state ([session](python_node_state_and_attachments.md#session-state) and [temporary state](python_node_state_and_attachments.md#temporary-state))
-- [attachments](python_node_state_and_attachments.md#attachments): file uploads of the [supported file types](python_node_state_and_attachments.md#supported-file-types)
+- [utility functions](#utility-functions) to interact with [participant data](../concepts/conversations/participant_data.md) and pipeline state ([session](pipeline-building/python_node_state_and_attachments.md#session-state) and [temporary state](pipeline-building/python_node_state_and_attachments.md#temporary-state))
+- [attachments](pipeline-building/python_node_state_and_attachments.md#attachments): file uploads of the [supported file types](pipeline-building/python_node_state_and_attachments.md#supported-file-types)
 - ability to call [external APIs](./external-api-calls/http_client.md)
 
 ## The Code
@@ -100,6 +100,6 @@ See the [HTTP Client](./external-api-calls/http_client.md) page for full documen
 
 ## See also
 
-- [Python Node State and Attachments](python_node_state_and_attachments.md) — default and reserved state keys, and reading attachments
+- [Python Node State and Attachments](pipeline-building/python_node_state_and_attachments.md) — default and reserved state keys, and reading attachments
 - [Merging Parallel Branches](merging_parallel_branches.md) — merge branches that run an uneven number of times
 - [Node Types](../concepts/pipelines/nodes.md#python-node) — plain-English overview of the Python node

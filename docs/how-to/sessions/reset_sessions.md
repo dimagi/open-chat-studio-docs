@@ -50,7 +50,7 @@ When viewing the session detail on the Chatbot Review page, an OCS user has two 
 
 ## Reset sessions automatically
 
-For details on how to end sessions from a chatbot see [Ending Sessions from a Chatbot](../../tech-hub/ending_sessions.md)
+For details on how to end sessions from a chatbot see [Ending Sessions from a Chatbot](../../tech-hub/pipeline-building/ending_sessions.md)
 
 ### Reset automatically via API
 
@@ -64,4 +64,4 @@ Use this when your integration controls when conversations should restart.
 - [Sessions](../../concepts/conversations/sessions.md)
 - [Session Status](../../concepts/conversations/session_status.md#pending_review)
 - [Find and Review Sessions](find_and_review_sessions.md)
-- [Ending Sessions from a Chatbot](../../tech-hub/ending_sessions.md)
+- [Ending Sessions from a Chatbot](../../tech-hub/pipeline-building/ending_sessions.md)

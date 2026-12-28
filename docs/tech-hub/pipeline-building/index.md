@@ -13,11 +13,11 @@ For worked examples, see the [Workflow Cookbook](../../how-to/chatbots/workflow_
 
 - **[Render a Template and Send an Email Nodes](../template_and_email_nodes.md)** — Jinja2 variable reference and recipient field syntax for these two nodes.
 - **[Tools Reference](../tools.md)** — Arguments for every built-in tool and the LLM provider tools OCS supports.
-- **[Ending Sessions from a Chatbot](../ending_sessions.md)** — The ways a chatbot can end a chat session programmatically.
+- **[Ending Sessions from a Chatbot](ending_sessions.md)** — The ways a chatbot can end a chat session programmatically.
 
 ## Python code
 
 - **[Python Node](../python_node.md)** — The `main` function and the utility functions available in Python node code.
-- **[Python Node State and Attachments](../python_node_state_and_attachments.md)** — Read and write pipeline state, and read uploaded attachments.
+- **[Python Node State and Attachments](python_node_state_and_attachments.md)** — Read and write pipeline state, and read uploaded attachments.
 - **[Merging Parallel Branches](../merging_parallel_branches.md)** — Use a Python node to merge branches that run an uneven number of times or run conditionally.
 - **[HTTP Client](../external-api-calls/http_client.md)** — Call external APIs from Python node code.
