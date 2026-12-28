@@ -33,7 +33,9 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
     Reference answer: {output.content}
     Generated answer: {generated_response}
 
-    Consider the conversation context: {context.topic}
+    Consider the conversation context: {context.xxxx}
+
+    Return only structured field values that exactly match the evaluator output schema.
     ```
 
 8. Define the output schema under **Output Schema**.
@@ -66,7 +68,7 @@ Expand **Example output schema** for a sample.
     For how OCS validates the output against these types, see [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output-validation).
 
 ??? info "Example output schema"
-    | Column Name | Type | Description |
+    | Field Name | Type | Description |
     |-------------|------|-------------|
     | stored_helpfulness | Integer | The helpfulness, on a scale of 1-5, of the stored AI message |
     | generated_helpfulness | Integer | The helpfulness, on a scale of 1-5, of the generated response |
