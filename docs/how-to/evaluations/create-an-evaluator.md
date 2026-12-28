@@ -49,9 +49,9 @@ You can select it when you create an evaluation.
 ## Output schema field types
 
 Each field in the output schema becomes a column in the results table.
-Expand **Field types** for the options, or **Example output schema** for a sample.
+Expand **Example output schema** for a sample.
 
-??? info "Field types"
+???+ info "Field types"
     Each field has one of these types:
 
     - **Text**: free-form text. **Constraints** set a minimum and maximum length and an optional regex pattern.
