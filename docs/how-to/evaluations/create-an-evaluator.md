@@ -11,7 +11,7 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
 ## Prerequisites
 
 - An LLM provider configured for your team.
-- A message-level [dataset](../../concepts/evaluations/dataset.md#evaluation-levels), to use the evaluator with.
+- A message-level [dataset](../../concepts/evaluations/dataset.md#evaluation-levels) to use with the evaluator.
 
 ## Steps
 
