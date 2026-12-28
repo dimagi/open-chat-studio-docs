@@ -1,20 +1,125 @@
 # Page-Type Contract
 
-| Folder | Page type | Audience | Include where relevant | Must not include | Example |
-|---|---|---|---|---|---|
-| `concepts/` | Concepts | End users, advanced users, developers | High-level "why"/"what" explanation, simple language, explain usefulness of features | Jargon, API instructions, code examples — link to Tech Hub for code and API, How-To for UI steps | `concepts/pipelines/state.md` |
-| `how-to/` | How-To Guide | End users, advanced users, developers | Prerequisites, numbered steps (imperative verbs), prose example use cases, UI details, expected outcomes, brief common-issues list (see note 5) | Code snippets, in-depth troubleshooting/diagnostics, exhaustive edge cases — link to Tech Hub instead | `how-to/routers/llm_router.md` |
-| `tech-hub/` | Tech Hub | Advanced users, developers | Code examples with expected output, API details and references, reference lists (such as supported file types, limits and channel support), in-depth troubleshooting, architecture/implementation detail, brief common-issues list (see note 5) | Repeating Concepts/How-To content — link to it instead | `tech-hub/annotations/export-format.md` |
-| `tutorials/` | Tutorial | End users (first-time) | Numbered steps (imperative verbs), simple real-world application, a single successful path | Advanced features, complex config, code, API references, common pitfalls — write a How-To Guide instead | `tutorials/configure_llm_node.md` |
-| `chat_widget/` | Chat Widget | Developers | Prerequisites, widget configuration, code examples, API references, troubleshooting | OCS end-user content that is not relevant to the widget | `chat_widget/reference.md` |
-| `api/` | API Reference | Developers | Generated output, and a few written pages | Hand edits to generated content in `api/<version>/` | `api/getting_started_with_oauth.md` |
+| Folder | Page type | Audience | Example |
+|---|---|---|---|
+| `concepts/` | Concepts | End users, advanced users, developers | `concepts/pipelines/state.md` |
+| `how-to/` | How-To Guide | End users, advanced users, developers | `how-to/routers/llm_router.md` |
+| `tech-hub/` | Tech Hub | Advanced users, developers | `tech-hub/annotations/export-format.md` |
+| `tutorials/` | Tutorial | End users (first-time) | `tutorials/configure_llm_node.md` |
+| `chat_widget/` | Chat Widget | Developers | `chat_widget/reference.md` |
+| `api/` | API Reference | Developers | `api/getting_started_with_oauth.md` |
 
-## Notes
+## Concepts (`concepts/`)
 
-1. Configuration done in the UI goes in `how-to/`; configuration that needs code or API calls goes in `tech-hub/`. Widget configuration goes in `chat_widget/`.
-2. A short list needed to complete a task can stay in `how-to/`; link to the full list in `tech-hub/`.
-3. Example prompts are not code. Include them where they help the reader.
-4. A `concepts/` page helps the reader understand or decide: what happens and why it matters to the chatbot builder. How it works internally goes in `tech-hub/`.
-5. A brief common-issues list is optional in `how-to/` and `tech-hub/` pages. In `how-to/`, keep it to a few symptom → fix bullets without diagnostics.
-6. Leave OCS roles and permissions out of `how-to/` pages entirely. Access to external services (e.g. Slack workspace admin) can be included.
-7. Diagrams and flowcharts (e.g. mermaid) are useful on any page type to illustrate concepts or steps.
+Include where relevant:
+
+- High-level "why"/"what" explanation
+- Simple language
+- Explanation of why a feature is useful
+
+Must not include:
+
+- Jargon
+- API instructions — link to Tech Hub
+- Code examples — link to Tech Hub
+- UI steps — link to How-To
+
+Notes:
+
+- A page helps the reader understand or decide: what happens and why it matters to the chatbot builder. How it works internally goes in `tech-hub/`.
+- A page names a field or option only to say why it matters, with one sentence and a link. Lists of options or settings, such as template variables, field types or schemas, go in `how-to/` or `tech-hub/`.
+
+## How-To Guide (`how-to/`)
+
+Include where relevant:
+
+- Prerequisites
+- Numbered steps (imperative verbs)
+- Prose example use cases
+- UI details
+- Expected outcomes
+- Brief common-issues list
+
+Must not include:
+
+- Code snippets
+- In-depth troubleshooting/diagnostics — link to Tech Hub instead
+- Exhaustive edge cases — link to Tech Hub instead
+
+Notes:
+
+- New and rewritten pages use the headings `Prerequisites`, `Steps`, `Expected outcome` and `See also`. Other existing pages need no heading change.
+- A short list needed to complete a task can stay in `how-to/`; link to the full list in `tech-hub/`.
+- Put short reference lists a step needs under their own heading, collapsed with `???`, and link to the Tech Hub page for the full rules.
+- Split a step into numbered sub-steps when it names more than about three UI controls, and mark optional steps "Optional:".
+- The common-issues list is optional. Keep it to a few symptom → fix bullets without diagnostics.
+- Leave OCS roles and permissions out entirely. Access to external services (e.g. Slack workspace admin) can be included.
+
+## Tech Hub (`tech-hub/`)
+
+Include where relevant:
+
+- Code examples with expected output
+- API details and references
+- Reference lists, such as supported file types, limits and channel support
+- In-depth troubleshooting
+- Architecture/implementation detail
+- Brief common-issues list
+
+Must not include:
+
+- Content that a code change would make outdated
+- Repeating Concepts/How-To content — link to it instead
+
+Notes:
+
+- The common-issues list is optional.
+
+## Tutorial (`tutorials/`)
+
+Include where relevant:
+
+- Numbered steps (imperative verbs)
+- Simple real-world application
+- A single successful path. Steps marked "(optional)" and one skip-ahead for a step the reader may already have done are allowed.
+
+Must not include:
+
+- Advanced features. A setting the tutorial tells the reader to skip is an optional step, not an advanced feature.
+- Complex config
+- Code. Fenced example prompts are allowed.
+- API references
+- Common pitfalls
+
+Write a How-To Guide instead of including these.
+
+## Chat Widget (`chat_widget/`)
+
+Include where relevant:
+
+- Prerequisites
+- Widget configuration
+- Code examples
+- API references
+- Troubleshooting
+
+Must not include:
+
+- OCS end-user content that is not relevant to the widget
+
+## API Reference (`api/`)
+
+Include where relevant:
+
+- Generated output
+- A few written pages
+
+Must not include:
+
+- Hand edits to generated content in `api/<version>/`
+
+## All page types
+
+- Configuration done in the UI goes in `how-to/`; configuration that needs code or API calls goes in `tech-hub/`. Widget configuration goes in `chat_widget/`.
+- Example prompts are not code. Include them where they help the reader.
+- Diagrams and flowcharts (e.g. mermaid) are useful on any page type to illustrate concepts or steps.
