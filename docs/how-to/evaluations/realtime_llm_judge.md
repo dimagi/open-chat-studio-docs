@@ -16,7 +16,8 @@ For background, see [Evaluations](../../concepts/evaluations/index.md).
 ## Step 1: Create a session-level dataset
 
 The dataset holds the sessions that the evaluator scores.
-Each [dataset item](../../concepts/evaluations/dataset.md) is one complete session from your chatbot.
+Each [dataset item](../../concepts/evaluations/dataset.md) is a copy of one chatbot session's messages, made when the session is added to the dataset.
+Each session is added once, so messages sent after that are not included.
 
 Only session-level datasets support continuous auto-population from a live chatbot.
 You cannot change the evaluation level after creation, so choose **Session level** before saving.

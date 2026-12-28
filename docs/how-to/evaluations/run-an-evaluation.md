@@ -76,7 +76,7 @@ Click a row to see the details for that dataset item.
 
 ### Choose which columns to show
 
-By default, the table shows the message data that the run's evaluators use: **Dataset Input**, **Dataset Output**, **Generated Response**, or individual message context keys.
+By default, the table shows the dataset item fields that the run's evaluators use: **Dataset Input**, **Dataset Output**, **Generated Response**, or individual context keys.
 For LLM evaluators, OCS reads the variables in the prompt, such as `{input.*}`, `{output.*}`, `{generated_response}` and `{context.key}`.
 For Python evaluators, or when OCS cannot work out what an evaluator reads, the table shows **Dataset Input** and **Generated Response**.
 **Generated Response** appears in the menu only when an evaluator uses it or a row has a value for it.

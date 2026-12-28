@@ -53,8 +53,8 @@ For how session data maps to dataset fields, see [Cloning field mappings](../../
         - **All matching filters**: clone every session that matches your current filters.
           There is no limit on how many sessions this can match.
 
-    Every message in the chosen sessions is cloned.
-    To clone only the messages that match your filters, create the dataset first, then [add messages](#add-to-an-existing-dataset) with **Filtered messages only**.
+    Every message pair in the chosen sessions is cloned.
+    To clone only the message pairs that match your filters, create the dataset first, then [add messages](#add-to-an-existing-dataset) with **Filtered messages only**.
 
     While the clone runs, a progress bar shows how many sessions have been cloned.
 
