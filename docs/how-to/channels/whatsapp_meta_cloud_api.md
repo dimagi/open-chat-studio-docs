@@ -177,7 +177,7 @@ To configure the webhook:
     On a self-hosted instance, replace `https://openchatstudio.com` with your own domain.
     The path `/api/channels/meta/incoming_message` stays the same.
 
-### Test the channel
+#### Test the channel
 
 Once the webhook is verified and subscribed, the provider is ready.
 
