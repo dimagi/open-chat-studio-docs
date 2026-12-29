@@ -15,7 +15,9 @@ To tag a single message yourself, see [Create and Manage Tags](../manage_tags.md
 - A chatbot with an [LLM node](../../concepts/pipelines/nodes.md#llm-node), a [Render a Template node](../../concepts/pipelines/nodes.md#render-a-template-node) or a [Python node](../../concepts/pipelines/nodes.md#python-node).
 - A published [version](../../concepts/versioning.md) of the chatbot and a [channel](../../concepts/channels.md) to chat through, such as a [public link](../channels/deploy_public_link_channel.md#add-a-public-link).
 
-## How do I add a tag to a node's output?
+## Steps
+
+### Add a tag to a node's output
 
 The **Message Tag** field tags only the output of the node that has it.
 These steps use the LLM node.
@@ -31,7 +33,7 @@ The field works the same way on the Render a Template and Python nodes, so the s
 To tag only some of a Python node's messages, or to tag a session, use the node's code instead.
 See [Python node utility functions](../../tech-hub/python_node.md#utility-functions) for `add_message_tag` and `add_session_tag`.
 
-## How do I see the tag on the chatbot's reply?
+### See the tag on the chatbot's reply
 
 1. Open the chatbot through your channel and send a test message.
    For example: `I have had a cough for two weeks. Should I see someone?`

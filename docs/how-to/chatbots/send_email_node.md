@@ -11,13 +11,17 @@ The email is sent, and the pipeline continues as normal.
 - A pipeline with at least one node before the Send an Email node to provide input.
 - If you plan to address emails dynamically (e.g. to the participant's own address), first store the email address in [participant data](../../concepts/conversations/participant_data.md) or [session data](../../concepts/conversations/sessions.md#session-scope).
 
-## Add and configure the node
+## Steps
 
 1. Open your pipeline in the pipeline editor.
 2. Add a **Send an Email** node at the point in the flow where the email should be triggered.
 3. Connect it to the upstream node that provides the content you want to send.
 4. Fill in the **Subject**, **Recipient**, and optionally the **Body** fields (see below).
 5. Connect the node's output to the next step in your pipeline.
+
+## Expected outcome
+
+When the pipeline reaches the node, it sends the email and passes its input on unchanged, so the conversation continues as normal.
 
 ## Field reference
 

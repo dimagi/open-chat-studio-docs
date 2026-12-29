@@ -3,7 +3,9 @@
 Archive a chatbot to retire it without losing it.
 You can bring it back later.
 
-## Archive a chatbot
+## Steps
+
+### Archive a chatbot
 
 !!! warning
     Archiving deletes the chatbot's scheduled messages.
@@ -12,34 +14,32 @@ You can bring it back later.
 1. Open the chatbot and select the **Settings** tab.
 2. Click **Archive** and confirm.
 
-Archiving does the following:
-
-- It releases the chatbot's [channel](../../concepts/channels.md) identifiers, such as a Telegram bot token, so another chatbot can use them.
-- It archives the chatbot's [pipeline](../../concepts/pipelines/index.md), unless another live chatbot uses it or a [static trigger](../../concepts/events.md#static-events) starts it.
-- The pipeline builder of an archived chatbot opens read-only.
-
-## Un-archive a chatbot
-
-To bring the chatbot back:
+### Un-archive a chatbot
 
 1. On the chatbots list page, turn on **Show Archived**, then open the chatbot.
    The **Archived** badge appears on its page.
 2. Select the **Settings** tab and click **Un-archive**.
-3. Optionally, select **Also reconnect this chatbot's channels**.
+3. Optional: select **Also reconnect this chatbot's channels**.
    The checkbox is off by default.
 4. Confirm.
 
-The chatbot, all its [versions](../../concepts/versioning.md) and its pipeline are restored.
-Scheduled messages deleted at archive time are not restored.
+## Expected outcome
 
-When you reconnect channels, OCS skips any channel whose identifier another chatbot now uses, and names each skipped channel in a warning.
-It always skips Slack channels.
-To reconnect a skipped channel, free its identifier on the other chatbot if needed, then [add the channel again](../channels/deploy_to_different_channels.md).
+After you archive a chatbot:
+
+- Its [channel](../../concepts/channels.md) identifiers, such as a Telegram bot token, are released so another chatbot can use them.
+- Its [pipeline](../../concepts/pipelines/index.md) is archived, unless another live chatbot uses it or a [static trigger](../../concepts/events.md#static-events) starts it.
+- The pipeline builder of an archived chatbot opens read-only.
+
+After you un-archive a chatbot, the chatbot, all its [versions](../../concepts/versioning.md) and its pipeline are restored.
+Scheduled messages deleted at archive time are not restored.
 
 ## Common issues
 
-- **A channel is still disconnected after un-archiving.** [Add the channel again](../channels/deploy_to_different_channels.md).
-  If another chatbot uses its identifier, free it on that chatbot first.
+- **A channel is still disconnected after un-archiving.**
+  When you reconnect channels, OCS skips any channel whose identifier another chatbot now uses and names it in a warning.
+  It always skips Slack channels.
+  [Add the channel again](../channels/deploy_to_different_channels.md), after you free its identifier on the other chatbot if needed.
 
 ## See also
 

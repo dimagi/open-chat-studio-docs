@@ -11,15 +11,20 @@ The **Settings** tab is on the chatbot's page, next to **Sessions**, **Versions*
 - For voice replies, your team has a [speech provider](../../concepts/team/integrations/speech_providers.md) set up.
 - For tracing, your team has a [tracing provider](../../concepts/team/integrations/index.md) set up.
 
-## Edit the settings
+## Steps
 
 1. Open the chatbot.
 2. Select the **Settings** tab.
 3. Click **Edit**.
 4. Change the fields you need, then save.
+5. [Publish a new version](../../tutorials/versioning_steps.md) to apply the changes to the published chatbot.
 
-Settings changes apply to the [unreleased version](../../concepts/versioning.md#terminology).
-They reach participants on the published chatbot after you [publish a new version](../../tutorials/versioning_steps.md).
+The sections below cover each group of settings.
+
+## Expected outcome
+
+Participants on the published chatbot see your changes after you publish.
+Until then, the changes apply only to the [unreleased version](../../concepts/versioning.md#terminology).
 
 ## Set up voice replies
 
@@ -41,7 +46,7 @@ The chatbot sends a voice reply only when a synthetic voice is selected.
     - **Always**: every reply is sent as a voice message.
     - **Reciprocal**: the chatbot replies with voice only when the participant sends a voice note.
     - **Never**: every reply is sent as text.
-5. Optionally, clear **Echo transcript**, which is on by default.
+5. Optional: clear **Echo transcript**, which is on by default.
    When it is on, the chatbot sends the participant the text it transcribed from their voice note.
 6. Save, then publish a new version.
 
@@ -52,7 +57,7 @@ Follow these steps only if you also want to send traces to an external provider.
 
 1. Open the **Settings** tab and click **Edit**.
 2. Under **Tracing**, select a **Trace provider**.
-3. Optionally, set **Trace sample rate** to send only a share of conversation turns.
+3. Optional: set **Trace sample rate** to send only a share of conversation turns.
    Leave it blank to use the provider's rate.
 4. Save, then publish a new version.
 
