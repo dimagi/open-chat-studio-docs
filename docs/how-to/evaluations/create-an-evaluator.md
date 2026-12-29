@@ -33,8 +33,7 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
     Rate the helpfulness of this response on a scale of 1-5:
 
     User question: {input.content}
-    Reference answer: {output.content}
-    Generated answer: {generated_response}
+    Chatbot response: {output.content}
 
     Respond with the fields defined in the output schema.
     ```
