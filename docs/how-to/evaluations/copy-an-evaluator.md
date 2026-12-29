@@ -17,7 +17,7 @@ This reuses an archived configuration without changing the archived evaluator's 
 ## Expected outcome
 
 The copy is named `<name> (copy)`.
-It has the same [Evaluator type](../../concepts/evaluations/evaluators.md#evaluator-types), prompt, [output schema](../../concepts/evaluations/evaluators.md#output-schema), evaluation mode, provider, model, and [tag rules](../../concepts/evaluations/tag_rules.md) as the original.
+It has the same [Evaluator type](../../concepts/evaluations/evaluators.md#evaluator-types), prompt, [output schema](create-an-evaluator.md#output-schema-field-types), evaluation mode, provider, model, and [tag rules](../../concepts/evaluations/tag_rules.md) as the original.
 
 The copy starts active and is not used in any evaluation.
 Results and aggregates are not copied.

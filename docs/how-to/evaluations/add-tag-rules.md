@@ -12,7 +12,7 @@ A rule that tags every `no` session as `goal-not-met` lets your team find those 
 - An evaluation whose [dataset items](../../concepts/evaluations/dataset.md) come from [cloning sessions](../../concepts/evaluations/dataset.md#how-datasets-are-created), importing from an annotation queue, or auto-population.
   Dataset items created manually or from a CSV file are not tagged.
   See [Tag Rules](../../concepts/evaluations/tag_rules.md) for why.
-- An [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with at least one field in its [output schema](../../concepts/evaluations/evaluators.md#output-schema).
+- An [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with at least one field in its [output schema](create-an-evaluator.md#output-schema-field-types).
   Python evaluators do not support tag rules.
 
 ## Add a rule
