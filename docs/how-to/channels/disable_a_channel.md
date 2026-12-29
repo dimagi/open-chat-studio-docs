@@ -17,9 +17,8 @@ See [Disabling a channel][disabling-concept] for what this does and why you migh
 ## Expected outcome
 
 The chatbot's channel list highlights disabled channels.
-Participants who try to reach the channel see the results described next.
 
-## What happens when participants reach a disabled channel
+## What happens at each entry point
 
 What happens depends on where they try to reach the disabled channel:
 
