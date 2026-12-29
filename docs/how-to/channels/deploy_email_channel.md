@@ -16,12 +16,9 @@ See [Channels](../../concepts/channels.md) for how it compares with other channe
       Only one email channel per team can be set as the default.
 4. Click **Create**.
 
-See [Deploy your chatbot to different channels](deploy_to_different_channels.md) for the general steps to link a channel.
-
 ## Expected outcome
 
 The chatbot receives emails sent to the **Email address** and replies from the **From address**.
-The sections below explain how OCS routes inbound emails.
 
 ## How routing works
 
