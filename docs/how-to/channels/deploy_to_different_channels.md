@@ -8,6 +8,7 @@ See [Channels](../../concepts/channels.md) for what each channel offers.
 
 1. Navigate to the **Chatbot** you want to link to a channel.
 2. Click the :material-plus: (plus) icon and select the [channel][2] from the dropdown.
+   If the channel is not listed, see [Common issues](#common-issues).
 3. Complete the form and click **Create**.
 4. Follow the guide below to get the required information for your selected channel.
 
