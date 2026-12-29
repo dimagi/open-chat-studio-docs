@@ -69,7 +69,7 @@ Include where relevant:
 
 Must not include:
 
-- Content that a code change would make outdated, such as "currently", "not yet" and version-specific claims
+- Time-relative wording that goes stale when the code changes, such as "currently", "not yet" and "new in". State the behavior as a fact instead.
 - Repeating Concepts/How-To content — link to it instead
 
 ## Tutorial (`tutorials/`)
@@ -79,7 +79,7 @@ Include where relevant:
 - Numbered steps (imperative verbs)
 - Simple real-world application
 - A screenshot where the reader must find a control for the first time, and one of the expected result. Keep them few.
-- A single successful path. Steps marked "(optional)" and one skip-ahead for a step the reader may already have done are allowed.
+- A single successful path. Steps marked "Optional:" and one skip-ahead for a step the reader may already have done are allowed.
 
 Must not include:
 
@@ -109,10 +109,11 @@ Must not include:
 
 - Tutorial: the reader is new, follows one fixed scenario and ends with something they built. The page is named for the thing built, such as "Create your first chatbot".
 - How-To: the reader knows what they want and makes choices to reach their goal. The page is named for the task, such as "Configure an LLM Router".
-- If the steps of a page have options, branches or links to other pages for choices, it is a How-To. Links to How-To pages under "Next steps" are fine.
+- If the steps of a page have options, branches or links to other pages for choices, it is a How-To. Optional steps and one skip-ahead in a tutorial do not count as branches. Links to How-To pages under "Next steps" are fine.
 
 ## All page types
 
 - Configuration done in the UI goes in `how-to/`; configuration that needs code or API calls goes in `tech-hub/`. Widget configuration goes in `chat_widget/`.
 - Example prompts are not code. Include them where they help the reader.
 - Diagrams and flowcharts (e.g. mermaid) are useful to illustrate concepts or steps.
+- Never hand-edit `docs/api/<version>/` or the version list in `docs/api/index.md`; the `update-api-docs` workflow generates them.
