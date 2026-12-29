@@ -9,7 +9,7 @@ This guide shows you how to set up the outputs and the router's prompt.
 
 - A pipeline with an [LLM Router node](../../concepts/pipelines/router_nodes.md#llm-router-node) and the nodes it routes to, which can be of any type.
 
-## Configure the router
+## Steps
 
 These steps use the **Standard** prompt mode, where OCS generates the router's prompt for you.
 To write the whole prompt yourself, see [Choose a prompt mode](#choose-a-prompt-mode).
@@ -21,16 +21,22 @@ To write the whole prompt yourself, see [Choose a prompt mode](#choose-a-prompt-
 3. Check that **Prompt Mode** is **Standard**.
    New routers already use it, but existing routers open in **Custom (Advanced)**.
    Before you change an existing router, see [Switch an existing router to Standard](../faq.md#how-do-i-switch-an-existing-llm-router-to-the-standard-prompt-mode).
-4. Under **Outputs**, enter an **output keyword** for each downstream path, such as `HIV`, `TB` and `GENERAL`.
-   Under each keyword, describe when the router should choose it, for example "The participant asks about tuberculosis symptoms or treatment".
-   - Keywords are stored in uppercase and must be unique within the node.
-   - The model relies on these descriptions, so make each one clearly different from the others.
+4. Add the outputs:
+   1. Under **Outputs**, enter an **output keyword** for each downstream path, such as `HIV`, `TB` and `GENERAL`.
+      Keywords are stored in uppercase and must be unique within the node.
+   2. Under each keyword, describe when the router should choose it, for example "The participant asks about tuberculosis symptoms or treatment".
+      The model relies on these descriptions, so make each one clearly different from the others.
 5. Select the star next to the [Default Output](index.md#the-default-output), such as `GENERAL`.
    The router uses it when it cannot decide, or when the model returns no valid route.
-6. Optionally, add instructions in **Additional Context**, such as "A cough that lasts more than two weeks counts as `TB`".
+6. Optional: add instructions in **Additional Context**, such as "A cough that lasts more than two weeks counts as `TB`".
    Then select **Preview generated prompt** and check that the prompt says what you expect.
 7. Connect each output to its downstream node, then test each path with sample messages.
-   To record which route each message took, turn on [**Tag Output Message**](tag_router_routes.md).
+8. Optional: to record which route each message took, turn on [**Tag Output Message**](tag_router_routes.md).
+
+## Expected outcome
+
+Each test message follows the route whose description fits it.
+A message that fits no route, or fits several, follows the Default Output.
 
 ## Choose a model
 
