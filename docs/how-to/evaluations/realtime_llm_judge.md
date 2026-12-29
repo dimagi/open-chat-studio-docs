@@ -11,29 +11,30 @@ For background, see [Evaluations](../../concepts/evaluations/index.md).
 
 ## Prerequisites
 
-- A chatbot with at least one active session.
+- A chatbot whose sessions you want to evaluate.
 
-## Step 1: Create a session-level dataset
+## Steps
 
-The dataset holds the sessions that the evaluator scores.
-Each [dataset item](../../concepts/evaluations/dataset.md) is a copy of one chatbot session's messages, made when the session is added to the dataset.
-Each session is added once, so messages sent after that are not included.
+### Step 1: Create a session-level dataset
 
-Only session-level datasets support continuous auto-population from a live chatbot.
-You cannot change the evaluation level after creation, so choose **Session level** before saving.
+A real-time judge needs continuous auto-population, which only session-level datasets support.
+Create a dataset with the **Session level** evaluation level.
+You cannot change the level after creation.
 See [Create a dataset](create-a-dataset.md) for the steps.
 
-## Step 2: Add an auto-population rule
+### Step 2: Add an auto-population rule
 
 Add an auto-population rule to tell OCS which chatbot sessions to add to the dataset.
-See [Auto-Population Rules](../../tech-hub/evaluations/auto_population.md) for details.
 
-Each rule requires:
-
-- **Source chatbot**: the chatbot whose sessions are considered for ingestion.
-- **Filter criteria**: standard session filters, such as tags, participant, channel and date range, that narrow which sessions are picked up.
+1. Open the dataset from **Evaluations** > **Datasets**.
+2. In the **Auto-population rules** section, click **Add rule**.
+3. Select the source chatbot, whose sessions are considered for ingestion.
+4. Optional: in **Filter**, add standard session filters, such as tags, participant, channel and date range, to narrow which sessions are picked up.
+   With no filter, every session from the source chatbot is ingested.
+5. Leave the rule enabled, then click **Create rule**.
 
 A dataset can have several rules, for example to combine sessions from multiple chatbots.
+See [Auto-Population Rules](../../tech-hub/evaluations/auto_population.md) for the full rules.
 
 !!! note
     A rule ingests only sessions created **after the rule was created**.
@@ -41,14 +42,14 @@ A dataset can have several rules, for example to combine sessions from multiple 
 
 For how ingestion works once the rule is active, see [Auto-Population Rules](../../tech-hub/evaluations/auto_population.md#how-ingestion-works).
 
-## Step 3: Create a session-level LLM evaluator
+### Step 3: Create a session-level LLM evaluator
 
 [Create an LLM evaluator](create-an-evaluator.md) and set its **Evaluation mode** to **Session**, to match the dataset from Step 1.
 
 Session-level prompts use `{full_history}` for the conversation.
 See [Template variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables) (**Session level** tab) for the full list.
 
-**Example prompt:**
+#### Example prompt
 
 ```text
 You are evaluating a support chatbot conversation. Review the session below and assess:
@@ -61,7 +62,7 @@ Session transcript:
 Respond with the fields defined in the output schema.
 ```
 
-**Example output schema:**
+#### Example output schema
 
 | Column name | Type | Notes |
 |---|---|---|
@@ -71,10 +72,10 @@ Respond with the fields defined in the output schema.
 Define output schema fields that match what the prompt asks for.
 See [Output schema field types](create-an-evaluator.md#output-schema-field-types) for the field types.
 
-## Step 4 (optional): Add tag rules to flag results automatically
+### Step 4: Add tag rules to flag results automatically
 
-[Tag rules](../../concepts/evaluations/tag_rules.md) apply a tag to a session automatically when an evaluator output field meets a condition.
-Use them to find the sessions you need to review without checking every dataset item.
+Optional: use [tag rules](../../concepts/evaluations/tag_rules.md), which apply a tag to a session automatically when an evaluator output field meets a condition.
+Use them to find the sessions you need to review without checking every [dataset item](../../concepts/evaluations/dataset.md).
 Add them in the **Tag Rules** section of the evaluator form.
 See [Add tag rules](add-tag-rules.md) for the steps and the [condition types](add-tag-rules.md#conditions-by-field-type).
 
@@ -88,17 +89,15 @@ Example rules using the output schema from Step 3:
 With these rules, sessions where the goal was not met, or where quality scored 1 or 2, are tagged after each evaluation run.
 [Filter the **All Sessions** screen by tag](../sessions/find_sessions_by_tag.md) to follow up on them first.
 
-## Step 5: Create an evaluation with auto-run turned on
+### Step 5: Create an evaluation with auto-run turned on
 
-1. Under **Evaluations**, click **Add new**.
-   See [Create an evaluation](run-an-evaluation.md#create-an-evaluation) for the full form.
-2. Select the dataset from Step 1 as the **Dataset**.
-3. Select the LLM evaluator from Step 3 under **Evaluators**.
-4. Check **Auto-run when new rows are auto-populated**.
-   This makes the judging automatic.
-5. Click **Create**.
+[Create an evaluation](run-an-evaluation.md#create-an-evaluation) with these choices:
 
-**What happens after auto-run is turned on:**
+- **Dataset**: the dataset from Step 1.
+- **Evaluators**: the LLM evaluator from Step 3.
+- **Auto-run when new rows are auto-populated**: checked. This makes the judging automatic.
+
+#### What happens after auto-run is turned on
 
 Each time the auto-population rule (Step 2) adds new sessions to the dataset, the evaluation runs automatically on just those dataset items.
 These are **delta runs**, and they appear alongside full runs in the runs list.
@@ -110,9 +109,10 @@ See [Automatic delta evaluation runs](../../tech-hub/evaluations/auto_population
     This adds to your team's total cost and usage over time, but OCS does not attribute it to the source chatbot or its participants.
     See [Evaluation cost and usage](../../concepts/evaluations/evaluators.md#llm-evaluator) for details.
 
-## Verifying it works
+## Expected outcome
 
-After setup, confirm the pipeline is running end to end:
+After setup, the pipeline runs end to end.
+To confirm:
 
 1. **New sessions appear in the dataset.** When a new session matches the rule's filter, the dataset item count increases within the [polling interval](../../tech-hub/evaluations/auto_population.md#how-ingestion-works).
 2. **Delta runs appear in the run table.** Each ingestion cycle that adds sessions produces a delta run.

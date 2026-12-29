@@ -22,25 +22,28 @@ flowchart LR
   See [Create a dataset](create-a-dataset.md).
 - At least one evaluator whose **[Evaluation mode](../../concepts/evaluations/evaluators.md)** matches the dataset's **[Evaluation level](../../concepts/evaluations/dataset.md#evaluation-levels)**.
 
-## Create an evaluation
+## Steps
 
-Under **Evaluations**, click **Add new** and choose:
+### Create an evaluation
 
-- The **Dataset** and the **Evaluators** to run.
-  Evaluators whose mode does not match the dataset's level are hidden from the list.
-  Until you select a dataset, only Message-mode evaluators are shown.
-- Optional: **Run generation step before evaluation**, with a **Chatbot** and **Chatbot version**.
-  This scores a response your chatbot generates, instead of the one stored in the dataset item.
-  Generation is available for message-level datasets only.
-- Optional: **Auto-run when new rows are auto-populated**.
-  See [Set up a real-time LLM-as-a-judge](realtime_llm_judge.md) for how this works and what it costs.
+1. Under **Evaluations**, click **Add new**.
+2. Select the **Dataset**.
+3. Select the **Evaluators** to run.
+   Evaluators whose mode does not match the dataset's level are hidden from the list.
+   Until you select a dataset, only Message-mode evaluators are shown.
+4. Optional: check **Run generation step before evaluation**, then select a **Chatbot** and **Chatbot version**.
+   This scores a response your chatbot generates, instead of the one stored in the dataset item.
+   Generation is available for message-level datasets only.
+5. Optional: check **Auto-run when new rows are auto-populated**.
+   See [Set up a real-time LLM-as-a-judge](realtime_llm_judge.md) for how this works and what it costs.
+6. Click **Create**.
 
 Use **Edit** on the evaluation to change these later.
 
-## Preview the evaluation
+### Preview the evaluation
 
-A preview scores a sample of 10 dataset items.
-Use it to check your evaluator prompts and output fields before you pay for a full run.
+A preview scores 10 dataset items from the dataset.
+Use it to check your evaluator prompts and output fields before you run the whole dataset, which makes LLM calls.
 
 1. Open the evaluation from the **Evaluations** list.
 2. Click **Preview**.
@@ -49,7 +52,7 @@ Use it to check your evaluator prompts and output fields before you pay for a fu
 
 Previews are deleted after one day.
 
-## Run the evaluation
+### Run the evaluation
 
 1. Open the evaluation from the **Evaluations** list.
 2. Click **Run Evaluation**.
@@ -58,6 +61,11 @@ The run page opens and shows the run status: **Pending**, **Processing**, **Comp
 
 A manual run scores the whole dataset.
 The runs list also shows [delta runs](../../tech-hub/evaluations/auto_population.md#automatic-delta-evaluation-runs), which start automatically and score only new dataset items.
+
+## Expected outcome
+
+After you create the evaluation, you return to the **Evaluations** list, where the evaluation now appears.
+After a run completes, the run page shows its results and aggregate scores. See [Read the results](#read-the-results).
 
 ## Read the results
 
@@ -77,9 +85,8 @@ Click a row to see the details for that dataset item.
 ### Choose which columns to show
 
 By default, the table shows the dataset item fields that the run's evaluators use: **Dataset Input**, **Dataset Output**, **Generated Response**, or individual context keys.
-For LLM evaluators, OCS reads the variables in the prompt, such as `{input.*}`, `{output.*}`, `{generated_response}` and `{context.key}`.
-For Python evaluators, or when OCS cannot work out what an evaluator reads, the table shows **Dataset Input** and **Generated Response**.
-**Generated Response** appears in the menu only when an evaluator uses it or a row has a value for it.
+For LLM evaluators, OCS reads these from the variables in the prompt.
+For Python evaluators, the table shows **Dataset Input** and **Generated Response**.
 
 For session evaluations, the **Preview** column (the session history) is hidden by default because it holds a lot of text.
 The **Links** column is shown by default.
@@ -106,10 +113,7 @@ OCS prepares large files in the background and shows a download link when they a
 The downloaded file has an **Applied Tags** column, which lists the tags that [tag rules](add-tag-rules.md) applied to each dataset item.
 The run page does not show tags.
 
-In the CSV, cells that start with `=`, `+`, `-`, `@`, a tab, or a carriage return get a leading apostrophe.
-This makes spreadsheet applications show them as text.
-Uploading the file again removes the apostrophe.
-See [Formula characters in exports and uploads](../../tech-hub/evaluations/dataset-structure.md#formula-characters-in-exports-and-uploads).
+For how cells that start with formula characters are handled, see [Formula characters in exports and uploads](../../tech-hub/evaluations/dataset-structure.md#formula-characters-in-exports-and-uploads).
 
 ## Correct results
 
