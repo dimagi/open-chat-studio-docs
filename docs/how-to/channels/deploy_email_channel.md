@@ -4,6 +4,11 @@ The email channel lets participants interact with your chatbot by sending and re
 Use it when participants prefer email, or need to send files such as documents.
 See [Channels](../../concepts/channels.md) for how it compares with other channels.
 
+## Prerequisites
+
+- The email messaging feature flag is turned on for your team.
+  See [Feature Flags](../../concepts/team/feature_flags.md).
+
 ## Steps
 
 1. Navigate to the **Chatbot** you want to link to email.
