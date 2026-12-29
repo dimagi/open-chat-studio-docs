@@ -11,6 +11,19 @@ You need:
 - To complete the Slack OAuth and app installation flow
 - To configure the messaging provider in Open Chat Studio (see [Configure a messaging provider][6])
 
+## Steps
+
+1. Navigate to the **Chatbot** you want to link to Slack.
+2. Click the :material-plus: (plus) icon and select **Slack** from the dropdown.
+3. Choose how the chatbot responds to Slack messages, as described in [Configuration options](#configuration-options).
+4. Click **Create**.
+
+## Expected outcome
+
+Once the channel is linked, participants mention the chatbot in Slack messages.
+Your Slack app configuration sets the mention name.
+For example, on the Dimagi hosted instance, participants use `@Dimagi Bots`.
+
 ## Configuration options
 
 You can configure three ways for your chatbot to respond to Slack messages.
@@ -30,12 +43,6 @@ OCS checks them in this order of priority:
 ### 3. Respond to messages from all channels (lowest priority)
 - The chatbot responds to any message on any channel that matches neither of the previous two options.
 - Only one chatbot per Slack workspace can be configured with this option.
-
-## Chatbot interaction
-
-Once the channel is linked, participants mention the chatbot in Slack messages.
-Your Slack app configuration sets the mention name.
-For example, on the Dimagi hosted instance, participants use `@Dimagi Bots`.
 
 ## See also
 

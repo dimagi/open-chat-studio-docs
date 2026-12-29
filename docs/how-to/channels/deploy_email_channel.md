@@ -4,25 +4,32 @@ The email channel lets participants interact with your chatbot by sending and re
 Use it when participants prefer email, or need to send files such as documents.
 See [Channels](../../concepts/channels.md) for how it compares with other channels.
 
-## Configuration
+## Steps
 
-When creating an email channel, the form has the following fields:
+1. Navigate to the **Chatbot** you want to link to email.
+2. Click the :material-plus: (plus) icon and select **Email** from the dropdown.
+3. Fill in the form:
+    - **Email address**: The inbound address that participants send messages to.
+      Incoming emails addressed to this value are routed to this chatbot.
+    - **From address**: The address that appears in the "From" field of outgoing replies.
+    - **Default channel**: When enabled, this channel receives inbound emails that match no other email address configured in your team.
+      Only one email channel per team can be set as the default.
+4. Click **Create**.
 
-- **Email address**: The inbound address that participants send messages to.
-  Incoming emails addressed to this value are routed to this chatbot.
-- **From address**: The address that appears in the "From" field of outgoing replies.
-- **Default channel**: When enabled, this channel receives inbound emails that match no other email address configured in your team.
+See [Deploy your chatbot to different channels](deploy_to_different_channels.md) for the general steps to link a channel.
 
-!!! info "Note"
-    Only one email channel per team can be set as the default.
+## Expected outcome
+
+The chatbot receives emails sent to the **Email address** and replies from the **From address**.
+The sections below explain how OCS routes inbound emails.
 
 ## How routing works
 
 Inbound emails are matched to the correct chatbot in this order:
 
 1. **In-Reply-To header**: if the email replies to a message the chatbot sent, it goes to the same channel and continues that conversation thread.
-2. **To address** - If no prior thread is found, the recipient address is matched against configured email channels.
-3. **Default channel** - If no address match is found, the email is delivered to the team's default email channel (if one is configured).
+2. **To address**: if no prior thread is found, the recipient address is matched against configured email channels.
+3. **Default channel**: if no address match is found, the email is delivered to the team's default email channel (if one is configured).
 
 ## Thread continuity
 

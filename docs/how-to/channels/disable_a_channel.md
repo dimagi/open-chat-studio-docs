@@ -4,19 +4,22 @@ Instead of deleting a channel, you can pause it with the **Enabled** toggle in t
 This keeps the channel's settings in place so you can turn it back on later.
 See [Disabling a channel][disabling-concept] for what this does and why you might use it.
 
-To disable a channel:
+## Steps
 
 1. Navigate to the **Chatbot** the channel is linked to.
 2. Open the channel from the list and switch off **Enabled**.
-3. Optionally, enter a **Disabled message**.
+3. Optional: enter a **Disabled message**.
    This static reply goes to any participant who messages the channel, or tries to start a chat on it, while it is off.
    The field appears once **Enabled** is switched off.
    Leave it blank to keep the channel silent.
 4. Click **Save**.
 
-The chatbot's channel list highlights disabled channels.
+## Expected outcome
 
-## What participants and admins see
+The chatbot's channel list highlights disabled channels.
+Participants who try to reach the channel see the results described next.
+
+## What happens when participants reach a disabled channel
 
 What happens depends on where they try to reach the disabled channel:
 

@@ -4,17 +4,16 @@ A channel is the platform where participants chat with your chatbot, such as Tel
 Link a channel so participants can reach the chatbot where they already are.
 See [Channels](../../concepts/channels.md) for what each channel offers.
 
-To link a channel to your chatbot:
+## Steps
 
 1. Navigate to the **Chatbot** you want to link to a channel.
 2. Click the :material-plus: (plus) icon and select the [channel][2] from the dropdown.
 3. Complete the form and click **Create**.
 4. Follow the guide below to get the required information for your selected channel.
 
-!!! info "The channel you want is not shown in the dropdown"
+## Expected outcome
 
-    You may need to [configure a messaging provider][6] for the platform before you can select it from the dropdown.
-    Not all channels require a messaging provider.
+The channel is linked to your chatbot and appears in its channel list.
 
 ## Supported channels
 
@@ -150,6 +149,12 @@ See the [Email channel guide](deploy_email_channel.md) for full setup and config
 
 Every chatbot is also reachable through the OCS [APIs][api].
 Use them to integrate with third-party systems or build custom front ends.
+
+## Common issues
+
+- **The channel you want is not shown in the dropdown.**
+  You may need to [configure a messaging provider][6] for the platform before you can select it from the dropdown.
+  Not all channels require a messaging provider.
 
 ## See also
 
