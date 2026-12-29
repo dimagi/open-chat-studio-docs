@@ -16,7 +16,7 @@ The export covers every item's submitted annotations. Flagged items are always i
 Each exported item carries these fields:
 
 - `item_id`: ID of the annotation item.
-- `item_type`: Type of the item, either `session` or `message`.
+- `item_type`: Type of the item. OCS creates only `session` items; the format also allows `message`.
 - `session_id`: External UUID of the item's session.
 - `flagged`: Whether the item is flagged.
 - `flags`: List of flag entries recorded on the item (empty when not flagged). Each entry has `user`, `user_id`, `reason` (an empty string when none was given) and `timestamp`. See [Flag an item](../../how-to/annotations/annotate-items.md#flag-an-item).
