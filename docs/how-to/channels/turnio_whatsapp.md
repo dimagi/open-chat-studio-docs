@@ -44,9 +44,10 @@ Turn.io does not configure webhooks automatically, so do this step by hand.
     Copy it from that chatbot's channel in OCS.
     Do not type it out or reuse one from another chatbot.
 
+Your WhatsApp channel now works.
 The next step is optional and adds signature verification.
 
-### 4. Optional: Secure the webhook with a signing secret
+### 4. Optional: secure the webhook with a signing secret
 
 By default, OCS accepts any request sent to a Turn.io webhook URL without checking its source.
 A signing secret lets OCS verify that inbound requests came from Turn.io.
@@ -83,7 +84,6 @@ To turn verification off, clear the **Webhook HMAC Secret** field and save.
 ## Expected outcome
 
 Your WhatsApp channel works: participants' messages reach the chatbot and it replies.
-If you set a signing secret, OCS rejects requests with a missing or mismatched signature.
 
 ## Common issues
 
