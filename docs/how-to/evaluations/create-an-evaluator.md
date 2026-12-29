@@ -26,6 +26,7 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
    The default is 0.7, and lower values make the output less random.
 8. Write the prompt in the **Prompt** field.
    Insert [template variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables) in curly braces.
+   The prompt must include at least one variable.
    For example:
 
     ```text
@@ -35,7 +36,7 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
     Reference answer: {output.content}
     Generated answer: {generated_response}
 
-    Return only structured field values that exactly match the evaluator output schema.
+    Respond with the fields defined in the output schema.
     ```
 
 9. Define the output schema under **Output Schema**:
@@ -44,6 +45,7 @@ To score with your own code, see [Python Evaluator](../../tech-hub/evaluations/p
     3. Select a [**Type**](#output-schema-field-types), such as **Integer**.
     4. Enter a **Description** that tells the LLM how to fill in the field.
     5. Under **Constraints**, set **Minimum** to 1 and **Maximum** to 5.
+    6. Optional: select **Use in aggregations** to include the field in the run's aggregate results.
 10. Click **Create**.
 
 ## Expected outcome
@@ -59,7 +61,7 @@ Expand **Example output schema** for a sample.
 ???+ info "Field types"
     Each field has one of these types:
 
-    - **Text**: free-form text. **Constraints** set a minimum and maximum length and an optional regex pattern.
+    - **Text**: free-form text. **Constraints** set **Min length**, **Max length** and an optional **Pattern (regex)**.
     - **Integer**: whole numbers, such as counts or ratings. **Constraints** set a minimum and maximum.
     - **Float**: decimal numbers, such as confidence scores. **Constraints** set a minimum and maximum.
     - **Choice**: one value from a list. Add the allowed values under **Choices**.
@@ -67,6 +69,8 @@ Expand **Example output schema** for a sample.
       Under **Labels**, set the **True label** and **False label**, such as **Correct** and **Incorrect**.
       The defaults are **True** and **False**.
       Run results show the share of dataset items that scored 1.
+
+    **Use in aggregations** is selected by default for every type except **Text**.
 
     For how OCS validates the output against these types, see [Output validation](../../tech-hub/evaluations/evaluator-reference.md#output-validation).
 

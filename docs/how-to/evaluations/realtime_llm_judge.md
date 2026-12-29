@@ -42,7 +42,7 @@ For how ingestion works once the rule is active, see [Auto-Population Rules](../
 
 ## Step 3: Create a session-level LLM evaluator
 
-Create an LLM evaluator and set its **Evaluation mode** to **Session**, to match the dataset from Step 1.
+[Create an LLM evaluator](create-an-evaluator.md) and set its **Evaluation mode** to **Session**, to match the dataset from Step 1.
 
 Session-level prompts use `{full_history}` for the conversation.
 See [Template variables](../../tech-hub/evaluations/evaluator-reference.md#template-variables) (**Session level** tab) for the full list.
