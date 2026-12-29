@@ -49,7 +49,7 @@ Must not include:
 
 Notes:
 
-- New and rewritten pages use the headings `Prerequisites`, `Steps`, `Expected outcome` and `See also`. Other existing pages need no heading change.
+- New and rewritten pages use the headings `Prerequisites`, `Steps` and `Expected outcome`, then any topic sections, then `Common issues` and `See also` last. Leave out a heading that has no content. Other existing pages need no heading change.
 - A short list needed to complete a task can stay in `how-to/`; link to the full list in `tech-hub/`.
 - Put short reference lists a step needs under their own heading, collapsed with `???`, and link to the Tech Hub page for the full rules.
 - Split a step into numbered sub-steps when it names more than about three UI controls, and mark optional steps "Optional:".
@@ -83,8 +83,7 @@ Include where relevant:
 
 Must not include:
 
-- Advanced features, meaning anything the tutorial's end result does not need. A setting the tutorial tells the reader to skip is an optional step, not an advanced feature.
-- Complex config
+- Advanced features or complex config. Optional steps are allowed if each is a single simple UI setting.
 - Code. Fenced example prompts are allowed.
 - API references
 - Common pitfalls
@@ -105,6 +104,17 @@ Must not include:
 
 - OCS end-user content that is not relevant to the widget
 
+## API Reference (`api/`)
+
+Include where relevant:
+
+- Generated reference
+- A few written guides
+
+Must not include:
+
+- Hand edits to `docs/api/<version>/` or the version list in `docs/api/index.md`; the `update-api-docs` workflow generates them
+
 ## Tutorial or How-To?
 
 - Tutorial: the reader is new, follows one fixed scenario and ends with something they built. The page is named for the thing built, such as "Create your first chatbot".
@@ -116,4 +126,3 @@ Must not include:
 - Configuration done in the UI goes in `how-to/`; configuration that needs code or API calls goes in `tech-hub/`. Widget configuration goes in `chat_widget/`.
 - Example prompts are not code. Include them where they help the reader.
 - Diagrams and flowcharts (e.g. mermaid) are useful to illustrate concepts or steps.
-- Never hand-edit `docs/api/<version>/` or the version list in `docs/api/index.md`; the `update-api-docs` workflow generates them.
