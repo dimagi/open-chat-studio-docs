@@ -89,3 +89,5 @@ Expand **Example output schema** for a sample.
 - [Evaluator Reference](../../tech-hub/evaluations/evaluator-reference.md#template-variables): the full list of template variables.
 - [Run an Evaluation](run-an-evaluation.md): use the evaluator to score a dataset.
 - [Copy an Evaluator](copy-an-evaluator.md): start from an existing evaluator.
+- [Add Tag Rules](add-tag-rules.md): tag results based on the evaluator's output fields.
+- [Evaluator Spans](../../tech-hub/evaluations/spans.md): judge one node, tool call or LLM call instead of the whole reply.
