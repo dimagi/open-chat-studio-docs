@@ -9,19 +9,23 @@ Filtering by `billing` lists every session that included a billing reply, so you
 
 - A chatbot with tagged sessions or messages.
 
-## Filter the sessions by tag
+## Steps
+
+### Filter the sessions by tag
 
 1. Select **All Sessions** in the left menu.
 2. Use the **Tags** filter to select the tag, for example `billing`.
 
-The list shows sessions that carry the tag on the session itself or on any of its messages.
-The **Tags** column shows session tags only, so a session found through a message tag can show no tag.
-
-## Find the tagged message
+### Find the tagged message
 
 1. Click the **Session Details** button in the session's row.
 2. Find the tag beside the message's timestamp.
    Session tags appear in the **Tags** tile at the top instead.
+
+## Expected outcome
+
+The list shows sessions that carry the tag on the session itself or on any of its messages.
+The **Tags** column shows session tags only, so a session found through a message tag can show no tag.
 
 ## See also
 

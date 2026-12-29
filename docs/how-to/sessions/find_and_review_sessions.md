@@ -12,13 +12,15 @@ To download sessions as a CSV file, see [Export Chat Sessions](export_chat_sessi
 
 - A chatbot with at least one session.
 
-## Open a session transcript
+## Steps
 
 1. Select **All Sessions** in the left menu.
 2. Filter the list to the sessions you want.
    You can add filter rows by hand or describe the sessions in plain English.
 3. Click the **Session Details** button in the session's row.
    Hold **Ctrl** while clicking to open the transcript in a new tab.
+
+## Expected outcome
 
 The **Session Transcript** opens with the session's messages, its [tags](../../concepts/conversations/tags.md) and the tags on each message.
 

@@ -10,7 +10,7 @@ For example, export last month's sessions to review the conversation details in 
 
 - A chatbot with at least one session.
 
-## Export the sessions
+## Steps
 
 1. Open the chatbot and select the **Sessions** tab.
 2. Optional: filter the list.
@@ -23,6 +23,12 @@ For example, export last month's sessions to review the conversation details in 
 6. When the progress bar finishes, click **Download export**.
 7. Extract the downloaded `.csv.gz` file to get the CSV file.
 
+!!! note "No export on the All Sessions screen"
+    The **All Sessions** screen has no export.
+    To export sessions from several chatbots, export each chatbot separately.
+
+## Expected outcome
+
 The CSV file has one row per message.
 Rows are in the order the messages were sent, so messages from different sessions are mixed together.
 To read one conversation at a time, sort by **Session ID** and then by **Message Date**.
@@ -34,10 +40,6 @@ The **Message Type** column shows who sent each message:
 A session created through the API can also have `system` messages, if the request to create it included them.
 
 Session columns, such as **Session Tags**, repeat on every row of the session.
-
-!!! note "No export on the All Sessions screen"
-    The **All Sessions** screen has no export.
-    To export sessions from several chatbots, export each chatbot separately.
 
 ## Columns that need explanation
 
