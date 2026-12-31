@@ -28,10 +28,10 @@ Add an auto-population rule to tell OCS which chatbot sessions to add to the dat
 
 1. Open the dataset from **Evaluations** > **Datasets**.
 2. In the **Auto-population rules** section, click **Add rule**.
-3. Select the source chatbot, whose sessions are considered for ingestion.
+3. In **Source experiment**, select the chatbot whose sessions are considered for ingestion.
 4. Optional: in **Filter**, add standard session filters, such as tags, participant, channel and date range, to narrow which sessions are picked up.
    With no filter, every session from the source chatbot is ingested.
-5. Leave the rule enabled, then click **Create rule**.
+5. Leave **Is enabled** selected, then click **Create rule**.
 
 A dataset can have several rules, for example to combine sessions from multiple chatbots.
 See [Auto-Population Rules](../../tech-hub/evaluations/auto_population.md) for the full rules.
