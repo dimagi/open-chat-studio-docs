@@ -12,6 +12,7 @@ For background, see [Evaluations](../../concepts/evaluations/index.md).
 ## Prerequisites
 
 - A chatbot whose sessions you want to evaluate.
+- At least one session with that chatbot, created after you add the rule in Step 2, before you reach Step 5. An evaluation needs a dataset with at least one [dataset item](../../concepts/evaluations/dataset.md).
 
 ## Steps
 
@@ -28,9 +29,9 @@ Add an auto-population rule to tell OCS which chatbot sessions to add to the dat
 
 1. Open the dataset from **Evaluations** > **Datasets**.
 2. In the **Auto-population rules** section, click **Add rule**.
-3. In **Source experiment**, select the chatbot whose sessions are considered for ingestion.
+3. In **Source experiment**, select the chatbot (the label uses the older term "experiment") whose sessions are considered for ingestion.
 4. Optional: in **Filter**, add standard session filters, such as tags, participant, channel and date range, to narrow which sessions are picked up.
-   With no filter, every session from the source chatbot is ingested.
+   With no filter, every new session from the source chatbot within the lookback window is ingested.
 5. Leave **Is enabled** selected, then click **Create rule**.
 
 A dataset can have several rules, for example to combine sessions from multiple chatbots.
@@ -72,9 +73,9 @@ Respond with the fields defined in the output schema.
 Define output schema fields that match what the prompt asks for.
 See [Output schema field types](create-an-evaluator.md#output-schema-field-types) for the field types.
 
-### Step 4: Add tag rules to flag results automatically
+### Step 4 (optional): Add tag rules to flag results automatically
 
-Optional: use [tag rules](../../concepts/evaluations/tag_rules.md), which apply a tag to a session automatically when an evaluator output field meets a condition.
+Use [tag rules](../../concepts/evaluations/tag_rules.md), which apply a tag to a session automatically when an evaluator output field meets a condition.
 Use them to find the sessions you need to review without checking every [dataset item](../../concepts/evaluations/dataset.md).
 Add them in the **Tag Rules** section of the evaluator form.
 See [Add tag rules](add-tag-rules.md) for the steps and the [condition types](add-tag-rules.md#conditions-by-field-type).
