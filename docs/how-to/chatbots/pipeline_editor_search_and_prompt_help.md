@@ -63,7 +63,7 @@ If the assistant cannot produce a valid revision, it returns the original prompt
 
 - **Find in pipeline**: the editor selects the node, brings it into view, opens its editor, and briefly highlights the matching field.
 - **Tool names**: the name is inserted as plain text, so the prompt refers to the tool exactly as the model sees it.
-- **Prompt help**: the revised prompt is shown as a diff with short notes, and you choose **Accept** or **Reject**.
+- **Prompt help**: when you click **Accept**, the revision replaces the node's prompt.
 
 ## See also
 
