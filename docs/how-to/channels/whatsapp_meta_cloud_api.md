@@ -5,8 +5,6 @@ This is an alternative to Twilio or [Turn.io](turnio_whatsapp.md) as your WhatsA
 Choose it to connect directly to the WhatsApp Business Platform, with no third-party intermediary.
 A webhook is the URL where WhatsApp sends participants' messages to OCS.
 
-## Overview
-
 Setting up a WhatsApp channel via Meta Cloud API involves four main stages:
 
 1. [Create a Meta Business Portfolio and add your phone number](#1-create-a-meta-business-portfolio-and-add-your-phone-number)
@@ -14,45 +12,24 @@ Setting up a WhatsApp channel via Meta Cloud API involves four main stages:
 3. [Add your provider to OCS](#3-add-your-provider-to-ocs)
 4. [Configure the webhook in your Meta App](#4-configure-the-webhook-in-your-meta-app)
 
-## Supported media types
-
-The Meta Cloud API integration sends and receives media messages as well as text.
-When a participant sends an image or document, OCS downloads it, links it to the conversation, and passes it to the LLM.
-No extra configuration is required.
-
-The following media types are accepted:
-
-| Media type | Accepted formats | Maximum file size |
-|---|---|---|
-| Image | JPG, PNG, WEBP | 5 MB |
-| Video | MP4, 3GP | 16 MB |
-| Audio | AAC, MP4, MPEG, AMR, OGG | 16 MB |
-| Document | PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT | 100 MB |
-
-!!! warning "Size limits are enforced before sending"
-    OCS rejects files over the size limit for their type before sending.
-    Keep media attached to chatbot responses within these limits to avoid delivery failures.
-
----
-
 ## Prerequisites
 
 - A Meta Business Portfolio (formerly Meta Business Manager)
 - A phone number to register with WhatsApp (must not already be active on WhatsApp)
 - A tool for making API calls, such as cURL or Postman
 
----
+## Steps
 
-## 1. Create a Meta Business Portfolio and add your phone number
+### 1. Create a Meta Business Portfolio and add your phone number
 
-### Enable two-factor authentication
+#### Enable two-factor authentication
 
 Log in to [Meta Business Manager](https://business.facebook.com) and enable two-factor authentication (2FA) in the **Security Center**.
 
 !!! warning "Required step"
     Two-factor authentication must be enabled before you can register a phone number or generate system user access tokens.
 
-### Create a system user and generate an access token
+#### Create a system user and generate an access token
 
 Follow the [Meta documentation on admin system users](https://developers.facebook.com/documentation/business-messaging/whatsapp/access-tokens#admin-system-users) to create a system user and generate an access token.
 
@@ -67,7 +44,7 @@ Copy and securely store the generated token — this is your **System User Acces
     A token can expire after a fixed duration or never.
     Use a non-expiring token in production to avoid service interruptions.
 
-### Add and register your phone number
+#### Add and register your phone number
 
 1. Open **WhatsApp Manager** in your Business Portfolio.
 2. Click **Add Phone Number** and follow the prompts to add your number.
@@ -104,9 +81,7 @@ curl -X POST \
 !!! info "Reference"
     See the [Meta documentation on registering a business phone number](https://developers.facebook.com/documentation/business-messaging/whatsapp/business-phone-numbers/registration) for full details.
 
----
-
-## 2. Create a Meta App with the WhatsApp use case
+### 2. Create a Meta App with the WhatsApp use case
 
 1. Follow the [Meta WhatsApp get-started guide](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started) to create a new Meta App.
 2. When prompted to select a use case, choose **WhatsApp**.
@@ -115,9 +90,7 @@ curl -X POST \
     - **App ID**
     - **App Secret** — click **Show** to reveal it and store it securely.
 
----
-
-## 3. Add your provider to OCS
+### 3. Add your provider to OCS
 
 Before connecting OCS to Meta, configure a messaging provider in OCS.
 Gather these values:
@@ -148,7 +121,7 @@ To add the provider in OCS:
 
 The provider is now available to use when creating channels.
 
-### Create a WhatsApp channel on your chatbot
+#### Create a WhatsApp channel on your chatbot
 
 1. Navigate to the **Chatbot** you want to deploy to WhatsApp.
 2. Click the :material-plus: (plus) icon and select **WhatsApp**.
@@ -162,7 +135,77 @@ If validation fails, check that:
 - The phone number is registered under the **WhatsApp Business Account ID** you provided.
 - The **System User Access Token** has the required permissions.
 
----
+### 4. Configure the webhook in your Meta App
+
+!!! warning "Order matters"
+    Configure the webhook in Meta only after you save the messaging provider in OCS.
+    Meta verifies the webhook immediately, and OCS needs the provider to exist to respond.
+
+OCS uses a **single global webhook endpoint** for all Meta Cloud API channels:
+
+```uri
+https://openchatstudio.com/api/channels/meta/incoming_message
+```
+
+!!! info "Global endpoint"
+    Twilio and Turn.io give each channel its own webhook URL, but all Meta Cloud API channels share this endpoint.
+    OCS routes incoming messages to the right chatbot by the receiving phone number.
+
+To configure the webhook:
+
+1. Open your Meta App in the [Meta Developer Portal](https://developers.facebook.com/).
+2. In the left sidebar, navigate to **WhatsApp** > **Configuration**.
+3. Under **Webhook**, click **Edit**.
+4. Enter the following values:
+
+    | Field | Value |
+    |---|---|
+    | Callback URL | `https://openchatstudio.com/api/channels/meta/incoming_message` |
+    | Verify Token | The `Webhook Verify Token` you created in Step 3 |
+
+5. Click **Verify and Save**.
+   Meta sends OCS a verification request to confirm the token matches.
+6. Once verified, subscribe to the **`messages`** webhook field so Meta forwards incoming messages to OCS.
+
+!!! info "Reference"
+    See the [Meta documentation on configuring webhooks](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint#configure-webhooks) for detailed instructions.
+
+!!! warning "Webhook verification"
+    If verification fails, check that the `Webhook Verify Token` in the Meta portal exactly matches the value in your OCS provider.
+
+!!! warning "Self-hosted instances"
+    On a self-hosted instance, replace `https://openchatstudio.com` with your own domain.
+    The path `/api/channels/meta/incoming_message` stays the same.
+
+#### Test the channel
+
+Once the webhook is verified and subscribed, the provider is ready.
+
+1. Send a WhatsApp message from a personal account to the business number.
+2. If the chatbot does not respond, see [Common issues](#common-issues).
+
+## Expected outcome
+
+The chatbot replies to WhatsApp messages sent to the business number within a few seconds.
+
+## Supported media types
+
+The Meta Cloud API integration sends and receives media messages as well as text.
+When a participant sends an image or document, OCS downloads it, links it to the conversation, and passes it to the LLM.
+No extra configuration is required.
+
+The following media types are accepted:
+
+| Media type | Accepted formats | Maximum file size |
+|---|---|---|
+| Image | JPG, PNG, WEBP | 5 MB |
+| Video | MP4, 3GP | 16 MB |
+| Audio | AAC, MP4, MPEG, AMR, OGG | 16 MB |
+| Document | PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT | 100 MB |
+
+!!! warning "Size limits are enforced before sending"
+    OCS rejects files over the size limit for their type before sending.
+    Keep media attached to chatbot responses within these limits to avoid delivery failures.
 
 ## Out-of-service-window template messages
 
@@ -250,63 +293,7 @@ To update the language code:
 3. Update the **Template Language Code** field.
 4. Click **Save**.
 
----
-
-## 4. Configure the webhook in your Meta App
-
-!!! warning "Order matters"
-    Configure the webhook in Meta only after you save the messaging provider in OCS.
-    Meta verifies the webhook immediately, and OCS needs the provider to exist to respond.
-
-OCS uses a **single global webhook endpoint** for all Meta Cloud API channels:
-
-```uri
-https://openchatstudio.com/api/channels/meta/incoming_message
-```
-
-!!! info "Global endpoint"
-    Twilio and Turn.io give each channel its own webhook URL, but all Meta Cloud API channels share this endpoint.
-    OCS routes incoming messages to the right chatbot by the receiving phone number.
-
-To configure the webhook:
-
-1. Open your Meta App in the [Meta Developer Portal](https://developers.facebook.com/).
-2. In the left sidebar, navigate to **WhatsApp** > **Configuration**.
-3. Under **Webhook**, click **Edit**.
-4. Enter the following values:
-
-    | Field | Value |
-    |---|---|
-    | Callback URL | `https://openchatstudio.com/api/channels/meta/incoming_message` |
-    | Verify Token | The `Webhook Verify Token` you created in Step 3 |
-
-5. Click **Verify and Save**.
-   Meta sends OCS a verification request to confirm the token matches.
-6. Once verified, subscribe to the **`messages`** webhook field so Meta forwards incoming messages to OCS.
-
-!!! info "Reference"
-    See the [Meta documentation on configuring webhooks](https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/create-webhook-endpoint#configure-webhooks) for detailed instructions.
-
-!!! warning "Webhook verification"
-    If verification fails, check that the `Webhook Verify Token` in the Meta portal exactly matches the value in your OCS provider.
-
-!!! warning "Self-hosted instances"
-    On a self-hosted instance, replace `https://openchatstudio.com` with your own domain.
-    The path `/api/channels/meta/incoming_message` stays the same.
-
----
-
-## Test the channel
-
-Once the webhook is verified and subscribed, the provider is ready.
-
-1. Send a WhatsApp message from a personal account to the business number.
-2. The chatbot should respond within a few seconds.
-3. If it does not, see [Troubleshooting](#troubleshooting).
-
----
-
-## Troubleshooting
+## Common issues
 
 ### The webhook verification failed
 
@@ -351,8 +338,6 @@ If the chatbot is not reaching participants after the 24-hour service window exp
 - Confirm that the **Template Language Code** in your OCS provider settings matches the language of the approved template exactly (for example, `en` vs `en_US`).
 - Confirm that the template body variable is named `{{1}}` and that the static text surrounding it does not exceed 100 characters.
 - If the template was recently approved, wait a few minutes and try again — there may be a short propagation delay.
-
----
 
 ## See also
 

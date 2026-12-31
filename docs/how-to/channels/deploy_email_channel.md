@@ -4,25 +4,37 @@ The email channel lets participants interact with your chatbot by sending and re
 Use it when participants prefer email, or need to send files such as documents.
 See [Channels](../../concepts/channels.md) for how it compares with other channels.
 
-## Configuration
+## Prerequisites
 
-When creating an email channel, the form has the following fields:
+- The **Email messaging channel for chatbots** feature flag is turned on for your team.
+  See [Feature Flags](../../concepts/team/feature_flags.md).
+- Sender domains are configured on the server.
+  If **Email** is not in the dropdown, ask your administrator.
 
-- **Email address**: The inbound address that participants send messages to.
-  Incoming emails addressed to this value are routed to this chatbot.
-- **From address**: The address that appears in the "From" field of outgoing replies.
-- **Default channel**: When enabled, this channel receives inbound emails that match no other email address configured in your team.
+## Steps
 
-!!! info "Note"
-    Only one email channel per team can be set as the default.
+1. Navigate to the **Chatbot** you want to link to email.
+2. Click the :material-plus: (plus) icon and select **Email** from the dropdown.
+3. Fill in the form:
+    - **Email Address**: The inbound address that participants send messages to.
+      Incoming emails addressed to this value are routed to this chatbot.
+    - **From Address**: Optional. The address that appears in the "From" field of outgoing replies.
+      It defaults to the system email.
+    - **Default fallback channel**: When enabled, this channel receives inbound emails that match no other email channel address.
+      Only one email channel can be the default, across all teams.
+4. Click **Create**.
+
+## Expected outcome
+
+The chatbot receives emails sent to the **Email Address** and replies from the **From Address**, or from the system email if you left it blank.
 
 ## How routing works
 
 Inbound emails are matched to the correct chatbot in this order:
 
 1. **In-Reply-To header**: if the email replies to a message the chatbot sent, it goes to the same channel and continues that conversation thread.
-2. **To address** - If no prior thread is found, the recipient address is matched against configured email channels.
-3. **Default channel** - If no address match is found, the email is delivered to the team's default email channel (if one is configured).
+2. **To address**: if no prior thread is found, the recipient address is matched against configured email channels.
+3. **Default channel**: if no address match is found, the email is delivered to the default email channel (if one is configured).
 
 ## Thread continuity
 

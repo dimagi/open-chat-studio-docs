@@ -13,7 +13,9 @@ See [Public link](../../concepts/channels.md#public-link) for what it is and wha
   Without one, they see a banner instead of the chat.
   See [Create & publish versions](../../tutorials/versioning_steps.md).
 
-## Add a public link
+## Steps
+
+### Add a public link
 
 1. Navigate to the **Chatbot** you want to share.
 2. Click the :material-plus: (plus) icon and select **Public link** from the dropdown.
@@ -21,21 +23,23 @@ See [Public link](../../concepts/channels.md#public-link) for what it is and wha
    These greet participants when they open the page.
 4. Click **Create**.
 
-The channel dialog then shows your link, such as `https://www.openchatstudio.com/c/<token>/`, with a **copy** button.
-You can also copy it from the **Copy link** chip next to the channel button on the chatbot's home page.
-
-![Chatbot page showing channels including the Public link and Copy Link chip](../../assets/images/chatbot-channels-with-public-link.png)
-
 Only one public link can be added per chatbot.
 If you already have one, add its welcome message and starter questions by opening the existing channel instead.
 
-## Share the link
+### Share the link
 
 Share the link by email, chat, a QR code, or any other way.
 Anyone who opens it can start chatting immediately, without an Open Chat Studio account.
 
 The page shows your chatbot's name and description above the chat.
 It always uses light mode, whatever your app theme, and search engines do not index it.
+
+## Expected outcome
+
+The channel dialog shows your link, such as `https://www.openchatstudio.com/c/<token>/`, with a **copy** button.
+You can also copy it from the **Copy link** chip next to the channel button on the chatbot's home page.
+
+![Chatbot page showing channels including the Public link and Copy Link chip](../../assets/images/chatbot-channels-with-public-link.png)
 
 ## Regenerate the link
 
@@ -107,7 +111,7 @@ Teams that have the flag on are not notified.
 
 Self-hosted operators: the enforcement flag, the response headers, and the notification task are described in [Legacy web chat retirement](../../tech-hub/legacy_web_chat_retirement.md).
 
-## Troubleshooting
+## Common issues
 
 **Participants see a banner instead of the chat**
 : Check that the channel's **Enabled** toggle is on and that your chatbot has a published version.

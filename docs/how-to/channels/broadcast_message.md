@@ -8,7 +8,7 @@ Use it to share an announcement, a service update, or a reminder.
 
 - The chatbot has at least one participant-facing channel connected, such as Telegram, WhatsApp, Slack, or Email.
 
-## Send a broadcast
+## Steps
 
 1. Open the chatbot.
 2. Click **Broadcast message**.
@@ -16,6 +16,8 @@ Use it to share an announcement, a service update, or a reminder.
 4. Type your message in the text box.
    The counter below it shows how many characters you have left.
 5. Click **Send**.
+
+## Expected outcome
 
 OCS delivers the broadcast in the background, so it may take a short while to reach everyone.
 
