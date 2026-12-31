@@ -8,21 +8,15 @@ Unarchive it to use it again.
     Deleting an evaluator that has produced results or aggregates archives it instead of deleting it, so that data is not lost.
     An evaluator with no run history is still deleted outright.
 
-## Archive an evaluator
+## Steps
+
+### Archive an evaluator
 
 1. Go to **Evaluations** > **Evaluators**.
 2. Click the delete icon (:fontawesome-solid-trash:) on the evaluator's row.
 3. Read the confirmation dialog, which tells you whether the evaluator will be archived or deleted, then confirm.
 
-### Expected outcome
-
-The evaluator can no longer be used in new work, but the results it produced in past evaluation runs are kept:
-
-- Past evaluation runs still show this evaluator's results, aggregates, and applied [tags](../../concepts/evaluations/tag_rules.md).
-- You can still open and edit the evaluator.
-- An **Archived** badge marks it in the evaluator list and in the evaluations table.
-
-## Unarchive an evaluator
+### Unarchive an evaluator
 
 An archived evaluator cannot be deleted while it has run history, so the delete icon is not shown for it.
 Use the **Unarchive** icon (:fontawesome-solid-rotate-left:) to restore it instead.
@@ -31,9 +25,15 @@ Use the **Unarchive** icon (:fontawesome-solid-rotate-left:) to restore it inste
 2. Click the **Unarchive** icon (:fontawesome-solid-rotate-left:) on the archived evaluator's row.
 3. Confirm in the dialog.
 
-### Expected outcome
+## Expected outcome
 
-The evaluator becomes available in the picker again and can be used in new runs.
+After you archive an evaluator, it can no longer be used in new work, but the results it produced in past evaluation runs are kept:
+
+- Past evaluation runs still show this evaluator's results, aggregates, and applied [tags](../../concepts/evaluations/tag_rules.md).
+- You can still open and edit the evaluator.
+- An **Archived** badge marks it in the evaluator list and in the evaluations table.
+
+After you unarchive an evaluator, it becomes available in the picker again and can be used in new runs.
 
 ## Common issues
 

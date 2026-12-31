@@ -13,7 +13,7 @@ It shows how often the two agree and links to the sessions where they differ.
 - A field with the same name and type in the evaluator's [output schema](create-an-evaluator.md#output-schema-field-types) and in the queue's [schema fields](../../concepts/annotations/queues.md#schema-fields).
   The type must be **choice** or **binary** on both sides.
 
-## Compare the judge with your reviewers
+## Steps
 
 1. In the left navigation, under **Evaluations**, click **Concordance**.
 2. In **Evaluation**, select the evaluation to use as the judge.
@@ -23,6 +23,10 @@ It shows how often the two agree and links to the sessions where they differ.
    If they share exactly one field, it is selected for you.
    If they share none, the page shows "No shared categorical fields between this evaluation and queue."
    Check the field requirement in the [prerequisites](#prerequisites).
+
+## Expected outcome
+
+The page shows a summary of how often the judge and your reviewers agree, and a table with one row per session.
 
 ## Read the results
 

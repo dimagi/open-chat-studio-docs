@@ -10,7 +10,7 @@ Before you start, read [Evaluation Datasets](../../concepts/evaluations/dataset.
 
 - A team with at least one chatbot.
 
-## Create a dataset
+## Steps
 
 1. Go to **Evaluations** > **Datasets** in the left navigation.
 2. Click the **Add new** button to open the create dataset form.
@@ -19,6 +19,11 @@ Before you start, read [Evaluation Datasets](../../concepts/evaluations/dataset.
    You cannot change this later, and it decides which creation modes you can use.
 5. Choose a **Dataset creation mode** and follow the steps for that mode below.
 6. Click **Create Dataset**.
+
+## Expected outcome
+
+The dataset page opens, and the dataset items from your chosen mode are added to it.
+For cloning, a progress bar shows how many sessions have been cloned.
 
 ## Dataset creation modes
 
@@ -53,8 +58,8 @@ For how session data maps to dataset fields, see [Cloning field mappings](../../
         - **All matching filters**: clone every session that matches your current filters.
           There is no limit on how many sessions this can match.
 
-    Every message in the chosen sessions is cloned.
-    To clone only the messages that match your filters, create the dataset first, then [add messages](#add-to-an-existing-dataset) with **Filtered messages only**.
+    Every message pair in the chosen sessions is cloned.
+    To clone only the message pairs that match your filters, create the dataset first, then [add messages](#add-to-an-existing-dataset) with **Filtered messages only**.
 
     While the clone runs, a progress bar shows how many sessions have been cloned.
 
@@ -70,7 +75,7 @@ For how session data maps to dataset fields, see [Cloning field mappings](../../
 
 !!! tip
     To pick sessions that no one has reviewed yet, set the **Annotation Queue** filter to **Not in any queue**.
-    This filter is available only if you have permission to view annotation queues.
+    The filter is shown only if you can view annotation queues.
     See [Filter by annotation queue](../sessions/find_and_review_sessions.md#filter-by-annotation-queue).
 
 ### Import from annotation queue
@@ -96,10 +101,10 @@ This is useful for testing specific behaviors or edge cases that have not appear
 
 1. Enter the human message and the AI response.
    Both are required.
-2. Optionally, enter the history: previous messages that provide context for this message pair.
+2. Optional: enter the history, the previous messages that give context for this message pair.
    Each line must start with `user:` or `assistant:`.
    See [History Syntax](../../tech-hub/evaluations/dataset-structure.md#history-syntax).
-3. Optionally, enter context, [participant data](../../concepts/conversations/participant_data.md) or [session state](../../concepts/pipelines/state.md#session-state) as JSON.
+3. Optional: enter context, [participant data](../../concepts/conversations/participant_data.md) or [session state](../../concepts/pipelines/state.md#session-state) as JSON.
 4. Click **Add Message Pair**.
 
 Repeat for each test case.
@@ -107,14 +112,16 @@ Pairs you have added are listed below the form, where you can edit or delete the
 
 ### Upload CSV file
 
-Use this method to bulk-load message pairs from a file for a **message-level** dataset.
-This is the fastest way to migrate an existing test suite or import data prepared outside OCS.
+Use this method to bulk-load message pairs from a file for a **message-level** dataset, such as an existing test suite or data prepared outside OCS.
 
 1. Click **Choose CSV File** and select your file.
    A preview shows the rows found.
 2. Map the **Human Message Column** and the **AI Response Column**.
    Both are required.
-3. Optionally, map columns to **Context Fields**, **Participant Data Fields** and **Session State Fields**.
+3. Optional: map extra columns:
+    - **Context Fields**
+    - **Participant Data Fields**
+    - **Session State Fields**
 4. Set up the history in one of two ways:
     - Check **Automatically populate history** if your CSV is a single conversation in chronological order.
       Each row gets the previous rows as its history.
@@ -150,13 +157,14 @@ Follow the steps for your dataset's evaluation level.
     When cloning, click **Add N to dataset** to add the dataset items.
     The button shows how many sessions will be added.
 
+## Export a dataset
+
 **Export CSV** downloads the dataset's current rows.
 The **Download Template** link in the upload section gives you the same file, which you can edit and upload as a starting point.
-Cells that start with `=`, `+`, `-`, `@`, a tab, or a carriage return are exported with a leading apostrophe, which upload removes.
+Cells that start with a formula character, such as `=`, get a leading apostrophe, which upload removes.
 See [Formula characters in exports and uploads](../../tech-hub/evaluations/dataset-structure.md#formula-characters-in-exports-and-uploads).
 
-## Next steps
+## See also
 
-- Pair the dataset with evaluators and score it.
-  See [Run an evaluation](run-an-evaluation.md).
-- To keep a session-level dataset up to date from a live chatbot, see [Set up a real-time LLM-as-a-judge](realtime_llm_judge.md).
+- [Run an evaluation](run-an-evaluation.md): pair the dataset with evaluators and score it.
+- [Set up a real-time LLM-as-a-judge](realtime_llm_judge.md): keep a session-level dataset up to date from a live chatbot.

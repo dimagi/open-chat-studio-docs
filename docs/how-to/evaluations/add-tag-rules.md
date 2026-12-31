@@ -15,7 +15,7 @@ A rule that tags every `no` session as `goal-not-met` lets your team find those 
 - An [LLM evaluator](../../concepts/evaluations/evaluators.md#llm-evaluator) with at least one field in its [output schema](create-an-evaluator.md#output-schema-field-types).
   Python evaluators do not support tag rules.
 
-## Add a rule
+## Steps
 
 1. Go to **Evaluations** > **Evaluators**.
 2. Click the edit icon on the evaluator's row.
@@ -51,7 +51,7 @@ These rules suit an output schema with a `goal_completion` choice field and a `q
 | `goal-not-met` | `goal_completion` | Equals `no` |
 | `low-quality` | `quality_score` | Range, **Min** `1` and **Max** `2` |
 
-## Check the result
+## Expected outcome
 
 Rules apply from the next run that uses the evaluator.
 Existing results are not tagged until you run the evaluation again.
@@ -69,6 +69,12 @@ See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 
 ## Common issues
 
+- **No tags appeared on dataset items added manually, from a CSV file, or edited after cloning.**
+  These dataset items have no message or session to tag.
+  This is the most common cause of missing tags.
+  Use a dataset built by cloning, importing from an annotation queue, or auto-population, and leave cloned items unedited.
+- **In message mode, a cloned human message has no tag.**
+  A human message with no AI response is not tagged.
 - **The Tag Rules section is missing.**
   The evaluator is a [Python evaluator](../../concepts/evaluations/evaluators.md#python-evaluator).
   Only LLM evaluators support tag rules.
@@ -78,20 +84,18 @@ See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 - **A field shows "(add choices to use)" and can't be selected.**
   It is a choice field with no choices.
   Add its choices to the output schema.
-- **No tags appeared.** Check each of these:
-    - The run was a preview.
-    - No dataset item met the condition.
-    - The dataset item failed.
-      Failed items are never tagged, and a rule's tag from an earlier run is removed from an item that fails.
-    - The dataset item has no chat message or session to tag.
-      This is the most common cause.
-      It happens to items that were added manually or from a CSV file.
-      It also happens to cloned items you edited, because editing breaks the link to the original session.
-      In message mode, a cloned human message with no AI response is not tagged either.
-- **A tag someone added by hand disappeared.**
-  After each run, OCS removes a rule's tag from any dataset item in the run that no longer meets the condition.
-  This includes tags a person added by hand.
+- **No tags appeared after a preview.**
   Previews do not apply or remove tags.
+  [Run the evaluation](run-an-evaluation.md#run-the-evaluation).
+- **No tags appeared after a full run.**
+  Either no dataset item met the rule's condition, or the matching dataset items have no linked message or session.
+  Check the rule's field and value against the run results.
+  See the first entry above for dataset items that cannot be tagged.
+- **A failed dataset item has no tag.**
+  Failed items are never tagged, and a rule's tag from an earlier run is removed from an item that fails.
+  See [Failed messages](run-an-evaluation.md#failed-messages), fix the cause and run again.
+- **A tag someone added by hand disappeared.**
+  After each run, OCS removes a rule's tag from any dataset item in the run that no longer meets the condition, including tags added by hand.
   See [Tag reconciliation on rerun](../../tech-hub/evaluations/evaluator-reference.md#tag-reconciliation-on-rerun).
 
 ## See also
