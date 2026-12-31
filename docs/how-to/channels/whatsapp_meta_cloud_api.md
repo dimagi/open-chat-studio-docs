@@ -182,12 +182,11 @@ To configure the webhook:
 Once the webhook is verified and subscribed, the provider is ready.
 
 1. Send a WhatsApp message from a personal account to the business number.
-2. The chatbot should respond within a few seconds.
-3. If it does not, see [Common issues](#common-issues).
+2. If the chatbot does not respond, see [Common issues](#common-issues).
 
 ## Expected outcome
 
-The chatbot replies to WhatsApp messages sent to the business number.
+The chatbot replies to WhatsApp messages sent to the business number within a few seconds.
 
 ## Supported media types
 
