@@ -19,8 +19,6 @@ The **Settings** tab is on the chatbot's page, next to **Sessions**, **Versions*
 4. Change the fields you need, then save.
 5. [Publish a new version](../../tutorials/versioning_steps.md) to apply the changes to the published chatbot.
 
-The sections below cover each group of settings.
-
 ## Expected outcome
 
 Participants on the published chatbot see your changes after you publish.
