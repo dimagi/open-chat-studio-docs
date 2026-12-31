@@ -38,7 +38,6 @@ Example prompt:
 
 ```text
 You are a friendly chatbot. Be sure to reference the source material before answering the user's query.
-Before answering, briefly cite or quote the relevant part(s) of the source material you used.
 
 ### Source material
 {source_material}
@@ -48,8 +47,9 @@ Before answering, briefly cite or quote the relevant part(s) of the source mater
 
 The chatbot reads the source material when it answers, so its replies draw on your content.
 
-To test it, ask the chatbot a question that your source material answers.
-With the example prompt, the reply quotes or cites the part of the source material it used.
+To test it, add a line to the prompt that asks the chatbot to quote the part of the source material it used.
+Then ask a question that your source material answers.
+The reply should quote or cite that part. Remove the line when you finish testing.
 
 ## See also
 
