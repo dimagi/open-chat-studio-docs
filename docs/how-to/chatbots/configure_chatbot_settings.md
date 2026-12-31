@@ -50,7 +50,7 @@ The chatbot sends a voice reply only when a synthetic voice is selected.
 
 ## Send traces to an external service
 
-Builtin [tracing](../../concepts/tracing.md) records every turn with no setup.
+Built-in [tracing](../../concepts/tracing.md) records every turn with no setup.
 Follow these steps only if you also want to send traces to an external provider.
 
 1. Open the **Settings** tab and click **Edit**.
