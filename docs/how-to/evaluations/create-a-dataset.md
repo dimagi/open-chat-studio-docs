@@ -75,6 +75,7 @@ For how session data maps to dataset fields, see [Cloning field mappings](../../
 
 !!! tip
     To pick sessions that no one has reviewed yet, set the **Annotation Queue** filter to **Not in any queue**.
+    The filter is shown only if you can view annotation queues.
     See [Filter by annotation queue](../sessions/find_and_review_sessions.md#filter-by-annotation-queue).
 
 ### Import from annotation queue
@@ -160,7 +161,8 @@ Follow the steps for your dataset's evaluation level.
 
 **Export CSV** downloads the dataset's current rows.
 The **Download Template** link in the upload section gives you the same file, which you can edit and upload as a starting point.
-For how cells that start with formula characters are handled, see [Formula characters in exports and uploads](../../tech-hub/evaluations/dataset-structure.md#formula-characters-in-exports-and-uploads).
+Cells that start with a formula character, such as `=`, get a leading apostrophe, which upload removes.
+See [Formula characters in exports and uploads](../../tech-hub/evaluations/dataset-structure.md#formula-characters-in-exports-and-uploads).
 
 ## See also
 
