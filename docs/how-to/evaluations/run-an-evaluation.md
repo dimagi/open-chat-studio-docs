@@ -65,7 +65,8 @@ The runs list also shows [delta runs](../../tech-hub/evaluations/auto_population
 ## Expected outcome
 
 After you create the evaluation, you return to the **Evaluations** list, where the evaluation now appears.
-After a run completes, the run page shows its results and aggregate scores. See [Read the results](#read-the-results).
+After a run completes, the run page shows its results and aggregate scores.
+See [Read the results](#read-the-results).
 
 ## Read the results
 
