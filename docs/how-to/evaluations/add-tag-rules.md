@@ -32,17 +32,15 @@ A rule that tags every `no` session as `goal-not-met` lets your team find those 
 
 The **Condition** list stays disabled until you choose a field.
 
-??? info "Show conditions by field type"
+| Output field type | Condition |
+|---|---|
+| choice | **Equals** one of the field's choices, for example `negative` |
+| integer | **Equals** a whole number, or **Range** with whole-number **Min** and **Max** |
+| float | **Equals** a number, or **Range** with **Min** and **Max** |
+| string | **Equals** a specific value |
+| binary | **Equals** one of the field's two labels. **Range** is not available. |
 
-    | Output field type | Condition |
-    |---|---|
-    | choice | **Equals** one of the field's choices, for example `negative` |
-    | integer | **Equals** a whole number, or **Range** with whole-number **Min** and **Max** |
-    | float | **Equals** a number, or **Range** with **Min** and **Max** |
-    | string | **Equals** a specific value |
-    | binary | **Equals** one of the field's two labels. **Range** is not available. |
-
-    A range includes both ends, and **Min** can't be greater than **Max**.
+A range includes both ends, and **Min** can't be greater than **Max**.
 
 ### Example
 
@@ -72,9 +70,11 @@ See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 ## Common issues
 
 - **No tags appeared on dataset items added manually, from a CSV file, or edited after cloning.**
-  These dataset items have no message or session to tag, which is the most common cause of missing tags.
-  In message mode, a cloned human message with no AI response is not tagged either.
+  These dataset items have no message or session to tag.
+  This is the most common cause of missing tags.
   Use a dataset built by cloning, importing from an annotation queue, or auto-population, and leave cloned items unedited.
+- **In message mode, a cloned human message has no tag.**
+  A human message with no AI response is not tagged.
 - **The Tag Rules section is missing.**
   The evaluator is a [Python evaluator](../../concepts/evaluations/evaluators.md#python-evaluator).
   Only LLM evaluators support tag rules.
@@ -88,8 +88,9 @@ See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
   Previews do not apply or remove tags.
   [Run the evaluation](run-an-evaluation.md#run-the-evaluation).
 - **No tags appeared after a full run.**
-  No dataset item met the rule's condition.
+  Either no dataset item met the rule's condition, or the matching dataset items have no linked message or session.
   Check the rule's field and value against the run results.
+  See the first entry above for dataset items that cannot be tagged.
 - **A failed dataset item has no tag.**
   Failed items are never tagged, and a rule's tag from an earlier run is removed from an item that fails.
   See [Failed messages](run-an-evaluation.md#failed-messages), fix the cause and run again.
