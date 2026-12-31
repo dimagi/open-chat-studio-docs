@@ -16,14 +16,15 @@ You need:
 1. Navigate to the **Chatbot** you want to link to Slack.
 2. Click the :material-plus: (plus) icon and select **Slack** from the dropdown.
 3. In **Messaging Provider**, select the Slack provider you set up in the prerequisites.
-4. Under **Where should this bot operate?**, choose how the chatbot responds to Slack messages, as described in [Configuration options](#configuration-options):
+4. Under **Where should this bot operate?**, choose how the chatbot responds to Slack messages, as described in [Configuration options](#configuration-options) (**Specific channel** is option 1, **Respond to specific keywords** is option 2, **Default fallback** is option 3):
     - **Specific channel**: enter the **Channel Name**.
     - **All channels**: then, under **How should this bot receive messages?**, choose **Respond to specific keywords** and enter the **Keywords**, or choose **Default fallback (no matched keywords)**.
 5. Click **Create**.
 
 ## Expected outcome
 
-Once the channel is linked, participants mention the chatbot in Slack messages.
+The Slack channel appears in the chatbot's channel list.
+Participants then mention the chatbot in Slack messages.
 Your Slack app configuration sets the mention name.
 For example, on the Dimagi hosted instance, participants use `@Dimagi Bots`.
 
