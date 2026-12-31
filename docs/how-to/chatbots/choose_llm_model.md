@@ -63,7 +63,7 @@ Use this table as a starting point when choosing a model type.
 The model you choose determines which AI provider is used.
 For the full list of supported providers, see [LLM Providers](../../concepts/team/integrations/llm_providers.md).
 
-If the model you want is not listed, your team has not configured that provider.
+If the model you want is not listed, check that your team has configured its provider.
 See [Configure LLM providers](../../tutorials/configure_llm_providers.md).
 
 Different providers may offer the same underlying model type but with different pricing, speed, and availability.
