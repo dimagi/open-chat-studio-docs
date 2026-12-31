@@ -23,7 +23,6 @@ See [Public link](../../concepts/channels.md#public-link) for what it is and wha
    These greet participants when they open the page.
 4. Click **Create**.
 
-The channel dialog then shows your link, with a **copy** button.
 Only one public link can be added per chatbot.
 If you already have one, add its welcome message and starter questions by opening the existing channel instead.
 
