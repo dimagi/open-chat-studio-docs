@@ -86,7 +86,8 @@ Click a row to see the details for that dataset item.
 
 By default, the table shows the dataset item fields that the run's evaluators use: **Dataset Input**, **Dataset Output**, **Generated Response**, or individual context keys.
 For LLM evaluators, OCS reads these from the variables in the prompt.
-For Python evaluators, the table shows **Dataset Input** and **Generated Response**.
+When OCS cannot work out what an evaluator reads, such as for Python evaluators, the table shows **Dataset Input** and **Generated Response**.
+**Generated Response** appears in the column menu only when an evaluator reads it or a dataset item has a value for it.
 
 For session evaluations, the **Preview** column (the session history) is hidden by default because it holds a lot of text.
 The **Links** column is shown by default.
