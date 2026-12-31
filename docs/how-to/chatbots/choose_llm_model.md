@@ -21,8 +21,8 @@ This guide helps you pick the right one without needing a deep technical backgro
 1. Choose a model type.
    Use the table in [Match your use case](#match-your-use-case) to pick between general-purpose and reasoning models.
    If you are unsure, start with a general-purpose model and the default settings.
-2. Choose a provider.
-   See [Provider choice](#provider-choice) to compare providers and models.
+2. Compare providers and models.
+   See [Provider choice](#provider-choice).
 3. Select the model in the LLM node settings.
    See [Choose a model](../../tutorials/configure_llm_node.md#step-2-choose-a-model) in the LLM node tutorial.
 
