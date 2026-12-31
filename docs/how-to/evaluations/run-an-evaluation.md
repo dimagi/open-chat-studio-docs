@@ -42,8 +42,8 @@ Use **Edit** on the evaluation to change these later.
 
 ### Preview the evaluation
 
-A preview scores 10 dataset items from the dataset.
-Use it to check your evaluator prompts and output fields before you run the whole dataset, which makes LLM calls.
+A preview scores a sample of 10 dataset items.
+Use it to check your evaluator prompts and output fields before a full run, which makes LLM calls for every dataset item.
 
 1. Open the evaluation from the **Evaluations** list.
 2. Click **Preview**.
