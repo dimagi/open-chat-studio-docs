@@ -87,6 +87,9 @@ See [Find Sessions by Tag](../sessions/find_sessions_by_tag.md).
 - **No tags appeared after a preview.**
   Previews do not apply or remove tags.
   [Run the evaluation](run-an-evaluation.md#run-the-evaluation).
+- **No tags appeared after a full run.**
+  No dataset item met the rule's condition.
+  Check the rule's field and value against the run results.
 - **A failed dataset item has no tag.**
   Failed items are never tagged, and a rule's tag from an earlier run is removed from an item that fails.
   See [Failed messages](run-an-evaluation.md#failed-messages), fix the cause and run again.
