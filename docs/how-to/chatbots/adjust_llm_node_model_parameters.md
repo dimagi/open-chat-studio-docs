@@ -14,23 +14,25 @@ These parameters affect how varied the responses are, how long they can be and w
 - An LLM node in your pipeline.
   To set one up, see [Configure an LLM Node](../../tutorials/configure_llm_node.md).
 
-## Step 1 — Open the node settings
+## Steps
+
+### Open the node settings
 
 1. Open your pipeline or chatbot for editing.
 2. Click the LLM node you want to configure.
 3. Select **Advanced** to expand the settings panel.
 
-## Step 2 — Select a model
+### Select a model
 
 1. In the node settings, locate the **LLM Model** dropdown.
 2. Select the model you want to use.
 
-## Step 3 — Adjust temperature or effort
+### Adjust temperature or effort
 
 Once you select an LLM model, Open Chat Studio shows only the parameter settings that apply to it.
 There may be one or more settings.
 
-### If the model shows a Temperature setting
+#### If the model shows a Temperature setting
 
 Temperature controls how creative or varied the responses are.
 
@@ -38,7 +40,7 @@ Temperature controls how creative or varied the responses are.
 - Slide toward **1** for more varied, creative answers (good for creative writing or friendly conversation).
 - The default value of **0.7** is a reasonable starting point for most chatbots.
 
-### If the model shows an Effort setting
+#### If the model shows an Effort setting
 
 Effort (or Reasoning Effort) controls how much internal reasoning the model does before answering.
 It is available on [reasoning models](choose_llm_model.md#two-model-types).
@@ -50,33 +52,24 @@ It is available on [reasoning models](choose_llm_model.md#two-model-types).
     Start with `medium` and only raise it if answers are not thorough enough.
     Higher effort levels cost more [tokens](../../concepts/llm.md#tokens) and take longer to respond.
 
-## Step 4 — Adjust max output tokens (if shown)
+### Adjust max output tokens
 
-The **Max output tokens** field caps how long the model's response can be.
+Optional: if the model shows a **Max output tokens** field, use it to cap how long the response can be.
 Leave it at the default unless you have a specific reason to limit response length.
 If you are using a reasoning model, see [Max output tokens](#max-output-tokens) in the parameter reference below.
 
-## Step 5 — Configure adaptive thinking (if shown)
+### Configure adaptive thinking
 
-See [Adaptive thinking](#adaptive-thinking) in the parameter reference below for details.
+Optional: if the model shows an adaptive thinking setting, see [Adaptive thinking](#adaptive-thinking) in the parameter reference below for details.
 
-## Step 6 — Save your changes
+### Save your changes
 
 1. Click the **x** on the popup node settings to close the dialog and save your changes.
 2. Test your chatbot to confirm the output looks as expected.
 
-## Troubleshooting
+## Expected outcome
 
-**The model I want does not appear in the list.**
-Your team may not have that provider configured.
-Ask your team administrator or see [LLM Providers](../../concepts/team/integrations/llm_providers.md).
-
-**Responses are being cut off.**
-The max output token limit may be too low.
-Raise it in the node settings.
-If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference below.
-
----
+The LLM node uses the new parameters the next time the chatbot replies.
 
 ## Parameter reference
 
@@ -132,6 +125,16 @@ Simple requests tend to finish quickly, and complex ones tend to use more thinki
 A short message such as "yes" can still need substantial reasoning when it continues a complex task from the conversation history.
 
 Refer to [Claude documentation for more on adaptive thinking and what models support it](https://platform.claude.com/docs/en/build-with-claude/adaptive-thinking).
+
+## Common issues
+
+- **The model I want does not appear in the list.**
+  Your team may not have that provider configured.
+  See [LLM Providers](../../concepts/team/integrations/llm_providers.md).
+- **Responses are being cut off.**
+  The max output token limit may be too low.
+  Raise it in the node settings.
+  If you are using a [reasoning model](choose_llm_model.md#two-model-types), this is especially common — see [Max output tokens](#max-output-tokens) in the parameter reference.
 
 ## See also
 
